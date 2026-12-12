@@ -19,3 +19,10 @@ Binding KV (Settings → Bindings → KV namespace): nome variabile `BESA_KV`.
 ## Aggiungere case
 
 Apri `https://<tuo-sito>/#admin`, inserisci la password: compare il modulo "Aggiungi una casa". Per uscire: `/#logout`.
+
+## Commenti dei visitatori
+
+In fondo alla pagina c'è il modulo "La tua opinione" (sezione `#commenti`). I commenti si salvano nello stesso KV `BESA_KV` (chiave `commenti`, ultimi 500) e non sono pubblici: li vedi solo tu, in fondo alla pagina, dopo aver fatto l'accesso con `#admin`. Ogni visitatore può inviarne al massimo 5 all'ora.
+
+- `functions/api/commenti.js` – invio (pubblico) e lettura (solo admin).
+- `functions/api/commenti/[id].js` – eliminazione (solo admin).

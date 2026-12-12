@@ -165,6 +165,12 @@ section h2 em{font-style:normal;color:var(--red)}
 .casa-form label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
 .casa-form .actions{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .casa-form .actions .btn{margin:0;border:0;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.com-h{font-size:17px;margin:18px 0 10px}
+.com-list{display:grid;gap:10px}
+.com{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.com p{margin:6px 0 0;white-space:pre-wrap}
+.com small{color:var(--muted)}
 .casa-form .msg{font-size:13px;color:var(--muted)}
 @media (max-width:520px){.casa-form{grid-template-columns:1fr}}
 /* Prima di partire */
@@ -333,6 +339,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
 <a data-i="s28" href="#info">Prima di partire</a>
+<a data-i="s263" href="#commenti">Commenti</a>
 </div>
 </nav>
 <main class="wrap">
@@ -546,6 +553,18 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 </div>
 </div>
 </section>
+<section id="commenti">
+<h2 data-i="s256">La tua <em>opinione</em></h2>
+<p class="sub" data-i="s257">Com'è la guida? Cosa manca? Scrivici un commento: lo legge solo chi cura Besa, non viene pubblicato.</p>
+<form class="casa-form" id="comForm">
+<label for="kNome"><span data-i="s258">Nome (facoltativo)</span><input autocomplete="name" id="kNome" maxlength="60"/></label>
+<label for="kContatto"><span data-i="s259">Email o telefono (facoltativo, se vuoi una risposta)</span><input id="kContatto" maxlength="80"/></label>
+<label class="full" for="kTesto"><span data-i="s260">Commento</span><textarea id="kTesto" maxlength="1000" required="" rows="4"></textarea></label>
+<label aria-hidden="true" class="hp">Sito<input autocomplete="off" id="kSito" tabindex="-1"/></label>
+<div class="actions"><button class="btn" data-i="s261" id="kSend" type="submit">Invia commento</button><span aria-live="polite" class="msg" id="kMsg"></span></div>
+</form>
+<div hidden="" id="comAdmin"><h3 class="com-h">Commenti ricevuti (li vedi solo tu)</h3><div class="com-list" id="comList"></div></div>
+</section>
 </main>
 <button aria-label="Torna in cima" class="totop" data-i="s254" data-ia-aria-label="a253" id="totop">↑</button>
 <footer><div class="wrap" data-i="s255">Besa · guida all'Albania. Foto dei luoghi e dei piatti da Wikimedia Commons, con autore e licenza sotto ogni foto. Dati: censimento INSTAT 2023 e fonti storiche generali. KuJan è un servizio indipendente.</div></footer>
@@ -553,7 +572,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 <script>
 (function(){
   // ---------- Lingue ----------
-  const LANGS=[["it","IT","Italiano","it-IT"],["sq","SQ","Shqip","sq-AL"],["en","EN","English","en-GB"],["de","DE","Deutsch","de-DE"],["fr","FR","Français","fr-FR"],["es","ES","Español","es-ES"]];
+  const LANGS=[["it","IT","Italiano","it-IT"],["sq","AL","Shqip","sq-AL"],["en","EN","English","en-GB"],["de","DE","Deutsch","de-DE"],["fr","FR","Français","fr-FR"],["es","ES","Español","es-ES"]];
   let LANG="it", TR=null;
   const CACHE={};
   const U_IT={lang:"Lingua",photo:"Foto",saved:"★ Nei preferiti",save:"☆ Salva",todo:"Cosa fare in città",cats:"Categorie",vnote:"Locali e orari cambiano spesso: controlla prima di andare. Aggiornato a novembre 2026.",kujan:"Cerca {0} su KuJan ↗",nofav:"Nessun preferito ancora. Apri un luogo e tocca «Salva»: resta salvato su questo dispositivo.",sea1:"MAR ADRIATICO",sea2:"IONIO",
@@ -569,7 +588,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
     newChat:"Nuova chat",retry:"Riprova",wCustom:"Preparo il tuo itinerario…",aCustom:"🗺️ Il tuo itinerario",customTab:"Su misura",customDays:"{0} giorni",customNote:"Preparato da Besa per te: verifica orari e distanze prima di partire.",aContact:"Contatta {0}",call:"Chiama",
     fHouse:"Trovami una casa a {0}",fTodo:"Cosa fare la sera a {0}?",fArrive:"Come arrivo a {0} dall'Italia?",fPlanHouse:"Trovami le case lungo l'itinerario",fRelax:"Rendilo più rilassato",fMore:"Cos'altro mi consigli?",
     wCheck:"Controllo l'itinerario…",wFix:"Trovato un problema, correggo…",wRoute:"Calcolo il tragitto…",vOk:"✓ Controllato da Besa: circa {0} h di trasferimenti in tutto.",vNotes:"Da sapere:",
-    wReq:"Preparo la richiesta…",reqTitle:"Richiesta a {0}",reqDates:"{0} → {1} · {2} notti · {3} ospiti",reqPrice:"circa {0} € in tutto",reqHint:"Controlla il messaggio e modificalo se vuoi: lo invii tu, Besa non manda nulla da sola.",reqWa:"Apri WhatsApp con il messaggio",reqMail:"Apri l'email",reqCopy:"Copia messaggio",fReq:"Scrivi tu a chi affitta per me"};
+    wReq:"Preparo la richiesta…",reqTitle:"Richiesta a {0}",reqDates:"{0} → {1} · {2} notti · {3} ospiti",reqPrice:"circa {0} € in tutto",reqHint:"Controlla il messaggio e modificalo se vuoi: lo invii tu, Besa non manda nulla da sola.",reqWa:"Apri WhatsApp con il messaggio",reqMail:"Apri l'email",reqCopy:"Copia messaggio",fReq:"Scrivi tu a chi affitta per me",
+    kSending:"Invio…",kThanks:"Grazie! Il tuo commento è arrivato.",kRate:"Hai inviato già diversi commenti: riprova più tardi.",kFail:"Non inviato. Riprova tra poco."};
   const u=(k,...a)=>{let t=(TR&&TR.ui&&TR.ui[k]!=null)?TR.ui[k]:(U_IT[k]!=null?U_IT[k]:k);a.forEach((v,i)=>{t=t.split("{"+i+"}").join(v)});return t};
   const BASE={};
   document.querySelectorAll("[data-i]").forEach(e=>{BASE[e.dataset.i]=e.innerHTML});
@@ -1301,6 +1321,34 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
     phrases();notes();caseLang();besaLang();
     const lg=document.getElementById("langs");lg.setAttribute("aria-label",u("lang"));
     lg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LANG));
+  }
+  // ---------- Commenti dei visitatori ----------
+  {
+    const cf=document.getElementById("comForm"),cm=document.getElementById("kMsg"),cs=document.getElementById("kSend");
+    const G=id=>document.getElementById(id);
+    const escK=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    cf.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const body={nome:G("kNome").value.trim(),contatto:G("kContatto").value.trim(),testo:G("kTesto").value.trim(),sito:G("kSito").value,lingua:LANG};
+      cs.disabled=true;cm.textContent=u("kSending");
+      try{const r=await fetch("/api/commenti",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+        if(r.status===429)cm.textContent=u("kRate");else if(!r.ok)throw 0;else{cm.textContent=u("kThanks");cf.reset();loadCom()}}
+      catch(_){cm.textContent=u("kFail")}
+      cs.disabled=false;
+    });
+    const tok=()=>{try{return localStorage.getItem("besa-admin")||""}catch(_){return ""}};
+    async function loadCom(){
+      if(!tok())return;
+      const box=G("comAdmin"),list=G("comList");
+      try{const r=await fetch("/api/commenti",{cache:"no-store",headers:{authorization:"Bearer "+tok()}});if(!r.ok)return;
+        const rows=await r.json();box.hidden=false;
+        list.innerHTML=rows.length?rows.map(c=>`<div class="com"><small>${escK(new Date(c.data).toLocaleString("it-IT"))} · ${escK(c.nome||"Anonimo")}${c.contatto?" · "+escK(c.contatto):""}${c.lingua?" · "+escK(c.lingua.toUpperCase()==="SQ"?"AL":c.lingua.toUpperCase()):""}</small><p>${escK(c.testo)}</p><button class="mini" data-kdel="${escK(c.id)}" type="button">Elimina</button></div>`).join(""):'<div class="empty">Nessun commento per ora.</div>';
+      }catch(_){}
+    }
+    G("comList").addEventListener("click",async e=>{const b=e.target.closest("[data-kdel]");if(!b)return;
+      if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Conferma eliminazione";return}
+      await fetch("/api/commenti/"+encodeURIComponent(b.dataset.kdel),{method:"DELETE",headers:{authorization:"Bearer "+tok()}}).catch(()=>{});loadCom()});
+    loadCom();
   }
   async function setLang(l,save){
     if(!LANGS.some(x=>x[0]===l))l="it";
