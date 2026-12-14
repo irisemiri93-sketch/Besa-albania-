@@ -12,7 +12,9 @@
 <meta property="og:title" content="Besa · Guida all'Albania"/>
 <meta property="og:description" content="Guida all'Albania: itinerari, luoghi, cucina, frasi utili e case affittate da famiglie albanesi. Chiedi a Besa, l'assistente di viaggio."/>
 <meta property="og:url" content="https://besa-albania.irisemiri93.workers.dev/"/>
-<meta property="og:image" content="https://besa-albania.irisemiri93.workers.dev/foto/berat.jpg"/>
+<meta property="og:image" content="https://besa-albania.irisemiri93.workers.dev/og-besa.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"/>
@@ -430,6 +432,23 @@ footer{margin-top:72px;padding:0;background:#17120f;color:rgba(255,255,255,.72);
 footer .wrap{border-top:0;padding-top:32px;padding-bottom:40px;line-height:1.6}
 footer a{color:#fff}
 .totop{background:var(--red);color:#fff}
+
+/* Foto in apertura: le case di Berat */
+.hero{background:linear-gradient(180deg,rgba(208,28,31,.9),rgba(184,20,26,.94)),url(foto/berat.jpg) center/cover #d01c1f}
+.hero svg.peaks{display:none}
+.hero::before{display:none}
+@media (min-width:760px){
+  .hero{background:#d01c1f}
+  .hero::before{display:block;content:"";position:absolute;inset:0 0 0 auto;width:62%;max-width:none;aspect-ratio:auto;clip-path:none;opacity:1;z-index:0;
+    background:linear-gradient(90deg,#d01c1f 0%,rgba(208,28,31,.7) 35%,rgba(208,28,31,.2) 100%),url(foto/berat.jpg) center/cover}
+}
+.hero-credit{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(255,255,255,.85);text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hero .facts{background:rgba(120,10,14,.5)}
+.hero-credit:hover{color:#fff;text-decoration:underline}
+/* Logo nel menu */
+nav.tabs a.nav-logo{display:flex;align-items:center;padding:4px 10px;border-color:transparent;background:transparent}
+nav.tabs a.nav-logo:hover{border-color:transparent}
+.nav-plis{width:34px;height:27px;transform:rotate(-10deg)}
 /* Logo: il plis con l'aquila sulla B */
 .logo{position:relative;display:inline-block;padding-top:clamp(36px,9.5vw,100px)}
 .logo h1{margin-top:0}
@@ -442,6 +461,7 @@ footer a{color:#fff}
 </head>
 <body>
 <header class="hero">
+<a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg" rel="noopener" target="_blank">Berat · Wolfgang Sauber · CC BY-SA 4.0</a>
 <svg aria-hidden="true" class="peaks" viewbox="0 0 400 200"><path d="M0 200 L60 110 L95 150 L150 40 L200 120 L235 80 L290 160 L330 95 L400 170 L400 200 Z" fill="#000"></path></svg>
 <div class="wrap">
 <div class="top"><div class="kicker" data-i="s1">Guida all'Albania</div><div aria-label="Lingua" class="langs" data-noi="" id="langs" role="group"></div></div>
@@ -461,6 +481,7 @@ footer a{color:#fff}
 </header>
 <nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
 <div class="wrap">
+<a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
 <a data-i="s21" href="#besa">Besa</a>
 <a data-i="s22" href="#itinerari">Itinerari</a>
 <a data-i="s23" href="#luoghi">Luoghi</a>
