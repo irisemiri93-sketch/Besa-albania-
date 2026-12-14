@@ -496,14 +496,14 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .photo-credits summary{cursor:pointer}
 .photo-credits ul{margin:8px 0 0;padding-left:18px;columns:2 260px}
 /* Quiz e bottone fisso */
-.quiz{background:linear-gradient(135deg,#d01c1f,#9d1015);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:8px 0 22px;box-shadow:var(--shadow)}
-.quiz h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;color:#fff}
-.quiz p{margin:0;opacity:.92}
+.tquiz{background:linear-gradient(135deg,#d01c1f,#9d1015);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:8px 0 22px;box-shadow:var(--shadow)}
+.tquiz h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;color:#fff}
+.tquiz p{margin:0;opacity:.92}
 .quiz-start{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.quiz button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;transition:background .15s,transform .15s}
-.quiz button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
-.quiz .quiz-go,.quiz .quiz-see{background:#fff;color:#a3131a;border-color:#fff}
-.quiz .quiz-go:hover,.quiz .quiz-see:hover{background:#fff}
+.tquiz button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;transition:background .15s,transform .15s}
+.tquiz button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.tquiz .quiz-go,.tquiz .quiz-see{background:#fff;color:#a3131a;border-color:#fff}
+.tquiz .quiz-go:hover,.tquiz .quiz-see:hover{background:#fff}
 .quiz-step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8!important;margin-bottom:6px!important}
 .quiz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .quiz-bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:16px;overflow:hidden}
@@ -515,6 +515,42 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .ask-fab .fab-plis path:first-child{fill:#fff}
 .ask-fab .fab-plis path:last-child{fill:#d01c1f}
 .totop{bottom:76px}
+/* Il mio viaggio, da dove parti, case, audio */
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.trip-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.trip-card h3{font-family:var(--display);font-size:18px;margin:0 0 10px}
+.trip-h{margin-top:20px!important}
+.trip-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trip-list li{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600}
+.trip-rm{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.trip-empty{color:var(--muted);margin:0 0 8px}
+.trip-link{color:var(--red);font-weight:700;text-decoration:none}
+.trip-plan{margin:0;font-weight:600}
+.trip-count{color:var(--muted);margin:-4px 0 10px;font-size:14px}
+.trip-check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.trip-check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.4}
+.trip-check input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:1px}
+.trip-check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.trip-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trip-wa,.trip-copy{font:inherit;font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;cursor:pointer}
+.trip-wa{background:#25d366;color:#fff;border:0}
+.trip-copy{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#tripMsg{color:var(--muted);font-size:14px}
+.from{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.from h3{margin:0 0 10px;font-family:var(--display);font-size:17px}
+.from-opts{display:flex;flex-wrap:wrap;gap:8px}
+.from-opts button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.from-opts button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.from-txt{margin:12px 0 0;line-height:1.55}
+.host{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#17120f,#3a1416);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:14px 0 18px;box-shadow:var(--shadow)}
+.host h3{font-family:var(--display);font-weight:900;font-size:clamp(19px,2.2vw,24px);margin:0 0 6px;color:#fff}
+.host h3 em{font-style:normal;color:#ff5a5c}
+.host p{margin:0;max-width:60ch;opacity:.88;line-height:1.5}
+.host-btn{background:#fff;color:#a3131a;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;white-space:nowrap}
+@media (max-width:760px){.trip{grid-template-columns:1fr}}
+.phrase{position:relative}
+.phrase .play{position:absolute;right:10px;bottom:8px;font-size:16px;cursor:pointer;opacity:.75}
+.phrase .play:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -539,6 +575,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
 <a data-i="s28" href="#info">Prima di partire</a>
+<a data-i="s289" href="#viaggio">Il mio viaggio</a>
 <a data-i="s263" href="#commenti">Commenti</a>
 </div>
 </nav>
@@ -610,7 +647,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <section id="itinerari">
 <h2 data-i="s42">Piani di <em>viaggio</em></h2>
 <p class="sub" data-i="s43">Cinque itinerari pronti, dall'Italia. Scegli la durata; tocca un luogo per vederlo sulla mappa.</p>
-<div class="quiz" id="quiz" aria-live="polite"></div>
+<div class="tquiz" id="quiz" aria-live="polite"></div>
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
@@ -642,6 +679,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <h2 data-i="s57">Dormi da <em>albanesi</em></h2>
 <p class="sub" data-i="s58">Case, appartamenti e camere messi a disposizione da famiglie albanesi. Contatti diretti, senza commissioni.</p>
 <p class="casa-note" data-i="s59">La guida non gestisce prenotazioni né pagamenti: accordati direttamente con chi affitta e non versare anticipi senza una ricevuta o una garanzia.</p>
+<div class="host" id="hostBox"></div>
 <form class="casa-form" hidden="" id="casaForm">
 <h3 id="casaFormTitle">Aggiungi una casa</h3>
 <label class="full" for="cTitolo"><span data-i="s61">Titolo</span><input data-ia-placeholder="a62" id="cTitolo" maxlength="80" placeholder="Es. Casa in pietra con vista sul castello" required=""/></label>
@@ -701,6 +739,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <button aria-controls="p-alt" aria-selected="false" data-i="s154" id="t-alt" role="tab">Altro</button>
 </div>
 <div aria-labelledby="t-trag" class="ppanel" id="p-trag" role="tabpanel">
+<div class="from" id="fromBox"></div>
 <div class="tblwrap"><table class="tbl">
 <thead><tr><th data-i="s155">Rotta</th><th data-i="s156">Durata</th><th data-i="s157">Compagnie</th><th data-i="s158">Da (a persona)</th></tr></thead>
 <tbody>
@@ -776,6 +815,11 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <div><h3 data-i="s251">Muoversi a Tirana</h3><p data-i="s252">Autobus urbani in tempo reale su <a href="https://kujan.al/" rel="noopener" target="_blank">KuJan</a>, disponibile in italiano.</p></div>
 </div>
 </div>
+</section>
+<section id="viaggio">
+<h2 id="tripT">Il mio <em>viaggio</em></h2>
+<p class="sub" id="tripS"></p>
+<div class="trip" id="tripBox"></div>
 </section>
 <section id="commenti">
 <h2 data-i="s256">La tua <em>opinione</em></h2>
@@ -1092,7 +1136,8 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
     if(!curOk&&first)show(first);
     if(f==="fav"&&!first)card.innerHTML=`<p class="alb" style="margin:0">${u("nofav")}</p>`;
   }
-  function markFavs(){P.forEach(p=>{rows[p.id].querySelector(".star").textContent=favs.has(p.id)?"★":""})}
+  function markFavs(){P.forEach(p=>{rows[p.id].querySelector(".star").textContent=favs.has(p.id)?"★":""});dispatchEvent(new Event("besa-fav"))}
+  window.__P=P;window.__unfav=id=>{favs.delete(id);store.set("alb-fav",[...favs]);markFavs();if(typeof show==="function"&&current===id)show(id)};
   markFavs();
   document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>applyFilter(c.dataset.f)));
   show(current);
@@ -1142,7 +1187,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
   const getPlan=id=>(id==="custom"&&CUSTOM)?CUSTOM:(IT.find(x=>x.id===id)||IT[0]);
   const dur=it=>it.custom?u("customDays",it.days.length):it.d;
   function plan(id){
-    const it=getPlan(id);curPlan=it.id;
+    const it=getPlan(id);curPlan=it.id;setTimeout(()=>dispatchEvent(new Event("besa-plan")));
     const h=v=>it.custom?escP(v):v;
     plans.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===it.id?"true":"false"));
     intro.innerHTML=`${it.custom?`<p class="plan-custom">${u("customNote")}</p>${it.v?`<p class="plan-check"><b>${escP(u("vOk",it.v.ore))}</b>${it.v.note&&it.v.note.length?` ${escP(u("vNotes"))} ${it.v.note.map(escP).join(" ")}`:""}</p>`:""}`:""}${it.i?`<p>${h(it.i)}</p>`:""}${it.m&&it.m.length?`<div class="plan-meta">${it.m.map(x=>`<span>${h(x)}</span>`).join("")}</div>`:""}<div class="plan-actions"><button class="mini" id="copyPlan">${u("copyPlan")}</button>${it.custom?`<button class="mini del" id="delPlan">${u("del")}</button>`:""}<span class="msg" id="copyMsg" aria-live="polite" style="font-size:13px;color:var(--muted)"></span></div>`;
@@ -1645,6 +1690,90 @@ if(fab&&sec){const F={it:"Chiedi a Besa",sq:"Pyet Besën",en:"Ask Besa",de:"Frag
  let inView=false;new IntersectionObserver(e=>{inView=e[0].isIntersecting;upd()},{threshold:.15}).observe(sec);
  const upd=()=>fab.classList.toggle("show",scrollY>500&&!inView);addEventListener("scroll",upd,{passive:true});
  fab.onclick=()=>{sec.scrollIntoView({behavior:"smooth"});setTimeout(()=>{const i=document.getElementById("besaIn");if(i)i.focus({preventScroll:true})},600)};}
+})();
+</script>
+<script>
+(()=>{
+const T={
+it:{vt:"Il mio <em>viaggio</em>",vs:"Tutto quello che scegli su Besa, in un posto solo. Resta salvato su questo telefono.",places:"Luoghi salvati",none:"Non hai ancora salvato luoghi. Apri un luogo e tocca «Salva».",go:"Vai ai luoghi",plan:"Itinerario scelto",check:"Checklist prima di partire",done:"{0} di {1} fatte",wa:"Manda su WhatsApp",copy:"Copia",copied:"Copiato!",rm:"Togli",title:"Il mio viaggio in Albania",
+c:["Carta d'identità valida per l'espatrio o passaporto","Traghetto o volo prenotato","Alloggio prenotato (a luglio e agosto con mesi di anticipo)","Piano dati per l'Albania: il roaming UE non vale","Mappe offline scaricate (Theth, Valbona, Riviera)","Contanti in lek","Patente italiana valida","Con l'auto tua: carta verde valida per l'Albania"],
+from:"Da dove parti?",fromOpts:["Nord Italia","Centro Italia","Puglia","Sud e isole"],
+fromTxt:["Il modo più veloce è un volo diretto per Tirana (circa 1h–1h30). Con l'auto, il traghetto Ancona → Durazzo (circa 16 h) ti evita la strada fino in Puglia.","Volo per Tirana, oppure traghetto: Ancona → Durazzo (circa 16 h) o Bari → Durazzo (8 h 30–10 h, anche di notte).","Sei nel posto giusto: Brindisi → Valona (5–7 h) è la via più breve per la Riviera, Bari → Durazzo (8 h 30–10 h) la più comoda per Tirana e il nord.","Volo per Tirana da molte città. Se viaggi in auto, scendi in Puglia: Brindisi → Valona per il sud, Bari → Durazzo per Tirana."],
+host:"Hai una casa in <em>Albania</em>?",hostTxt:"Se la tua famiglia affitta una casa, un appartamento o una camera, Besa può farla conoscere ai viaggiatori italiani. Contatto diretto con gli ospiti, senza commissioni.",hostBtn:"Proponi la tua casa",hostMsg:"Ciao Iris, vorrei proporre la mia casa su Besa.",listen:"Ascolta"},
+sq:{vt:"Udhëtimi <em>im</em>",vs:"Gjithçka që zgjedh në Besa, në një vend të vetëm. Ruhet në këtë telefon.",places:"Vendet e ruajtura",none:"Ende s'ke ruajtur vende. Hap një vend dhe shtyp «Ruaj».",go:"Shko te vendet",plan:"Itinerari i zgjedhur",check:"Lista para nisjes",done:"{0} nga {1} të bëra",wa:"Dërgo në WhatsApp",copy:"Kopjo",copied:"U kopjua!",rm:"Hiq",title:"Udhëtimi im në Shqipëri",
+c:["Kartë identiteti e vlefshme për jashtë ose pasaportë","Traget ose avion i rezervuar","Akomodim i rezervuar (për korrik e gusht muaj më parë)","Paketë interneti për Shqipërinë: roaming-u i BE-së nuk vlen","Harta offline të shkarkuara (Theth, Valbonë, Riviera)","Para në lekë","Patentë italiane e vlefshme","Me makinën tënde: karton jeshil i vlefshëm për Shqipërinë"],
+from:"Nga niset?",fromOpts:["Italia e Veriut","Italia e Mesme","Puglia","Jugu dhe ishujt"],
+fromTxt:["Mënyra më e shpejtë është një fluturim direkt për në Tiranë (rreth 1–1,5 orë). Me makinë, trageti Ankona → Durrës (rreth 16 orë) të kursen rrugën deri në Puglia.","Fluturim për në Tiranë, ose traget: Ankona → Durrës (rreth 16 orë) ose Bari → Durrës (8,5–10 orë, edhe natën).","Je në vendin e duhur: Brindisi → Vlorë (5–7 orë) është rruga më e shkurtër për Rivierën, Bari → Durrës (8,5–10 orë) më e rehatshmja për Tiranën dhe veriun.","Fluturim për në Tiranë nga shumë qytete. Me makinë, zbrit në Puglia: Brindisi → Vlorë për jugun, Bari → Durrës për Tiranën."],
+host:"Ke një shtëpi në <em>Shqipëri</em>?",hostTxt:"Nëse familja jote jep me qira një shtëpi, apartament ose dhomë, Besa mund ta bëjë të njohur te udhëtarët italianë. Kontakt i drejtpërdrejtë me mysafirët, pa komisione.",hostBtn:"Propozo shtëpinë tënde",hostMsg:"Përshëndetje Iris, do të doja të propozoja shtëpinë time në Besa.",listen:"Dëgjo"},
+en:{vt:"My <em>trip</em>",vs:"Everything you pick on Besa, in one place. It stays saved on this phone.",places:"Saved places",none:"You haven't saved any places yet. Open a place and tap «Save».",go:"Go to places",plan:"Chosen itinerary",check:"Before-you-go checklist",done:"{0} of {1} done",wa:"Send on WhatsApp",copy:"Copy",copied:"Copied!",rm:"Remove",title:"My trip to Albania",
+c:["ID card valid for travel or passport","Ferry or flight booked","Accommodation booked (months ahead for July and August)","Data plan for Albania: EU roaming doesn't apply","Offline maps downloaded (Theth, Valbona, Riviera)","Cash in lek","Valid driving licence","With your own car: green card valid for Albania"],
+from:"Where are you leaving from?",fromOpts:["Northern Italy","Central Italy","Puglia","South and islands"],
+fromTxt:["The fastest way is a direct flight to Tirana (about 1h–1h30). With a car, the Ancona → Durrës ferry (about 16 h) saves you the drive to Puglia.","Fly to Tirana, or take a ferry: Ancona → Durrës (about 16 h) or Bari → Durrës (8 h 30–10 h, also overnight).","You're in the right place: Brindisi → Vlorë (5–7 h) is the shortest route to the Riviera, Bari → Durrës (8 h 30–10 h) the easiest for Tirana and the north.","Fly to Tirana from many cities. By car, head to Puglia: Brindisi → Vlorë for the south, Bari → Durrës for Tirana."],
+host:"Do you have a home in <em>Albania</em>?",hostTxt:"If your family rents out a house, flat or room, Besa can introduce it to Italian travellers. Direct contact with guests, no commission.",hostBtn:"Propose your home",hostMsg:"Hi Iris, I'd like to propose my home on Besa.",listen:"Listen"},
+de:{vt:"Meine <em>Reise</em>",vs:"Alles, was du auf Besa auswählst, an einem Ort. Es bleibt auf diesem Handy gespeichert.",places:"Gespeicherte Orte",none:"Du hast noch keine Orte gespeichert. Öffne einen Ort und tippe auf «Speichern».",go:"Zu den Orten",plan:"Gewählte Route",check:"Checkliste vor der Abreise",done:"{0} von {1} erledigt",wa:"Per WhatsApp senden",copy:"Kopieren",copied:"Kopiert!",rm:"Entfernen",title:"Meine Reise nach Albanien",
+c:["Gültiger Personalausweis oder Reisepass","Fähre oder Flug gebucht","Unterkunft gebucht (für Juli und August Monate im Voraus)","Datentarif für Albanien: EU-Roaming gilt nicht","Offline-Karten geladen (Theth, Valbona, Riviera)","Bargeld in Lek","Gültiger Führerschein","Mit eigenem Auto: Grüne Karte gültig für Albanien"],
+from:"Von wo reist du an?",fromOpts:["Norditalien","Mittelitalien","Apulien","Süden und Inseln"],
+fromTxt:["Am schnellsten geht es mit einem Direktflug nach Tirana (ca. 1–1,5 h). Mit dem Auto spart dir die Fähre Ancona → Durrës (ca. 16 h) die Fahrt bis Apulien.","Flug nach Tirana oder Fähre: Ancona → Durrës (ca. 16 h) oder Bari → Durrës (8,5–10 h, auch nachts).","Du bist richtig: Brindisi → Vlorë (5–7 h) ist der kürzeste Weg zur Riviera, Bari → Durrës (8,5–10 h) der bequemste nach Tirana und in den Norden.","Flug nach Tirana aus vielen Städten. Mit dem Auto nach Apulien: Brindisi → Vlorë für den Süden, Bari → Durrës für Tirana."],
+host:"Hast du ein Haus in <em>Albanien</em>?",hostTxt:"Wenn deine Familie ein Haus, eine Wohnung oder ein Zimmer vermietet, kann Besa es italienischen Reisenden vorstellen. Direkter Kontakt zu den Gästen, ohne Provision.",hostBtn:"Dein Haus vorschlagen",hostMsg:"Hallo Iris, ich möchte mein Haus auf Besa vorschlagen.",listen:"Anhören"},
+fr:{vt:"Mon <em>voyage</em>",vs:"Tout ce que tu choisis sur Besa, au même endroit. C'est enregistré sur ce téléphone.",places:"Lieux enregistrés",none:"Tu n'as encore enregistré aucun lieu. Ouvre un lieu et touche «Enregistrer».",go:"Voir les lieux",plan:"Itinéraire choisi",check:"Check-list avant le départ",done:"{0} sur {1} faits",wa:"Envoyer sur WhatsApp",copy:"Copier",copied:"Copié !",rm:"Retirer",title:"Mon voyage en Albanie",
+c:["Carte d'identité valide pour l'étranger ou passeport","Ferry ou vol réservé","Logement réservé (des mois à l'avance pour juillet et août)","Forfait data pour l'Albanie : le roaming UE ne s'applique pas","Cartes hors ligne téléchargées (Theth, Valbona, Riviera)","Espèces en lek","Permis de conduire valide","Avec ta voiture : carte verte valable pour l'Albanie"],
+from:"D'où pars-tu ?",fromOpts:["Nord de l'Italie","Centre de l'Italie","Pouilles","Sud et îles"],
+fromTxt:["Le plus rapide est un vol direct pour Tirana (environ 1h–1h30). En voiture, le ferry Ancône → Durrës (environ 16 h) t'évite la route jusqu'aux Pouilles.","Vol pour Tirana, ou ferry : Ancône → Durrës (environ 16 h) ou Bari → Durrës (8 h 30–10 h, aussi de nuit).","Tu es au bon endroit : Brindisi → Vlorë (5–7 h) est la route la plus courte pour la Riviera, Bari → Durrës (8 h 30–10 h) la plus pratique pour Tirana et le nord.","Vol pour Tirana depuis de nombreuses villes. En voiture, descends dans les Pouilles : Brindisi → Vlorë pour le sud, Bari → Durrës pour Tirana."],
+host:"Tu as une maison en <em>Albanie</em> ?",hostTxt:"Si ta famille loue une maison, un appartement ou une chambre, Besa peut la faire connaître aux voyageurs italiens. Contact direct avec les hôtes, sans commission.",hostBtn:"Propose ta maison",hostMsg:"Bonjour Iris, je voudrais proposer ma maison sur Besa.",listen:"Écouter"},
+es:{vt:"Mi <em>viaje</em>",vs:"Todo lo que eliges en Besa, en un solo lugar. Se queda guardado en este teléfono.",places:"Lugares guardados",none:"Aún no has guardado lugares. Abre un lugar y toca «Guardar».",go:"Ir a los lugares",plan:"Itinerario elegido",check:"Checklist antes de salir",done:"{0} de {1} hechas",wa:"Enviar por WhatsApp",copy:"Copiar",copied:"¡Copiado!",rm:"Quitar",title:"Mi viaje a Albania",
+c:["DNI válido para viajar o pasaporte","Ferry o vuelo reservado","Alojamiento reservado (para julio y agosto con meses de antelación)","Plan de datos para Albania: el roaming UE no vale","Mapas offline descargados (Theth, Valbona, Riviera)","Efectivo en lek","Carné de conducir válido","Con tu coche: carta verde válida para Albania"],
+from:"¿Desde dónde sales?",fromOpts:["Norte de Italia","Centro de Italia","Apulia","Sur e islas"],
+fromTxt:["Lo más rápido es un vuelo directo a Tirana (aprox. 1h–1h30). Con coche, el ferry Ancona → Durrës (aprox. 16 h) te ahorra el viaje hasta Apulia.","Vuelo a Tirana, o ferry: Ancona → Durrës (aprox. 16 h) o Bari → Durrës (8 h 30–10 h, también de noche).","Estás en el sitio ideal: Brindisi → Vlorë (5–7 h) es la ruta más corta a la Riviera, Bari → Durrës (8 h 30–10 h) la más cómoda para Tirana y el norte.","Vuelo a Tirana desde muchas ciudades. En coche, baja a Apulia: Brindisi → Vlorë para el sur, Bari → Durrës para Tirana."],
+host:"¿Tienes una casa en <em>Albania</em>?",hostTxt:"Si tu familia alquila una casa, un piso o una habitación, Besa puede darla a conocer a los viajeros italianos. Contacto directo con los huéspedes, sin comisiones.",hostBtn:"Propón tu casa",hostMsg:"Hola Iris, me gustaría proponer mi casa en Besa.",listen:"Escuchar"}};
+// Contatto di Iris per le case (da compilare): numero WhatsApp senza + o spazi, oppure email
+const HOST_WA="", HOST_MAIL="";
+const L=()=>T[document.documentElement.lang]||T.it;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const $=id=>document.getElementById(id);
+// 1 + 2: Il mio viaggio
+function trip(){const t=L(),box=$("tripBox");if(!box)return;
+ const P=window.__P||[],favs=get("alb-fav",[]),saved=P.filter(p=>favs.includes(p.id));
+ const pb=document.querySelector("#plans [aria-pressed='true']"),plan=pb?pb.innerText.replace(/\s*\n+\s*/g," · "):"";
+ const chk=get("besa-check",[]),n=chk.filter(Boolean).length;
+ $("tripT").innerHTML=t.vt;$("tripS").textContent=t.vs;
+ box.innerHTML=`<div class="trip-card"><h3>${t.places}</h3>${saved.length?`<ul class="trip-list">${saved.map(p=>`<li><span>★ ${esc(p.n)}</span><button type="button" class="trip-rm" data-id="${esc(p.id)}" aria-label="${t.rm}">×</button></li>`).join("")}</ul>`:`<p class="trip-empty">${t.none}</p><a class="trip-link" href="#luoghi">${t.go} →</a>`}
+ ${plan?`<h3 class="trip-h">${t.plan}</h3><p class="trip-plan">${esc(plan)}</p>`:""}</div>
+ <div class="trip-card"><h3>${t.check}</h3><p class="trip-count">${t.done.replace("{0}",n).replace("{1}",t.c.length)}</p><ul class="trip-check">${t.c.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${chk[i]?"checked":""}> <span>${c}</span></label></li>`).join("")}</ul></div>
+ <div class="trip-actions"><a class="trip-wa" id="tripWa" target="_blank" rel="noopener">${t.wa}</a><button type="button" class="trip-copy" id="tripCopy">${t.copy}</button><span id="tripMsg" aria-live="polite"></span></div>`;
+ const txt=()=>{const c=get("besa-check",[]);return `${t.title}\n\n${t.places}:\n${saved.length?saved.map(p=>"★ "+p.n).join("\n"):"—"}${plan?`\n\n${t.plan}: ${plan}`:""}\n\n${t.check}:\n${t.c.map((x,i)=>(c[i]?"✅ ":"⬜ ")+x).join("\n")}\n\n${location.origin}/`};
+ $("tripWa").href="https://wa.me/?text="+encodeURIComponent(txt());
+ $("tripCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt());$("tripMsg").textContent=t.copied}catch(_){}};
+ box.querySelectorAll(".trip-check input").forEach(i=>i.onchange=()=>{const c=get("besa-check",[]);c[+i.dataset.i]=i.checked;set("besa-check",c);trip()});
+ box.querySelectorAll(".trip-rm").forEach(b=>b.onclick=()=>{window.__unfav?window.__unfav(b.dataset.id):set("alb-fav",get("alb-fav",[]).filter(x=>x!==b.dataset.id));trip()});}
+// 5: Da dove parti
+let fromSel=-1;
+function from(){const t=L(),box=$("fromBox");if(!box)return;
+ box.innerHTML=`<h3>${t.from}</h3><div class="from-opts">${t.fromOpts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===fromSel}">${o}</button>`).join("")}</div>${fromSel>=0?`<p class="from-txt">${t.fromTxt[fromSel]}</p>`:""}`;
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{fromSel=+b.dataset.i;from()});}
+// 6: Hai una casa
+function host(){const t=L(),box=$("hostBox");if(!box)return;
+ const href=HOST_WA?`https://wa.me/${HOST_WA}?text=${encodeURIComponent(t.hostMsg)}`:HOST_MAIL?`mailto:${HOST_MAIL}?subject=${encodeURIComponent("Besa")}&body=${encodeURIComponent(t.hostMsg)}`:"";
+ box.innerHTML=`<div><h3>${t.host}</h3><p>${t.hostTxt}</p></div>${href?`<a class="host-btn" href="${href}" target="_blank" rel="noopener">${t.hostBtn} →</a>`:""}`;}
+// 4: audio frasi (registrazioni in audio/frasi/N.mp3, altrimenti voce albanese del dispositivo se c'è)
+const AUD=[];let sqVoice=null;
+function voices(){try{sqVoice=(speechSynthesis.getVoices()||[]).find(v=>/^sq/i.test(v.lang))||null}catch(_){}}
+if("speechSynthesis" in window){voices();speechSynthesis.onvoiceschanged=()=>{voices();audioBtns()}}
+function audioBtns(){const t=L();document.querySelectorAll("#phrases .phrase").forEach((b,i)=>{
+ const has=AUD[i]===true||sqVoice;let s=b.querySelector(".play");
+ if(!has){if(s)s.remove();return}
+ if(!s){s=document.createElement("span");s.className="play";s.setAttribute("role","button");s.tabIndex=0;b.appendChild(s);
+  const play=e=>{e.stopPropagation();const sq=b.querySelector(".sq").textContent;
+   if(AUD[i]===true){new Audio(`audio/frasi/${i+1}.mp3`).play().catch(()=>{})}
+   else if(sqVoice){const u=new SpeechSynthesisUtterance(sq);u.voice=sqVoice;u.lang=sqVoice.lang;speechSynthesis.cancel();speechSynthesis.speak(u)}};
+  s.onclick=play;s.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")play(e)}}
+ s.textContent="🔊";s.title=t.listen;s.setAttribute("aria-label",t.listen)})}
+document.querySelectorAll("#phrases .phrase").forEach((_,i)=>fetch(`audio/frasi/${i+1}.mp3`,{method:"HEAD"}).then(r=>{AUD[i]=r.ok&&/audio/.test(r.headers.get("content-type")||"");audioBtns()}).catch(()=>{}));
+function all(){trip();from();host();audioBtns()}
+all();
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+new MutationObserver(()=>audioBtns()).observe($("phrases"),{childList:true});
+addEventListener("besa-fav",trip);addEventListener("besa-plan",trip);
 })();
 </script>
 </body>
