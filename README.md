@@ -1,6 +1,6 @@
 # Besa – guida all'Albania
 
-Sito statico (cartella `public/`) + Cloudflare Pages Functions (cartella `functions/`):
+Sito statico (cartella `public/`) + API (cartella `functions/`). Funziona sia come Cloudflare **Worker** (`wrangler.jsonc` + `src/worker.js`, lo spazio KV si crea da solo) sia come progetto **Pages**:
 
 - `functions/api/chat.js` – chat con Besa tramite l'API di Claude (chiave segreta `ANTHROPIC_API_KEY`, limite 60 domande/ora per visitatore).
 - `functions/api/case.js`, `functions/api/case/[id].js` – elenco delle case, salvato nel KV `BESA_KV`. Solo chi conosce `ADMIN_PASSWORD` può aggiungere, modificare o eliminare.
