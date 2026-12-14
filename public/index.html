@@ -470,18 +470,77 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .brand{display:flex;align-items:center;gap:12px}
 .brand .plis{width:40px;height:32px;color:#fff;flex:0 0 auto}
 .besa-av .plis{width:32px;height:26px;color:#fff;margin-top:2px}
+/* Apertura più compatta */
+.hero{padding:20px 0 24px}
+@media (min-width:900px){.hero{padding:26px 0 30px}}
+.hero h1{font-size:clamp(46px,9vw,104px);margin:8px 0 4px}
+.logo{padding-top:clamp(30px,6.5vw,72px)}
+.logo-plis{width:clamp(40px,9vw,100px)}
+.hero p.lead{margin-top:6px}
+.cta{margin-top:16px;gap:8px}
+.cta a{padding:10px 16px;font-size:14px}
+.facts{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div{padding:9px 12px}
+.facts b{font-size:clamp(14px,1.5vw,17px)}
+.facts small{font-size:11.5px;margin-top:1px}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:620px){.hero .top{gap:8px}.hero p.lead{font-size:16px}.hero p.lead[data-i="s4"]{font-size:14px!important}.cta a{padding:8px 13px;font-size:13px}.facts div{padding:8px 9px}.facts b{font-size:13.5px}.facts small{font-size:10.5px}}
+/* About Albania, crediti nel footer */
+#storia .facts{background:var(--surface);border:1px solid var(--line);color:var(--ink);backdrop-filter:none;margin:18px 0 26px;box-shadow:var(--shadow)}
+#storia .facts div{border-color:var(--line)}
+#storia .facts b{color:var(--red)}
+#storia .facts small{opacity:1;color:var(--muted)}
+.story{padding-top:220px}
+@media (max-width:760px){.story{padding-top:200px}}
+.photo-credits{margin-top:14px;font-size:12px;opacity:.75}
+.photo-credits summary{cursor:pointer}
+.photo-credits ul{margin:8px 0 0;padding-left:18px;columns:2 260px}
 </style>
 </head>
 <body>
 <header class="hero">
-<a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg" rel="noopener" target="_blank">Berat · Wolfgang Sauber · CC BY-SA 4.0</a>
 <svg aria-hidden="true" class="peaks" viewbox="0 0 400 200"><path d="M0 200 L60 110 L95 150 L150 40 L200 120 L235 80 L290 160 L330 95 L400 170 L400 200 Z" fill="#000"></path></svg>
 <div class="wrap">
 <div class="top"><div class="kicker" data-i="s1">Guida all'Albania</div><div aria-label="Lingua" class="langs" data-noi="" id="langs" role="group"></div></div>
 <div class="logo"><svg aria-hidden="true" class="logo-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#fff"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#d01c1f"/></svg><h1 data-i="s2">Bes<span>a</span></h1></div>
 <p class="lead" data-i="s3"><b>Besa è una promessa albanese. La nostra: farti sentire a casa.</b></p>
 <p class="lead" data-i="s4" style="font-size:16px;opacity:.9">In Albania l'ospite è sacro. Chiedi a Besa come scoprire il Paese delle Aquile, dalle Alpi al mare ionico, insieme a chi ci vive.</p>
-<div class="cta"><a class="light" data-i="s5" href="#besa">Chiedi a Besa</a><a data-i="s6" href="#itinerari">Scegli il tuo itinerario</a><a data-i="s7" href="#info">Prima di partire</a></div>
+</div>
+</header>
+<nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
+<div class="wrap">
+<a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
+<a data-i="s270" href="#storia-besa">Chi sono</a>
+<a data-i="s25" href="#storia">About Albania</a>
+<a data-i="s5" href="#besa">Chiedi a Besa</a>
+<a data-i="s22" href="#itinerari">Itinerari</a>
+<a data-i="s23" href="#luoghi">Luoghi</a>
+<a data-i="s24" href="#case">Case</a>
+<a data-i="s26" href="#cucina">Cucina</a>
+<a data-i="s27" href="#frasi">Frasi utili</a>
+<a data-i="s28" href="#info">Prima di partire</a>
+<a data-i="s263" href="#commenti">Commenti</a>
+</div>
+</nav>
+<main class="wrap">
+<section id="storia-besa">
+<h2 data-i="s271">Chi c'è dietro <em>Besa</em></h2>
+<div class="story">
+<div class="story-text">
+<p data-i="s273">Dieci anni fa ho fatto le valigie e sono partita per Milano. Mi sono costruita una vita qui, ma l'Albania non l'ho mai lasciata davvero. È rimasta nella lingua che parlo al telefono con mia madre, nei sapori che cerco, nella nostalgia che arriva all'improvviso.</p>
+<p data-i="s274">Poi è successa una cosa che non mi aspettavo. I miei amici hanno iniziato a guardare all'Albania con curiosità. Prima uno, poi un altro, poi tutti: «Iris, dove vado? Cosa devo vedere? Cosa devo mangiare? Com'è la gente?».</p>
+<p data-i="s275">Ogni volta rispondevo con messaggi lunghissimi. E ogni volta mi accorgevo che non stavo solo dando consigli di viaggio: stavo raccontando casa mia. I villaggi di pietra, il mare del sud, le montagne del nord, e quel modo tutto nostro di accogliere chi arriva.</p>
+<p data-i="s277">Così ho deciso di mettere tutto in un posto solo. Ho chiamato questo posto Besa, come la parola più importante della nostra cultura: la promessa data, quella che non si rompe mai.</p>
+<p data-i="s278">Besa è la mia promessa a te. Ti accompagnerò passo dopo passo, come farebbe un'amica albanese: ti dirò dove andare, cosa assaggiare, come salutare. E ti aiuterò a trovare una casa dove sentirti accolto davvero.</p>
+<p data-i="s279">Oggi, quando qualcuno mi scrive per chiedermi un consiglio, rispondo sorridendo: «Chiedi a Besa».</p>
+<p class="story-hello" data-i="s280">Mirë se vjen, benvenuto a casa mia.</p>
+<p class="story-sign">— <span data-i="s276">Iris</span></p>
+</div>
+</div>
+</section>
+<section id="storia">
+<h2 data-i="s83">Storia in <em>10 tappe</em></h2>
+<p class="sub" data-i="s84">Dagli Illiri al cammino verso l'Unione Europea.</p>
 <div class="facts">
 <div><b data-i="s8">Tirana</b><small data-i="s9">Capitale</small></div>
 <div><b data-i="s10">≈2,4 mln</b><small data-i="s11">Abitanti (censimento 2023)</small></div>
@@ -490,24 +549,19 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <div><b data-i="s16">28.11.1912</b><small data-i="s17">Indipendenza</small></div>
 <div><b data-i="s18">72 km</b><small data-i="s19">Dalla Puglia (canale d'Otranto)</small></div>
 </div>
-</div>
-</header>
-<nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
-<div class="wrap">
-<a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
-<a data-i="s21" href="#besa">Besa</a>
-<a data-i="s22" href="#itinerari">Itinerari</a>
-<a data-i="s23" href="#luoghi">Luoghi</a>
-<a data-i="s24" href="#case">Case</a>
-<a data-i="s25" href="#storia">Storia</a>
-<a data-i="s26" href="#cucina">Cucina</a>
-<a data-i="s27" href="#frasi">Frasi utili</a>
-<a data-i="s28" href="#info">Prima di partire</a>
-<a data-i="s270" href="#storia-besa">Chi siamo</a>
-<a data-i="s263" href="#commenti">Commenti</a>
-</div>
-</nav>
-<main class="wrap">
+<ol class="timeline">
+<li><div class="yr" data-i="s85">Antichità</div><h3 data-i="s86">Illiri, Greci e Romani</h3><p data-i="s87">Gli Illiri popolano la regione; nascono colonie greche come Apollonia e Dyrrachion (Durazzo), da cui parte la romana Via Egnatia verso Bisanzio.</p></li>
+<li><div class="yr" data-i="s88">1443–1468</div><h3 data-i="s89">Skanderbeg</h3><p data-i="s90">Giorgio Castriota guida la resistenza contro gli Ottomani da Krujë. È l'eroe nazionale; la bandiera riprende l'aquila del suo stemma.</p></li>
+<li><div class="yr" data-i="s91">1468–1912</div><h3 data-i="s92">Epoca ottomana</h3><p data-i="s93">Oltre quattro secoli di dominio: arrivano l'Islam, i bazar e le città-museo di Berat e Gjirokastër.</p></li>
+<li><div class="yr" data-i="s94">XV secolo</div><h3 data-i="s95">La diaspora arbëreshë</h3><p data-i="s96">Migliaia di albanesi si rifugiano nel Sud Italia. Le comunità arbëreshë in Calabria, Sicilia, Puglia e Basilicata parlano ancora l'antica lingua.</p></li>
+<li><div class="yr" data-i="s97">1912</div><h3 data-i="s98">Indipendenza</h3><p data-i="s99">Il 28 novembre Ismail Qemali proclama l'indipendenza a Valona (Vlorë).</p></li>
+<li><div class="yr" data-i="s100">1939–1943</div><h3 data-i="s101">Occupazione italiana</h3><p data-i="s102">L'Italia fascista invade il Paese nell'aprile 1939; poi l'occupazione tedesca fino al 1944.</p></li>
+<li><div class="yr" data-i="s103">1944–1985</div><h3 data-i="s104">Il regime di Enver Hoxha</h3><p data-i="s105">Uno dei comunismi più isolati al mondo. Restano centinaia di migliaia di bunker di cemento sparsi per il Paese.</p></li>
+<li><div class="yr" data-i="s106">1991</div><h3 data-i="s107">La nave Vlora</h3><p data-i="s108">Caduto il regime, l'8 agosto circa 20.000 persone sbarcano a Bari su un mercantile: un'immagine rimasta nella memoria italiana.</p></li>
+<li><div class="yr" data-i="s109">2009</div><h3 data-i="s110">Nella NATO</h3><p data-i="s111">L'Albania entra nell'Alleanza Atlantica.</p></li>
+<li><div class="yr" data-i="s112">2014 →</div><h3 data-i="s113">Verso l'UE</h3><p data-i="s114">Candidata ufficiale all'Unione Europea dal 2014; i negoziati di adesione sono aperti dal 2022.</p></li>
+</ol>
+</section>
 <section id="besa">
 <div class="besa">
 <div class="besa-head">
@@ -586,22 +640,6 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <label for="fIt"><input id="fIt" type="checkbox"/> <span data-i="s81">Solo chi parla italiano</span></label>
 </div>
 <div class="casas" id="casas"><div class="empty">Caricamento delle case…</div></div>
-</section>
-<section id="storia">
-<h2 data-i="s83">Storia in <em>10 tappe</em></h2>
-<p class="sub" data-i="s84">Dagli Illiri al cammino verso l'Unione Europea.</p>
-<ol class="timeline">
-<li><div class="yr" data-i="s85">Antichità</div><h3 data-i="s86">Illiri, Greci e Romani</h3><p data-i="s87">Gli Illiri popolano la regione; nascono colonie greche come Apollonia e Dyrrachion (Durazzo), da cui parte la romana Via Egnatia verso Bisanzio.</p></li>
-<li><div class="yr" data-i="s88">1443–1468</div><h3 data-i="s89">Skanderbeg</h3><p data-i="s90">Giorgio Castriota guida la resistenza contro gli Ottomani da Krujë. È l'eroe nazionale; la bandiera riprende l'aquila del suo stemma.</p></li>
-<li><div class="yr" data-i="s91">1468–1912</div><h3 data-i="s92">Epoca ottomana</h3><p data-i="s93">Oltre quattro secoli di dominio: arrivano l'Islam, i bazar e le città-museo di Berat e Gjirokastër.</p></li>
-<li><div class="yr" data-i="s94">XV secolo</div><h3 data-i="s95">La diaspora arbëreshë</h3><p data-i="s96">Migliaia di albanesi si rifugiano nel Sud Italia. Le comunità arbëreshë in Calabria, Sicilia, Puglia e Basilicata parlano ancora l'antica lingua.</p></li>
-<li><div class="yr" data-i="s97">1912</div><h3 data-i="s98">Indipendenza</h3><p data-i="s99">Il 28 novembre Ismail Qemali proclama l'indipendenza a Valona (Vlorë).</p></li>
-<li><div class="yr" data-i="s100">1939–1943</div><h3 data-i="s101">Occupazione italiana</h3><p data-i="s102">L'Italia fascista invade il Paese nell'aprile 1939; poi l'occupazione tedesca fino al 1944.</p></li>
-<li><div class="yr" data-i="s103">1944–1985</div><h3 data-i="s104">Il regime di Enver Hoxha</h3><p data-i="s105">Uno dei comunismi più isolati al mondo. Restano centinaia di migliaia di bunker di cemento sparsi per il Paese.</p></li>
-<li><div class="yr" data-i="s106">1991</div><h3 data-i="s107">La nave Vlora</h3><p data-i="s108">Caduto il regime, l'8 agosto circa 20.000 persone sbarcano a Bari su un mercantile: un'immagine rimasta nella memoria italiana.</p></li>
-<li><div class="yr" data-i="s109">2009</div><h3 data-i="s110">Nella NATO</h3><p data-i="s111">L'Albania entra nell'Alleanza Atlantica.</p></li>
-<li><div class="yr" data-i="s112">2014 →</div><h3 data-i="s113">Verso l'UE</h3><p data-i="s114">Candidata ufficiale all'Unione Europea dal 2014; i negoziati di adesione sono aperti dal 2022.</p></li>
-</ol>
 </section>
 <section id="cucina">
 <h2 data-i="s115">A <em>tavola</em></h2>
@@ -718,22 +756,6 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 </div>
 </div>
 </section>
-<section id="storia-besa">
-<h2 data-i="s271">Chi c'è dietro <em>Besa</em></h2>
-<div class="story">
-<div class="story-quote"><svg aria-hidden="true" class="story-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><p data-i="s272">«Chiedi a Besa»</p></div>
-<div class="story-text">
-<p data-i="s273">Dieci anni fa ho fatto le valigie e sono partita per Milano. Mi sono costruita una vita qui, ma l'Albania non l'ho mai lasciata davvero. È rimasta nella lingua che parlo al telefono con mia madre, nei sapori che cerco, nella nostalgia che arriva all'improvviso.</p>
-<p data-i="s274">Poi è successa una cosa che non mi aspettavo. I miei amici hanno iniziato a guardare all'Albania con curiosità. Prima uno, poi un altro, poi tutti: «Iris, dove vado? Cosa devo vedere? Cosa devo mangiare? Com'è la gente?».</p>
-<p data-i="s275">Ogni volta rispondevo con messaggi lunghissimi. E ogni volta mi accorgevo che non stavo solo dando consigli di viaggio: stavo raccontando casa mia. I villaggi di pietra, il mare del sud, le montagne del nord, e quel modo tutto nostro di accogliere chi arriva.</p>
-<p data-i="s277">Così ho deciso di mettere tutto in un posto solo. Ho chiamato questo posto Besa, come la parola più importante della nostra cultura: la promessa data, quella che non si rompe mai.</p>
-<p data-i="s278">Besa è la mia promessa a te. Ti accompagnerò passo dopo passo, come farebbe un'amica albanese: ti dirò dove andare, cosa assaggiare, come salutare. E ti aiuterò a trovare una casa dove sentirti accolto davvero.</p>
-<p data-i="s279">Oggi, quando qualcuno mi scrive per chiedermi un consiglio, rispondo sorridendo: «Chiedi a Besa».</p>
-<p class="story-hello" data-i="s280">Mirë se vjen, benvenuto a casa mia.</p>
-<p class="story-sign">— <span data-i="s276">Iris</span></p>
-</div>
-</div>
-</section>
 <section id="commenti">
 <h2 data-i="s256">La tua <em>opinione</em></h2>
 <p class="sub" data-i="s257">Com'è la guida? Cosa manca? Scrivici un commento: lo legge solo chi cura Besa, non viene pubblicato.</p>
@@ -748,7 +770,8 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 </section>
 </main>
 <button aria-label="Torna in cima" class="totop" data-i="s254" data-ia-aria-label="a253" id="totop">↑</button>
-<footer><div class="wrap" data-i="s255">Besa · guida all'Albania. Foto dei luoghi e dei piatti da Wikimedia Commons, con autore e licenza sotto ogni foto. Dati: censimento INSTAT 2023 e fonti storiche generali. KuJan è un servizio indipendente.</div></footer>
+<footer><div class="wrap"><span data-i="s255">Besa · guida all'Albania. KuJan è un servizio indipendente.</span>
+<details class="photo-credits"><summary data-i="s281">Crediti foto</summary><ul id="photo-credits" data-noi=""></ul></details></div></footer>
 <script src="besa-cf.js"></script>
 <script>
 (function(){
@@ -890,7 +913,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
   };
 
   const DPH={"tave":["MirelaAndoni","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tav%C3%AB_kosi.jpg"],"byrek":["Rrezjaediellit","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Byrek_me_djath%C3%AB.jpg"],"fergese":["Rrezjaediellit","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:F%C3%ABrges%C3%AB_me_speca_dhe_gjiz%C3%AB.jpg"],"flija":["AceDouble","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Flija.png"],"qofte":["Valovaloooo","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Qofte_shqiptare.jpg"],"qifqi":["MirelaAndoni","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Qifqi_gjirokastrite.jpg"],"trilece":["E4024","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Trileche.jpg"],"raki":["Cahanaj 27","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Buk%C3%AB_me_djath_dhije,_vaj_ulliri,_ullinj%C3%AB,_qep%C3%AB_dhe_raki_rrushi.jpg"]};
-  document.querySelectorAll(".dish[data-art]").forEach(d=>{const k=d.dataset.art,c=DPH[k],nm=d.querySelector("h3").textContent;d.insertAdjacentHTML("afterbegin",`<div class="ph">${c?`<img src="foto/${k}.jpg" alt="${nm}" loading="lazy" data-dish="${k}">`:DISH[k]()}</div>`);if(c)d.insertAdjacentHTML("beforeend",`<p class="credit" style="margin:6px 0 0;font-size:11.5px"><span data-u="photo">Foto</span>: <a href="${c[2]}" target="_blank" rel="noopener">${c[0]}</a> · ${c[1]}</p>`)});
+  document.querySelectorAll(".dish[data-art]").forEach(d=>{const k=d.dataset.art,c=DPH[k],nm=d.querySelector("h3").textContent;d.insertAdjacentHTML("afterbegin",`<div class="ph">${c?`<img src="foto/${k}.jpg" alt="${nm}" loading="lazy" data-dish="${k}">`:DISH[k]()}</div>`)});
   // ---------- Cosa fare in città (verificato novembre 2026) ----------
   const VCAT={vedere:"Da vedere",scena:"Cinema e teatro",fest:"Festival",bar:"Caffè e bar",cibo:"Ristoranti",notte:"Locali e discoteche"};
   const V={
@@ -971,6 +994,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 
   // Foto vere da Wikimedia Commons: [autore, licenza, pagina]
   const PH={"tirana":["Chris Walts","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Skanderbeg_square_tirana_2016.jpg"],"shkoder":["Ivan Koev","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:The_City_and_the_Prokletije_from_the_castle.jpg"],"theth":["peter_h","CC0","https://commons.wikimedia.org/wiki/File:Theth_Church_Albania.jpg"],"koman":["Colin Skidmore","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Lake_Koman_Albania_2016.jpg"],"kruje":["Chris Walts","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Kruj%C3%AB-KrujaAlbania_2016.jpg"],"durres":["Pudelek","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Durr%C3%ABs_(by_Pudelek).JPG"],"apollonia":["Pudelek","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Apollonia,_Albania_(by_Pudelek)_-_Monument_of_Agonothetes.JPG"],"berat":["Wolfgang Sauber","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg"],"vlore":["Vlorari","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Qyteti_I_Vlores_Naten_(cropped).jpg"],"dhermi":["Igiann","Public domain","https://commons.wikimedia.org/wiki/File:Dh%C3%ABrmi_Beach_Panorama_(2008).jpg"],"ksamil":["Cannm01","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Ksamill-1.jpg"],"butrint":["Geoff Wong","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Butrint_2009.jpg"],"syri":["Holger Adams","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Albania_Blue_Eye.jpg"],"gjiro":["Armin (octopuzz)","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Gjirokaster_2016-2017.jpg"],"vjosa":["Piotr Bednarek","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Vjosa_river_mouth.jpg"],"korce":["ShkelzenRexha","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Kor%C3%A7a_02.jpg"],"ohrid":["Albinfo","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Pogradec_from_Kalaja.jpg"]};
+  window.__PH=PH;try{window.__DPH=DPH}catch(e){}
   const pic=(id,alt)=>PH[id]?`<img src="foto/${id}.jpg" alt="${alt}" loading="lazy" data-art="${id}">`:ART[id]();
   document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&t.dataset.art&&ART[t.dataset.art]){t.outerHTML=ART[t.dataset.art]()}else if(t&&t.tagName==="IMG"&&t.dataset.dish&&DISH[t.dataset.dish]){t.outerHTML=DISH[t.dataset.dish]()}},true);
   const pins={}, rows={}, pinT={};
@@ -1026,7 +1050,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
   function show(id){
     current=id;
     const p=P.find(q=>q.id===id);
-    const cr=PH[p.id];card.innerHTML=`<div class="ph">${pic(p.id,p.n)}</div>${cr?`<p class="credit">${u("photo")}: <a href="${cr[2]}" target="_blank" rel="noopener">${cr[0]}</a> · ${cr[1]} · Wikimedia Commons</p>`:""}<span class="tag">${labels[p.c]} · ${p.t}</span><h3>${p.n}<button class="fav" id="favBtn" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?u("saved"):u("save")}</button></h3>${p.a?`<p class="alb">${p.a}</p>`:""}<p>${p.d}</p><ul>${p.tips.map(t=>`<li>${t}</li>`).join("")}</ul>${todoHTML(p.id)}<a class="btn ghost" href="https://kujan.al/" target="_blank" rel="noopener">${u("kujan",p.l||p.n.split(" ")[0])}</a>`;
+    const cr=PH[p.id];card.innerHTML=`<div class="ph">${pic(p.id,p.n)}</div><span class="tag">${labels[p.c]} · ${p.t}</span><h3>${p.n}<button class="fav" id="favBtn" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?u("saved"):u("save")}</button></h3>${p.a?`<p class="alb">${p.a}</p>`:""}<p>${p.d}</p><ul>${p.tips.map(t=>`<li>${t}</li>`).join("")}</ul>${todoHTML(p.id)}<a class="btn ghost" href="https://kujan.al/" target="_blank" rel="noopener">${u("kujan",p.l||p.n.split(" ")[0])}</a>`;
     wireTodo(p.id);
     document.getElementById("favBtn").addEventListener("click",()=>{favs.has(id)?favs.delete(id):favs.add(id);store.set("alb-fav",[...favs]);markFavs();show(id);if(filter==="fav")applyFilter("fav")});
     P.forEach(q=>{pins[q.id].classList.toggle("on",q.id===id);rows[q.id].setAttribute("aria-current",q.id===id?"true":"false")});
@@ -1549,6 +1573,11 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
     if(start!=="it")setLang(start,false);
   }
 })();
+</script>
+<script>
+(()=>{const ul=document.getElementById("photo-credits");if(!ul)return;const all=[["Berat",["Wolfgang Sauber","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg"]]];
+for(const [k,v] of Object.entries(window.__PH||{}))all.push([k,v]);for(const [k,v] of Object.entries(window.__DPH||{}))all.push([k,v]);
+ul.innerHTML=all.map(([k,c])=>`<li>${k}: <a href="${c[2]}" target="_blank" rel="noopener">${c[0]}</a> · ${c[1]}</li>`).join("")})();
 </script>
 </body>
 </html>
