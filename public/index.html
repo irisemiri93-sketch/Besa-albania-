@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Lora:ital,wght@0,400;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: una colonna stretta da telefono, blocco rosso-bandiera in apertura, mappa interattiva come cuore della pagina */
 :root{
@@ -435,13 +435,19 @@ footer a{color:#fff}
 
 
 /* Chi siamo */
-.story{margin:36px auto 0;max-width:760px}
-.story-text{font-family:"Lora",Georgia,serif;font-size:19px;line-height:1.8;color:var(--ink)}
-.story-text p{margin:0 0 22px}
-.story-text p:nth-child(4){font-style:italic;font-weight:700;font-size:26px;line-height:1.45;color:var(--red);border-top:1px solid var(--red);border-bottom:1px solid var(--red);padding:26px 0;margin:36px 0;text-align:center}
-.story-hello{font-style:italic;font-weight:700;font-size:22px;margin-top:36px!important}
-.story-sign{font-family:var(--display);font-weight:900;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0}
-@media (max-width:620px){.story-text{font-size:17px}.story-text p:nth-child(4){font-size:21px}}
+.story{margin-top:20px;position:relative;border-radius:var(--radius);overflow:hidden;padding:300px 40px 56px;box-shadow:var(--shadow);background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.3)),url(foto/kruje.jpg) center top/cover}
+.story-quote{position:absolute;top:32px;left:40px;display:flex;align-items:center;gap:14px;color:#fff}
+.story-quote p{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(28px,4vw,48px);line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.story-plis{width:64px;height:52px;flex:none}
+.story-quote .story-plis path:first-child{fill:#fff}
+.story-quote .story-plis path:last-child{fill:#d01c1f}
+.story-text{max-width:640px;margin-left:auto;background:rgba(255,255,255,.92);color:#17120f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);padding:36px 40px;font-size:17px;line-height:1.65}
+.story-text p{margin:0 0 14px}
+.story-hello{font-family:var(--display);font-weight:700;font-size:20px;color:#d01c1f;margin-top:20px!important}
+.story-sign{font-weight:600;font-style:italic;font-size:18px;margin:4px 0 0!important}
+.story-credit{position:absolute;left:16px;bottom:10px;font-size:11px;color:rgba(255,255,255,.85);text-decoration:none}
+.story-credit:hover{color:#fff;text-decoration:underline}
+@media (max-width:760px){.story{padding:250px 14px 34px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 120px),url(foto/kruje.jpg) 62% top/auto 460px no-repeat,#3a3430}.story-quote{left:20px;top:24px}.story-plis{width:48px;height:40px}.story-text{padding:24px 20px}.story-credit{left:14px;bottom:8px}}
 /* Foto in apertura: le case di Berat */
 .hero{background:linear-gradient(180deg,rgba(208,28,31,.9),rgba(184,20,26,.94)),url(foto/berat.jpg) center/cover #d01c1f}
 .hero svg.peaks{display:none}
@@ -717,6 +723,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <section id="storia-besa">
 <h2 data-i="s271">Chi c'è dietro <em>Besa</em></h2>
 <div class="story">
+<div class="story-quote"><svg aria-hidden="true" class="story-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><p data-i="s272">«Chiedi a Besa»</p></div>
 <div class="story-text">
 <p data-i="s273">Dieci anni fa ho fatto le valigie e sono partita per Milano. Mi sono costruita una vita qui, ma l'Albania non l'ho mai lasciata davvero. È rimasta nella lingua che parlo al telefono con mia madre, nei sapori che cerco, nella nostalgia che arriva all'improvviso.</p>
 <p data-i="s274">Poi è successa una cosa che non mi aspettavo. I miei amici hanno iniziato a guardare all'Albania con curiosità. Prima uno, poi un altro, poi tutti: «Iris, dove vado? Cosa devo vedere? Cosa devo mangiare? Com'è la gente?».</p>
@@ -727,6 +734,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <p class="story-hello" data-i="s280">Mirë se vjen, benvenuto a casa mia.</p>
 <p class="story-sign">— <span data-i="s276">Iris</span></p>
 </div>
+<a class="story-credit" href="https://commons.wikimedia.org/wiki/File:Kruj%C3%AB-KrujaAlbania_2016.jpg" rel="noopener" target="_blank">Krujë · Chris Walts · CC BY-SA 2.0</a>
 </div>
 </section>
 <section id="commenti">
