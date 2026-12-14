@@ -12,8 +12,13 @@
 <meta property="og:title" content="Besa · Guida all'Albania"/>
 <meta property="og:description" content="Guida all'Albania: itinerari, luoghi, cucina, frasi utili e case affittate da famiglie albanesi. Chiedi a Besa, l'assistente di viaggio."/>
 <meta property="og:url" content="https://besa-albania.irisemiri93.workers.dev/"/>
-<meta property="og:image" content="https://besa-albania.irisemiri93.workers.dev/foto/berat.jpg"/>
+<meta property="og:image" content="https://besa-albania.irisemiri93.workers.dev/og-besa.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
@@ -317,16 +322,165 @@ nav.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body.loading main{opacity:.55;transition:opacity .2s}
 footer{padding:40px 0 48px;color:var(--muted);font-size:13.5px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+/* ===== Restyling 2026-12: pagina più ampia, carte morbide, ritmo più arioso ===== */
+:root{--shadow:0 1px 2px rgba(23,18,15,.05),0 4px 16px rgba(23,18,15,.06);--shadow-hi:0 2px 4px rgba(23,18,15,.06),0 12px 32px rgba(23,18,15,.12);--radius:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}
+.wrap{max-width:1080px;padding:0 20px}
+@media (min-width:900px){.wrap{padding:0 32px}}
+
+/* Hero: rosso più profondo, montagne su due piani, spazio per respirare */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#e8352f 0%,#d01c1f 45%,#b3141a 100%);padding:28px 0 34px}
+@media (min-width:900px){.hero{padding:40px 0 48px}}
+.hero::before{content:"";position:absolute;inset:auto -10% 0 auto;width:75%;max-width:760px;aspect-ratio:2/1;background:#000;opacity:.12;clip-path:polygon(0 100%,14% 62%,22% 74%,36% 30%,48% 58%,58% 44%,70% 72%,82% 40%,100% 66%,100% 100%);z-index:0}
+.hero svg.peaks{width:58%;max-width:620px;opacity:.2}
+.hero h1{font-size:clamp(52px,14vw,148px);margin:16px 0 8px;line-height:.95}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:38ch}
+.cta{gap:10px;margin-top:22px}
+.cta a{padding:12px 20px;transition:transform .15s,box-shadow .15s,background .15s;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cta a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.cta a.light{background:#fff;color:#a3131a}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:rgba(0,0,0,.16);backdrop-filter:blur(4px);margin-top:30px;border-radius:16px;border:1px solid rgba(255,255,255,.14)}
+@media (min-width:560px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}.facts b{font-size:17px;white-space:nowrap}}
+.facts div{background:transparent;padding:14px 16px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.facts b{font-size:clamp(17px,1.7vw,20px)}
+.facts small{display:block;line-height:1.35;margin-top:3px}
+
+/* Menu delle sezioni: vetro smerigliato, voce attiva in rosso */
+nav.tabs{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+nav.tabs .wrap{gap:8px}
+nav.tabs a{transition:border-color .15s,background .15s,color .15s}
+nav.tabs a.on{background:var(--red);color:var(--on-red);border-color:var(--red)}
+
+/* Titoli di sezione con un piccolo segno rosso */
+section{padding:64px 0 8px;scroll-margin-top:64px}
+section h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px;letter-spacing:-.01em}
+section > h2::before,.phr-head h2::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--red);margin-bottom:14px}
+.sub{font-size:16.5px;margin-bottom:22px}
+
+/* Carte: angoli morbidi e ombra leggera, si sollevano al passaggio */
+.card,.casa,.dish,.info div,.day,.plan-intro,.com,.conv,.tblwrap,.phrase,.empty{border-radius:var(--radius);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.casa,.dish,.info div,.day{transition:transform .18s,box-shadow .18s}
+@media (hover:hover){
+  .casa:hover,.dish:hover,.info div:hover,.day:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+  .phrase:hover{border-color:var(--red)}
+  .btn:hover{filter:brightness(1.08)}
+  .chip:hover,.plans button:hover,.vchips button:hover,.mini:hover,.day .go button:hover{border-color:var(--red)}
+}
+.chip,.plans button,.btn,.mini,.vchips button,.day .go button,.toggle button,.fav{transition:background .15s,border-color .15s,color .15s,filter .15s}
+.chip[aria-pressed="true"]{background:var(--red);color:var(--on-red);border-color:var(--red)}
+
+/* Chat con Besa */
+.besa{border-radius:24px;padding:clamp(20px,3vw,32px);background:radial-gradient(90% 120% at 100% 0%,rgba(208,28,31,.28),transparent 60%),var(--ink);box-shadow:var(--shadow-hi)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .besa{background:radial-gradient(90% 120% at 100% 0%,rgba(255,68,70,.2),transparent 60%),#2a2021}}
+:root[data-theme="dark"] .besa{background:radial-gradient(90% 120% at 100% 0%,rgba(255,68,70,.2),transparent 60%),#2a2021}
+.besa-head h2{font-size:clamp(26px,3vw,34px)}
+.besa-av{width:58px;height:58px;font-size:27px}
+@media (min-width:900px){.msg-b,.msg-u{max-width:72%}}
+.besa-form input{padding:13px 18px}
+.besa-form button{padding:0 22px;transition:filter .15s}
+.besa-form button:hover{filter:brightness(1.1)}
+
+/* Itinerari */
+.plans button{padding:11px 16px;border-radius:14px}
+.day{grid-template-columns:54px 1fr;padding:18px}
+.day .n{font-size:30px}
+
+/* Mappa: resta visibile mentre scorri l'elenco */
+@media (max-width:620px){.mapbox{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:621px){.mapbox{gap:24px}.map{position:sticky;top:72px}}
+.map{border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.card{padding:20px}
+.card .ph{border-radius:12px}
+.list{gap:0}
+.list button{border-radius:10px;padding:9px 8px;transition:background .15s}
+.list button:hover{background:var(--surface)}
+.kujan{border-radius:20px;padding:22px 24px;margin-top:24px}
+
+/* Case */
+.casas{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.casa{padding:18px}
+
+/* Storia */
+.timeline{gap:24px}
+.timeline p{max-width:70ch}
+
+/* Cucina: foto che si ingrandiscono leggermente */
+.food{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dish{overflow:hidden;padding:16px 18px}
+.dish .ph{margin:-16px -18px 10px;border-radius:0}
+.dish .ph img,.card .ph img{transition:transform .5s}
+@media (hover:hover){.dish:hover .ph img{transform:scale(1.05)}}
+
+/* Frasi: due colonne su schermo grande */
+@media (min-width:760px){.phrases{grid-template-columns:1fr 1fr;gap:10px}}
+.phrase{padding:14px 18px}
+.note,.alert{border-radius:0 var(--radius) var(--radius) 0;box-shadow:var(--shadow)}
+
+/* Info pratiche */
+.info{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.info div{padding:16px 18px}
+
+/* Moduli */
+.casa-form{border-radius:20px;box-shadow:var(--shadow);border-width:1px;border-color:var(--line);border-top:5px solid var(--red);padding:20px}
+.casa-bar select,.casa-form input,.casa-form select,.casa-form textarea{border-radius:12px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.casa-form input:focus,.casa-form select:focus,.casa-form textarea:focus,.casa-bar select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+
+/* Piè di pagina scuro con la fascia rossa */
+footer{margin-top:72px;padding:0;background:#17120f;color:rgba(255,255,255,.72);border-top:6px solid var(--red)}
+footer .wrap{border-top:0;padding-top:32px;padding-bottom:40px;line-height:1.6}
+footer a{color:#fff}
+.totop{background:var(--red);color:#fff}
+
+
+/* Chi siamo */
+.story{margin-top:20px;position:relative;border-radius:var(--radius);overflow:hidden;padding:300px 40px 56px;box-shadow:var(--shadow);background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.3)),url(foto/theth.jpg) center/cover}
+.story-quote{position:absolute;top:32px;left:40px;display:flex;align-items:center;gap:14px;color:#fff}
+.story-quote p{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(28px,4vw,48px);line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.story-plis{width:64px;height:52px;flex:none}
+.story-quote .story-plis path:first-child{fill:#fff}
+.story-quote .story-plis path:last-child{fill:#d01c1f}
+.story-text{max-width:640px;margin-left:auto;background:rgba(255,255,255,.92);color:#17120f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);padding:36px 40px;font-size:17px;line-height:1.65}
+.story-text p{margin:0 0 14px}
+.story-hello{font-family:var(--display);font-weight:700;font-size:20px;color:#d01c1f;margin-top:20px!important}
+.story-sign{font-weight:600;font-style:italic;font-size:18px;margin:4px 0 0!important}
+@media (max-width:760px){.story{padding:250px 14px 34px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 120px),url(foto/theth.jpg) 50% top/auto 460px no-repeat,#3a3430}.story-quote{left:20px;top:24px}.story-plis{width:48px;height:40px}.story-text{padding:24px 20px}}
+/* Foto in apertura: le case di Berat */
+.hero{background:linear-gradient(180deg,rgba(208,28,31,.9),rgba(184,20,26,.94)),url(foto/berat.jpg) center/cover #d01c1f}
+.hero svg.peaks{display:none}
+.hero::before{display:none}
+@media (min-width:760px){
+  .hero{background:#d01c1f}
+  .hero::before{display:block;content:"";position:absolute;inset:0 0 0 auto;width:62%;max-width:none;aspect-ratio:auto;clip-path:none;opacity:1;z-index:0;
+    background:linear-gradient(90deg,#d01c1f 0%,rgba(208,28,31,.7) 35%,rgba(208,28,31,.2) 100%),url(foto/berat.jpg) center/cover}
+}
+.hero-credit{position:absolute;right:12px;bottom:8px;z-index:1;font-size:11px;color:rgba(255,255,255,.85);text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hero .facts{background:rgba(120,10,14,.5)}
+.hero-credit:hover{color:#fff;text-decoration:underline}
+/* Logo nel menu */
+nav.tabs a.nav-logo{display:flex;align-items:center;padding:4px 10px;border-color:transparent;background:transparent}
+nav.tabs a.nav-logo:hover{border-color:transparent}
+.nav-plis{width:34px;height:27px;transform:rotate(-10deg)}
+/* Logo: il plis con l'aquila sulla B */
+.logo{position:relative;display:inline-block;padding-top:clamp(36px,9.5vw,100px)}
+.logo h1{margin-top:0}
+.logo-plis{position:absolute;left:-.01em;top:2px;width:clamp(48px,13vw,142px);height:auto;transform:rotate(-10deg);transform-origin:50% 100%}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand .plis{width:40px;height:32px;color:#fff;flex:0 0 auto}
+.besa-av .plis{width:32px;height:26px;color:#fff;margin-top:2px}
 </style>
 </head>
 <body>
 <header class="hero">
+<a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg" rel="noopener" target="_blank">Berat · Wolfgang Sauber · CC BY-SA 4.0</a>
 <svg aria-hidden="true" class="peaks" viewbox="0 0 400 200"><path d="M0 200 L60 110 L95 150 L150 40 L200 120 L235 80 L290 160 L330 95 L400 170 L400 200 Z" fill="#000"></path></svg>
 <div class="wrap">
 <div class="top"><div class="kicker" data-i="s1">Guida all'Albania</div><div aria-label="Lingua" class="langs" data-noi="" id="langs" role="group"></div></div>
-<h1 data-i="s2">Bes<span>a</span></h1>
-<p class="lead" data-i="s3"><b>Chiedi a Besa: parola d'albanese.</b></p>
-<p class="lead" data-i="s4" style="font-size:16px;opacity:.9">Il Paese delle Aquile: Alpi selvagge, coste ioniche, città ottomane di pietra. E nessun fuso orario da cambiare.</p>
+<div class="logo"><svg aria-hidden="true" class="logo-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#fff"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#d01c1f"/></svg><h1 data-i="s2">Bes<span>a</span></h1></div>
+<p class="lead" data-i="s3"><b>Besa è una promessa albanese. La nostra: farti sentire a casa.</b></p>
+<p class="lead" data-i="s4" style="font-size:16px;opacity:.9">In Albania l'ospite è sacro. Chiedi a Besa come scoprire il Paese delle Aquile, dalle Alpi al mare ionico, insieme a chi ci vive.</p>
 <div class="cta"><a class="light" data-i="s5" href="#besa">Chiedi a Besa</a><a data-i="s6" href="#itinerari">Scegli il tuo itinerario</a><a data-i="s7" href="#info">Prima di partire</a></div>
 <div class="facts">
 <div><b data-i="s8">Tirana</b><small data-i="s9">Capitale</small></div>
@@ -340,6 +494,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 </header>
 <nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
 <div class="wrap">
+<a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
 <a data-i="s21" href="#besa">Besa</a>
 <a data-i="s22" href="#itinerari">Itinerari</a>
 <a data-i="s23" href="#luoghi">Luoghi</a>
@@ -348,6 +503,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
 <a data-i="s28" href="#info">Prima di partire</a>
+<a data-i="s270" href="#storia-besa">Chi siamo</a>
 <a data-i="s263" href="#commenti">Commenti</a>
 </div>
 </nav>
@@ -355,7 +511,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 <section id="besa">
 <div class="besa">
 <div class="besa-head">
-<div aria-hidden="true" class="besa-av" data-i="s29">B</div>
+<div aria-hidden="true" class="besa-av"><svg aria-hidden="true" class="plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#fff"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></div>
 <div><h2 data-i="s30">Chiedi a <em>Besa</em></h2><p data-i="s31">Parola d'albanese.</p></div>
 <button class="besa-new" data-u="newChat" hidden="" id="besaNew" type="button">Nuova chat</button>
 </div>
@@ -559,6 +715,22 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 <div><h3 data-i="s247">Lingua</h3><p data-i="s248">Moltissimi albanesi capiscono l'italiano, grazie alla TV italiana vista per decenni.</p></div>
 <div><h3 data-i="s249">Quando andare</h3><p data-i="s250">Giugno e settembre per il mare senza folla; luglio–agosto per le Alpi; primavera per le città.</p></div>
 <div><h3 data-i="s251">Muoversi a Tirana</h3><p data-i="s252">Autobus urbani in tempo reale su <a href="https://kujan.al/" rel="noopener" target="_blank">KuJan</a>, disponibile in italiano.</p></div>
+</div>
+</div>
+</section>
+<section id="storia-besa">
+<h2 data-i="s271">Chi c'è dietro <em>Besa</em></h2>
+<div class="story">
+<div class="story-quote"><svg aria-hidden="true" class="story-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><p data-i="s272">«Chiedi a Besa»</p></div>
+<div class="story-text">
+<p data-i="s273">Dieci anni fa ho fatto le valigie e sono partita per Milano. Mi sono costruita una vita qui, ma l'Albania non l'ho mai lasciata davvero. È rimasta nella lingua che parlo al telefono con mia madre, nei sapori che cerco, nella nostalgia che arriva all'improvviso.</p>
+<p data-i="s274">Poi è successa una cosa che non mi aspettavo. I miei amici hanno iniziato a guardare all'Albania con curiosità. Prima uno, poi un altro, poi tutti: «Iris, dove vado? Cosa devo vedere? Cosa devo mangiare? Com'è la gente?».</p>
+<p data-i="s275">Ogni volta rispondevo con messaggi lunghissimi. E ogni volta mi accorgevo che non stavo solo dando consigli di viaggio: stavo raccontando casa mia. I villaggi di pietra, il mare del sud, le montagne del nord, e quel modo tutto nostro di accogliere chi arriva.</p>
+<p data-i="s277">Così ho deciso di mettere tutto in un posto solo. Ho chiamato questo posto Besa, come la parola più importante della nostra cultura: la promessa data, quella che non si rompe mai.</p>
+<p data-i="s278">Besa è la mia promessa a te. Ti accompagnerò passo dopo passo, come farebbe un'amica albanese: ti dirò dove andare, cosa assaggiare, come salutare. E ti aiuterò a trovare una casa dove sentirti accolto davvero.</p>
+<p data-i="s279">Oggi, quando qualcuno mi scrive per chiedermi un consiglio, rispondo sorridendo: «Chiedi a Besa».</p>
+<p class="story-hello" data-i="s280">Mirë se vjen, benvenuto a casa mia.</p>
+<p class="story-sign">— <span data-i="s276">Iris</span></p>
 </div>
 </div>
 </section>
