@@ -495,6 +495,26 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .photo-credits{margin-top:14px;font-size:12px;opacity:.75}
 .photo-credits summary{cursor:pointer}
 .photo-credits ul{margin:8px 0 0;padding-left:18px;columns:2 260px}
+/* Quiz e bottone fisso */
+.quiz{background:linear-gradient(135deg,#d01c1f,#9d1015);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:8px 0 22px;box-shadow:var(--shadow)}
+.quiz h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;color:#fff}
+.quiz p{margin:0;opacity:.92}
+.quiz-start{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.quiz button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;transition:background .15s,transform .15s}
+.quiz button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.quiz .quiz-go,.quiz .quiz-see{background:#fff;color:#a3131a;border-color:#fff}
+.quiz .quiz-go:hover,.quiz .quiz-see:hover{background:#fff}
+.quiz-step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8!important;margin-bottom:6px!important}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quiz-bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:16px;overflow:hidden}
+.quiz-bar span{display:block;height:100%;background:#fff;transition:width .3s}
+.ask-fab{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(208,28,31,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.ask-fab.show{opacity:1;transform:none;pointer-events:auto}
+.ask-fab:hover{filter:brightness(1.08)}
+.fab-plis{width:30px;height:24px}
+.ask-fab .fab-plis path:first-child{fill:#fff}
+.ask-fab .fab-plis path:last-child{fill:#d01c1f}
+.totop{bottom:76px}
 </style>
 </head>
 <body>
@@ -590,6 +610,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <section id="itinerari">
 <h2 data-i="s42">Piani di <em>viaggio</em></h2>
 <p class="sub" data-i="s43">Cinque itinerari pronti, dall'Italia. Scegli la durata; tocca un luogo per vederlo sulla mappa.</p>
+<div class="quiz" id="quiz" aria-live="polite"></div>
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
@@ -769,6 +790,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <div hidden="" id="comAdmin"><h3 class="com-h">Commenti ricevuti (li vedi solo tu)</h3><div class="com-list" id="comList"></div></div>
 </section>
 </main>
+<button type="button" class="ask-fab" id="askFab"><svg aria-hidden="true" class="fab-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><span>Chiedi a Besa</span></button>
 <button aria-label="Torna in cima" class="totop" data-i="s254" data-ia-aria-label="a253" id="totop">↑</button>
 <footer><div class="wrap"><span data-i="s255">Besa · guida all'Albania. KuJan è un servizio indipendente.</span>
 <details class="photo-credits"><summary data-i="s281">Crediti foto</summary><ul id="photo-credits" data-noi=""></ul></details></div></footer>
@@ -1578,6 +1600,52 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
 (()=>{const ul=document.getElementById("photo-credits");if(!ul)return;const all=[["Berat",["Wolfgang Sauber","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Berat_-_Mangalem_4b_H%C3%A4user.jpg"]]];
 for(const [k,v] of Object.entries(window.__PH||{}))all.push([k,v]);for(const [k,v] of Object.entries(window.__DPH||{}))all.push([k,v]);
 ul.innerHTML=all.map(([k,c])=>`<li>${k}: <a href="${c[2]}" target="_blank" rel="noopener">${c[0]}</a> · ${c[1]}</li>`).join("")})();
+</script>
+<script>
+(()=>{
+const Q={
+it:{t:"Che viaggio fa per te?",s:"Quattro domande e Besa ti consiglia l'itinerario giusto.",go:"Fai il quiz",
+q:[["Quanti giorni hai?",["2–3 giorni","4–5 giorni","Una settimana"]],["Cosa ti chiama di più?",["Il mare","Montagne e natura","Città e storia","Un po' di tutto"]],["Avrai l'auto?",["Sì","No"]],["Quando parti?",["Giugno–settembre","Primavera o autunno","Inverno"]]],
+r:"Il viaggio per te è:",see:"Vedi l'itinerario",again:"Rifai il quiz",step:"Domanda {0} di 4"},
+sq:{t:"Cili udhëtim të përshtatet?",s:"Katër pyetje dhe Besa të sugjeron itinerarin e duhur.",go:"Bëj kuizin",
+q:[["Sa ditë ke?",["2–3 ditë","4–5 ditë","Një javë"]],["Çfarë të tërheq më shumë?",["Deti","Malet dhe natyra","Qytetet dhe historia","Pak nga të gjitha"]],["A do të kesh makinë?",["Po","Jo"]],["Kur niset?",["Qershor–shtator","Pranverë ose vjeshtë","Dimër"]]],
+r:"Udhëtimi për ty është:",see:"Shiko itinerarin",again:"Bëje sërish",step:"Pyetja {0} nga 4"},
+en:{t:"Which trip suits you?",s:"Four questions and Besa suggests the right itinerary.",go:"Take the quiz",
+q:[["How many days do you have?",["2–3 days","4–5 days","A week"]],["What calls you most?",["The sea","Mountains and nature","Towns and history","A bit of everything"]],["Will you have a car?",["Yes","No"]],["When are you going?",["June–September","Spring or autumn","Winter"]]],
+r:"Your trip is:",see:"See the itinerary",again:"Take it again",step:"Question {0} of 4"},
+de:{t:"Welche Reise passt zu dir?",s:"Vier Fragen, und Besa empfiehlt dir die passende Route.",go:"Zum Quiz",
+q:[["Wie viele Tage hast du?",["2–3 Tage","4–5 Tage","Eine Woche"]],["Was reizt dich am meisten?",["Das Meer","Berge und Natur","Städte und Geschichte","Von allem etwas"]],["Hast du ein Auto?",["Ja","Nein"]],["Wann reist du?",["Juni–September","Frühling oder Herbst","Winter"]]],
+r:"Deine Reise ist:",see:"Route ansehen",again:"Quiz wiederholen",step:"Frage {0} von 4"},
+fr:{t:"Quel voyage est fait pour toi ?",s:"Quatre questions et Besa te conseille le bon itinéraire.",go:"Faire le quiz",
+q:[["Combien de jours as-tu ?",["2–3 jours","4–5 jours","Une semaine"]],["Qu'est-ce qui t'attire le plus ?",["La mer","Montagnes et nature","Villes et histoire","Un peu de tout"]],["Auras-tu une voiture ?",["Oui","Non"]],["Quand pars-tu ?",["Juin–septembre","Printemps ou automne","Hiver"]]],
+r:"Ton voyage, c'est :",see:"Voir l'itinéraire",again:"Refaire le quiz",step:"Question {0} sur 4"},
+es:{t:"¿Qué viaje es para ti?",s:"Cuatro preguntas y Besa te recomienda el itinerario ideal.",go:"Haz el quiz",
+q:[["¿Cuántos días tienes?",["2–3 días","4–5 días","Una semana"]],["¿Qué te atrae más?",["El mar","Montañas y naturaleza","Ciudades e historia","Un poco de todo"]],["¿Tendrás coche?",["Sí","No"]],["¿Cuándo viajas?",["Junio–septiembre","Primavera u otoño","Invierno"]]],
+r:"Tu viaje es:",see:"Ver el itinerario",again:"Repetir el quiz",step:"Pregunta {0} de 4"}};
+const box=document.getElementById("quiz");if(!box)return;
+let ans=[],step=-1;
+const L=()=>Q[document.documentElement.lang]||Q.it;
+function pick(){const [d,w,car,when]=ans;
+ if(d===0)return "weekend"; if(d===1)return "3-4";
+ if(w===0)return "mare"; if(w===1)return when===0?"montagna":"mix";
+ if(car===0)return "mix"; return when===0?"montagna":"3-4";}
+function render(){const t=L();
+ if(step<0){box.innerHTML=`<div class="quiz-start"><div><h3>${t.t}</h3><p>${t.s}</p></div><button type="button" class="quiz-go">${t.go} →</button></div>`;box.querySelector(".quiz-go").onclick=()=>{ans=[];step=0;render()};return}
+ if(step<4){const [q,o]=t.q[step];box.innerHTML=`<p class="quiz-step">${t.step.replace("{0}",step+1)}</p><h3>${q}</h3><div class="quiz-opts">${o.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join("")}</div><div class="quiz-bar"><span style="width:${step*25}%"></span></div>`;
+  box.querySelectorAll(".quiz-opts button").forEach(b=>b.onclick=()=>{ans[step]=+b.dataset.i;step++;render()});return}
+ const id=pick(),pb=document.querySelector(`#plans [data-id="${id}"]`);const name=pb?pb.innerText.replace(/\n+/g," · "):id;
+ box.innerHTML=`<p class="quiz-step">${t.r}</p><h3 class="quiz-res">${name}</h3><div class="quiz-opts"><button type="button" class="quiz-see">${t.see} ↓</button><button type="button" class="quiz-again">${t.again}</button></div>`;
+ box.querySelector(".quiz-see").onclick=()=>{if(pb)pb.click();document.getElementById("planIntro").scrollIntoView({behavior:"smooth",block:"start"})};
+ box.querySelector(".quiz-again").onclick=()=>{ans=[];step=0;render()};}
+render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+// Bottone fisso "Chiedi a Besa"
+const fab=document.getElementById("askFab"),sec=document.getElementById("besa");
+if(fab&&sec){const F={it:"Chiedi a Besa",sq:"Pyet Besën",en:"Ask Besa",de:"Frag Besa",fr:"Demande à Besa",es:"Pregunta a Besa"};
+ const lab=()=>{fab.querySelector("span").textContent=F[document.documentElement.lang]||F.it};lab();new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ let inView=false;new IntersectionObserver(e=>{inView=e[0].isIntersecting;upd()},{threshold:.15}).observe(sec);
+ const upd=()=>fab.classList.toggle("show",scrollY>500&&!inView);addEventListener("scroll",upd,{passive:true});
+ fab.onclick=()=>{sec.scrollIntoView({behavior:"smooth"});setTimeout(()=>{const i=document.getElementById("besaIn");if(i)i.focus({preventScroll:true})},600)};}
+})();
 </script>
 </body>
 </html>
