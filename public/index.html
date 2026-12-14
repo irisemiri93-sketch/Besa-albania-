@@ -317,6 +317,116 @@ nav.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body.loading main{opacity:.55;transition:opacity .2s}
 footer{padding:40px 0 48px;color:var(--muted);font-size:13.5px}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+/* ===== Restyling 2026-12: pagina più ampia, carte morbide, ritmo più arioso ===== */
+:root{--shadow:0 1px 2px rgba(23,18,15,.05),0 4px 16px rgba(23,18,15,.06);--shadow-hi:0 2px 4px rgba(23,18,15,.06),0 12px 32px rgba(23,18,15,.12);--radius:16px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}
+.wrap{max-width:1080px;padding:0 20px}
+@media (min-width:900px){.wrap{padding:0 32px}}
+
+/* Hero: rosso più profondo, montagne su due piani, spazio per respirare */
+.hero{background:radial-gradient(120% 90% at 85% 0%,#e8352f 0%,#d01c1f 45%,#b3141a 100%);padding:28px 0 34px}
+@media (min-width:900px){.hero{padding:40px 0 48px}}
+.hero::before{content:"";position:absolute;inset:auto -10% 0 auto;width:75%;max-width:760px;aspect-ratio:2/1;background:#000;opacity:.12;clip-path:polygon(0 100%,14% 62%,22% 74%,36% 30%,48% 58%,58% 44%,70% 72%,82% 40%,100% 66%,100% 100%);z-index:0}
+.hero svg.peaks{width:58%;max-width:620px;opacity:.2}
+.hero h1{font-size:clamp(52px,14vw,148px);margin:16px 0 8px;line-height:.95}
+.hero p.lead{font-size:clamp(18px,2vw,21px);max-width:38ch}
+.cta{gap:10px;margin-top:22px}
+.cta a{padding:12px 20px;transition:transform .15s,box-shadow .15s,background .15s;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cta a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.cta a.light{background:#fff;color:#a3131a}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:rgba(0,0,0,.16);backdrop-filter:blur(4px);margin-top:30px;border-radius:16px;border:1px solid rgba(255,255,255,.14)}
+@media (min-width:560px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}.facts b{font-size:17px;white-space:nowrap}}
+.facts div{background:transparent;padding:14px 16px;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.facts b{font-size:clamp(17px,1.7vw,20px)}
+.facts small{display:block;line-height:1.35;margin-top:3px}
+
+/* Menu delle sezioni: vetro smerigliato, voce attiva in rosso */
+nav.tabs{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+nav.tabs .wrap{gap:8px}
+nav.tabs a{transition:border-color .15s,background .15s,color .15s}
+nav.tabs a.on{background:var(--red);color:var(--on-red);border-color:var(--red)}
+
+/* Titoli di sezione con un piccolo segno rosso */
+section{padding:64px 0 8px;scroll-margin-top:64px}
+section h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px;letter-spacing:-.01em}
+section > h2::before,.phr-head h2::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--red);margin-bottom:14px}
+.sub{font-size:16.5px;margin-bottom:22px}
+
+/* Carte: angoli morbidi e ombra leggera, si sollevano al passaggio */
+.card,.casa,.dish,.info div,.day,.plan-intro,.com,.conv,.tblwrap,.phrase,.empty{border-radius:var(--radius);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.casa,.dish,.info div,.day{transition:transform .18s,box-shadow .18s}
+@media (hover:hover){
+  .casa:hover,.dish:hover,.info div:hover,.day:hover{transform:translateY(-3px);box-shadow:var(--shadow-hi)}
+  .phrase:hover{border-color:var(--red)}
+  .btn:hover{filter:brightness(1.08)}
+  .chip:hover,.plans button:hover,.vchips button:hover,.mini:hover,.day .go button:hover{border-color:var(--red)}
+}
+.chip,.plans button,.btn,.mini,.vchips button,.day .go button,.toggle button,.fav{transition:background .15s,border-color .15s,color .15s,filter .15s}
+.chip[aria-pressed="true"]{background:var(--red);color:var(--on-red);border-color:var(--red)}
+
+/* Chat con Besa */
+.besa{border-radius:24px;padding:clamp(20px,3vw,32px);background:radial-gradient(90% 120% at 100% 0%,rgba(208,28,31,.28),transparent 60%),var(--ink);box-shadow:var(--shadow-hi)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .besa{background:radial-gradient(90% 120% at 100% 0%,rgba(255,68,70,.2),transparent 60%),#2a2021}}
+:root[data-theme="dark"] .besa{background:radial-gradient(90% 120% at 100% 0%,rgba(255,68,70,.2),transparent 60%),#2a2021}
+.besa-head h2{font-size:clamp(26px,3vw,34px)}
+.besa-av{width:58px;height:58px;font-size:27px}
+@media (min-width:900px){.msg-b,.msg-u{max-width:72%}}
+.besa-form input{padding:13px 18px}
+.besa-form button{padding:0 22px;transition:filter .15s}
+.besa-form button:hover{filter:brightness(1.1)}
+
+/* Itinerari */
+.plans button{padding:11px 16px;border-radius:14px}
+.day{grid-template-columns:54px 1fr;padding:18px}
+.day .n{font-size:30px}
+
+/* Mappa: resta visibile mentre scorri l'elenco */
+@media (max-width:620px){.mapbox{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:621px){.mapbox{gap:24px}.map{position:sticky;top:72px}}
+.map{border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+.card{padding:20px}
+.card .ph{border-radius:12px}
+.list{gap:0}
+.list button{border-radius:10px;padding:9px 8px;transition:background .15s}
+.list button:hover{background:var(--surface)}
+.kujan{border-radius:20px;padding:22px 24px;margin-top:24px}
+
+/* Case */
+.casas{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.casa{padding:18px}
+
+/* Storia */
+.timeline{gap:24px}
+.timeline p{max-width:70ch}
+
+/* Cucina: foto che si ingrandiscono leggermente */
+.food{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dish{overflow:hidden;padding:16px 18px}
+.dish .ph{margin:-16px -18px 10px;border-radius:0}
+.dish .ph img,.card .ph img{transition:transform .5s}
+@media (hover:hover){.dish:hover .ph img{transform:scale(1.05)}}
+
+/* Frasi: due colonne su schermo grande */
+@media (min-width:760px){.phrases{grid-template-columns:1fr 1fr;gap:10px}}
+.phrase{padding:14px 18px}
+.note,.alert{border-radius:0 var(--radius) var(--radius) 0;box-shadow:var(--shadow)}
+
+/* Info pratiche */
+.info{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.info div{padding:16px 18px}
+
+/* Moduli */
+.casa-form{border-radius:20px;box-shadow:var(--shadow);border-width:1px;border-color:var(--line);border-top:5px solid var(--red);padding:20px}
+.casa-bar select,.casa-form input,.casa-form select,.casa-form textarea{border-radius:12px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.casa-form input:focus,.casa-form select:focus,.casa-form textarea:focus,.casa-bar select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+
+/* Piè di pagina scuro con la fascia rossa */
+footer{margin-top:72px;padding:0;background:#17120f;color:rgba(255,255,255,.72);border-top:6px solid var(--red)}
+footer .wrap{border-top:0;padding-top:32px;padding-bottom:40px;line-height:1.6}
+footer a{color:#fff}
+.totop{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
