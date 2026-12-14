@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://besa-albania.irisemiri93.workers.dev/sitemap.xml
