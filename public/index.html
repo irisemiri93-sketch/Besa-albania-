@@ -470,6 +470,21 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .brand{display:flex;align-items:center;gap:12px}
 .brand .plis{width:40px;height:32px;color:#fff;flex:0 0 auto}
 .besa-av .plis{width:32px;height:26px;color:#fff;margin-top:2px}
+/* Apertura più compatta */
+.hero{padding:20px 0 24px}
+@media (min-width:900px){.hero{padding:26px 0 30px}}
+.hero h1{font-size:clamp(46px,9vw,104px);margin:8px 0 4px}
+.logo{padding-top:clamp(30px,6.5vw,72px)}
+.logo-plis{width:clamp(40px,9vw,100px)}
+.hero p.lead{margin-top:6px}
+.cta{margin-top:16px;gap:8px}
+.cta a{padding:10px 16px;font-size:14px}
+.facts{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div{padding:9px 12px}
+.facts b{font-size:clamp(14px,1.5vw,17px)}
+.facts small{font-size:11.5px;margin-top:1px}
+@media (min-width:1100px){.facts{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:620px){.hero .top{gap:8px}.hero p.lead{font-size:16px}.hero p.lead[data-i="s4"]{font-size:14px!important}.cta a{padding:8px 13px;font-size:13px}.facts div{padding:8px 9px}.facts b{font-size:13.5px}.facts small{font-size:10.5px}}
 </style>
 </head>
 <body>
