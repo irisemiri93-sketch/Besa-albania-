@@ -568,6 +568,41 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .pv-in dl{margin:0}.pv-in dt{font-weight:600;margin-top:10px}.pv-in dd{margin:2px 0 0}
 .pv-btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
 .pv-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;font-size:15px;color:inherit}
+/* Menu a tendina in alto a destra */
+@media (max-width:1200px){.hero .top{padding-right:54px}}
+.menu-btn{position:fixed;top:12px;right:12px;z-index:30;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.22);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#d01c1f;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav.tabs{position:fixed;top:64px;right:12px;left:auto;z-index:29;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow-y:auto;background:var(--surface);border:0;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;display:none}
+nav.tabs.open{display:block;animation:pvIn .18s ease-out}
+@keyframes pvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+nav.tabs .wrap{display:flex;flex-direction:column;gap:2px;padding:10px;overflow:visible;max-width:none}
+nav.tabs a{border:0;border-radius:12px;background:transparent;padding:11px 14px;font-size:15.5px}
+nav.tabs a:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
+nav.tabs a.on{background:var(--red);color:#fff}
+nav.tabs a.nav-logo{display:none}
+/* Itinerari e luoghi uniti */
+#luoghi.sub-sec{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:20px}
+/* Tappe cliccabili */
+.timeline li.tl-click{cursor:pointer}
+.tl-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--red-ink);font:600 13.5px var(--body);cursor:pointer}
+.tl-more:hover{text-decoration:underline}
+#tlPop{max-width:560px;width:calc(100% - 28px);max-height:86vh;border:0;border-radius:20px;padding:0;color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tlPop::backdrop{background:rgba(23,18,15,.6)}
+#tlPop[open]{animation:pvIn .2s ease-out}
+.tlp-in{position:relative;padding:28px 24px 18px;border-top:6px solid var(--red);border-radius:20px}
+.tlp-yr{font-family:var(--display);font-weight:700;color:var(--red-ink);font-size:15px}
+#tlPop h2{font-family:var(--display);font-size:24px;margin:4px 40px 12px 0;line-height:1.15}
+.tlp-sum{margin:0 0 12px;color:var(--muted);line-height:1.55}
+.tlp-more{margin:0;line-height:1.6;font-size:15.5px}
+.tlp-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.tlp-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;cursor:pointer}
+.tlp-nav button:hover{border-color:var(--red);color:var(--red)}
+.tlp-n{font-size:13px;color:var(--muted)}
+.tlp-x{top:14px;right:14px}
 </style>
 </head>
 <body>
@@ -580,15 +615,15 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <p class="lead" data-i="s4" style="font-size:16px;opacity:.9">In Albania l'ospite è sacro. Chiedi a Besa come scoprire il Paese delle Aquile, dalle Alpi al mare ionico, insieme a chi ci vive.</p>
 </div>
 </header>
-<nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
+<button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sezioni" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<nav id="sezioni" aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
 <div class="wrap">
 <a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
 <a data-i="s270" href="#storia-besa">Chi sono</a>
 <a data-i="s25" href="#storia">About Albania</a>
 <a data-i="s5" href="#besa">Chiedi a Besa</a>
-<a data-i="s22" href="#itinerari">Itinerari</a>
-<a data-i="s23" href="#luoghi">Luoghi</a>
-<a data-i="s24" href="#case">Case</a>
+<a data-i="s290" href="#itinerari">Da nord a sud</a>
+<a data-i="s24" href="#case">Dormi da un albanese</a>
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
 <a data-i="s28" href="#info">Prima di partire</a>
@@ -617,7 +652,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <p class="sub" data-i="s84">Dagli Illiri al cammino verso l'Unione Europea.</p>
 <div class="facts">
 <div><b data-i="s8">Tirana</b><small data-i="s9">Capitale</small></div>
-<div><b data-i="s10">≈2,4 mln</b><small data-i="s11">Abitanti (censimento 2023)</small></div>
+<div><b data-i="s10">≈2,34 mln</b><small data-i="s11">Abitanti (2026)</small></div>
 <div><b data-i="s12">28.748 km²</b><small data-i="s13">Poco più della Sicilia</small></div>
 <div><b data-i="s14">Lek (ALL)</b><small data-i="s15">Moneta</small></div>
 <div><b data-i="s16">28.11.1912</b><small data-i="s17">Indipendenza</small></div>
@@ -627,13 +662,13 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <li><div class="yr" data-i="s85">Antichità</div><h3 data-i="s86">Illiri, Greci e Romani</h3><p data-i="s87">Gli Illiri popolano la regione; nascono colonie greche come Apollonia e Dyrrachion (Durazzo), da cui parte la romana Via Egnatia verso Bisanzio.</p></li>
 <li><div class="yr" data-i="s88">1443–1468</div><h3 data-i="s89">Skanderbeg</h3><p data-i="s90">Giorgio Castriota guida la resistenza contro gli Ottomani da Krujë. È l'eroe nazionale; la bandiera riprende l'aquila del suo stemma.</p></li>
 <li><div class="yr" data-i="s91">1468–1912</div><h3 data-i="s92">Epoca ottomana</h3><p data-i="s93">Oltre quattro secoli di dominio: arrivano l'Islam, i bazar e le città-museo di Berat e Gjirokastër.</p></li>
-<li><div class="yr" data-i="s94">XV secolo</div><h3 data-i="s95">La diaspora arbëreshë</h3><p data-i="s96">Migliaia di albanesi si rifugiano nel Sud Italia. Le comunità arbëreshë in Calabria, Sicilia, Puglia e Basilicata parlano ancora l'antica lingua.</p></li>
+<li><div class="yr" data-i="s94">XV–XVIII secolo</div><h3 data-i="s95">La diaspora arbëreshë</h3><p data-i="s96">Dopo la morte di Skanderbeg migliaia di albanesi si rifugiano nel Sud Italia. Le comunità arbëreshë in Calabria, Sicilia, Puglia, Basilicata e Molise parlano ancora l'antica lingua.</p></li>
 <li><div class="yr" data-i="s97">1912</div><h3 data-i="s98">Indipendenza</h3><p data-i="s99">Il 28 novembre Ismail Qemali proclama l'indipendenza a Valona (Vlorë).</p></li>
 <li><div class="yr" data-i="s100">1939–1943</div><h3 data-i="s101">Occupazione italiana</h3><p data-i="s102">L'Italia fascista invade il Paese nell'aprile 1939; poi l'occupazione tedesca fino al 1944.</p></li>
-<li><div class="yr" data-i="s103">1944–1985</div><h3 data-i="s104">Il regime di Enver Hoxha</h3><p data-i="s105">Uno dei comunismi più isolati al mondo. Restano centinaia di migliaia di bunker di cemento sparsi per il Paese.</p></li>
-<li><div class="yr" data-i="s106">1991</div><h3 data-i="s107">La nave Vlora</h3><p data-i="s108">Caduto il regime, l'8 agosto circa 20.000 persone sbarcano a Bari su un mercantile: un'immagine rimasta nella memoria italiana.</p></li>
+<li><div class="yr" data-i="s103">1944–1985</div><h3 data-i="s104">Il regime di Enver Hoxha</h3><p data-i="s105">Uno dei comunismi più isolati al mondo. Ne restano i bunker di cemento: ne furono costruiti circa 170.000.</p></li>
+<li><div class="yr" data-i="s106">1991</div><h3 data-i="s107">La nave Vlora</h3><p data-i="s108">Mentre il regime crolla, l'8 agosto circa 20.000 persone sbarcano a Bari su un mercantile: un'immagine rimasta nella memoria italiana.</p></li>
 <li><div class="yr" data-i="s109">2009</div><h3 data-i="s110">Nella NATO</h3><p data-i="s111">L'Albania entra nell'Alleanza Atlantica.</p></li>
-<li><div class="yr" data-i="s112">2014 →</div><h3 data-i="s113">Verso l'UE</h3><p data-i="s114">Candidata ufficiale all'Unione Europea dal 2014; i negoziati di adesione sono aperti dal 2022.</p></li>
+<li><div class="yr" data-i="s112">2014 →</div><h3 data-i="s113">Verso l'UE</h3><p data-i="s114">Candidata ufficiale all'Unione Europea dal 2014. I negoziati di adesione sono aperti dal 2022 e nel 2026 sono stati chiusi i primi capitoli.</p></li>
 </ol>
 </section>
 <section id="besa">
@@ -662,14 +697,13 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 </div>
 </section>
 <section id="itinerari">
-<h2 data-i="s42">Piani di <em>viaggio</em></h2>
+<h2 data-i="s42">Da nord <em>a sud</em></h2>
 <p class="sub" data-i="s43">Cinque itinerari pronti, dall'Italia. Scegli la durata; tocca un luogo per vederlo sulla mappa.</p>
 <div class="tquiz" id="quiz" aria-live="polite"></div>
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
-</section>
-<section id="luoghi">
+<div id="luoghi" class="sub-sec">
 <h2 data-i="s45">Dove <em>andare</em></h2>
 <p class="sub" data-i="s46">Tocca un punto sulla mappa o un nome nell'elenco. Filtra per tipo di viaggio.</p>
 <div aria-label="Filtra luoghi" class="chips" data-ia-aria-label="a47" role="group">
@@ -691,9 +725,10 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <div><h3 data-i="s54">Sul posto, apri KuJan</h3><p data-i="s55">Guida web gratuita anche in italiano, senza installare nulla: attrazioni in tutte le città e, a Tirana, autobus in tempo reale e percorsi da A a B.</p></div>
 <a class="btn" data-i="s56" href="https://kujan.al/" rel="noopener" target="_blank">Apri KuJan ↗</a>
 </div>
+</div>
 </section>
 <section id="case">
-<h2 data-i="s57">Dormi da <em>albanesi</em></h2>
+<h2 data-i="s57">Dormi da un <em>albanese</em></h2>
 <p class="sub" data-i="s58">Case, appartamenti e camere messi a disposizione da famiglie albanesi. Contatti diretti, senza commissioni.</p>
 <p class="casa-note" data-i="s59">La guida non gestisce prenotazioni né pagamenti: accordati direttamente con chi affitta e non versare anticipi senza una ricevuta o una garanzia.</p>
 <div class="host" id="hostBox"></div>
@@ -1863,6 +1898,107 @@ document.getElementById("privX").addEventListener("click",()=>d.close());
 d.addEventListener("click",e=>{if(e.target===d)d.close()});
 render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 if(location.hash==="#privacy")open();
+})();
+</script>
+<script>
+(()=>{const b=document.getElementById("menuBtn"),n=document.getElementById("sezioni");if(!b||!n)return;
+const set=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+b.addEventListener("click",e=>{e.stopPropagation();set(!n.classList.contains("open"))});
+n.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+document.addEventListener("click",e=>{if(n.classList.contains("open")&&!n.contains(e.target))set(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});
+})();
+</script>
+<script>
+(()=>{
+const M={
+it:{more:"Scopri di più",less:"Mostra meno",t:[
+"Apollonia, vicino a Fier, fu fondata intorno al 600 a.C. da coloni greci: qui il giovane Ottaviano, il futuro imperatore Augusto, stava studiando quando seppe della morte di Cesare. A Durazzo si visita uno dei più grandi anfiteatri romani dei Balcani, e Butrinto, nel sud, è patrimonio UNESCO.",
+"Da ragazzo visse alla corte ottomana, dove ricevette il nome di Iskander Bey. Nel 1443 lasciò l'esercito del sultano, tornò a Krujë e resistette per 25 anni, alleato di Venezia e del Regno di Napoli: nel 1461 sbarcò anche in Puglia per aiutare re Ferdinando. Morì ad Alessio (Lezhë) nel 1468. A Krujë oggi c'è il museo a lui dedicato.",
+"Krujë cadde nel 1478 e Scutari nel 1479. Molti albanesi si convertirono all'Islam e alcuni fecero carriera nell'impero, fino a diventare gran visir. Berat, «la città dalle mille finestre», e Gjirokastër, «la città di pietra», sono patrimonio UNESCO. Ancora oggi musulmani, cattolici e ortodossi convivono in pace.",
+"In Italia ci sono circa 50 comunità arbëreshë, come Piana degli Albanesi in Sicilia e Lungro in Calabria, dove si celebra ancora la liturgia in rito bizantino. La loro lingua, l'arbërisht, è tutelata dalla legge italiana sulle minoranze linguistiche del 1999.",
+"L'indipendenza arrivò durante la Prima guerra balcanica: a Valona fu issata la bandiera rossa con l'aquila nera. Nel 1913 la Conferenza di Londra riconobbe il nuovo Stato, ma molti albanesi, per esempio in Kosovo, rimasero fuori dai confini. Il 28 novembre è festa nazionale: la Festa della Bandiera.",
+"Il 7 aprile 1939 le truppe italiane sbarcarono a Durazzo e in altri porti; re Zog fuggì e Vittorio Emanuele III divenne anche re d'Albania. Dopo l'8 settembre 1943 arrivarono i tedeschi. Il 29 novembre 1944 il Paese fu liberato, e anche questo giorno è festa nazionale.",
+"Hoxha ruppe con la Jugoslavia, poi con l'Unione Sovietica e infine con la Cina, lasciando il Paese quasi senza alleati. Nel 1967 vietò ogni religione e proclamò l'Albania il primo Stato ateo al mondo. Le auto private erano vietate. A Tirana due bunker sono diventati i musei Bunk'Art.",
+"La Vlora era un mercantile appena tornato da Cuba con un carico di zucchero. Nel porto di Durazzo fu presa d'assalto da migliaia di persone che volevano raggiungere l'Italia. A Bari i passeggeri furono radunati nello stadio della Vittoria e quasi tutti rimpatriati. A marzo dello stesso anno oltre 25.000 albanesi erano già sbarcati a Brindisi.",
+"L'Albania entrò nella NATO il 1° aprile 2009, insieme alla Croazia. Da dicembre 2010 i cittadini albanesi possono viaggiare nell'area Schengen senza visto.",
+"L'Albania ha chiesto di entrare nell'Unione Europea nel 2009. Dopo l'apertura dei negoziati nel 2022, nel 2026 sono stati chiusi i primi capitoli. Il governo punta a concludere i negoziati entro la fine del 2027."]},
+sq:{more:"Zbulo më shumë",less:"Më pak",t:[
+"Apolonia, pranë Fierit, u themelua rreth vitit 600 p.e.s. nga kolonë grekë: këtu studionte i riu Oktavian, perandori i ardhshëm August, kur mori vesh vdekjen e Cezarit. Në Durrës mund të vizitosh një nga amfiteatrot romake më të mëdha të Ballkanit, dhe Butrinti, në jug, është pjesë e trashëgimisë UNESCO.",
+"Si djalë jetoi në oborrin osman, ku mori emrin Iskander Bej. Më 1443 la ushtrinë e sulltanit, u kthye në Krujë dhe rezistoi për 25 vjet, aleat me Venedikun dhe Mbretërinë e Napolit: më 1461 zbarkoi edhe në Puglia për të ndihmuar mbretin Ferdinand. Vdiq në Lezhë më 1468. Sot në Krujë ndodhet muzeu kushtuar atij.",
+"Kruja ra më 1478 dhe Shkodra më 1479. Shumë shqiptarë u konvertuan në Islam dhe disa bënë karrierë në perandori, deri në postin e vezirit të madh. Berati, «qyteti i një mbi një dritareve», dhe Gjirokastra, «qyteti i gurtë», janë pjesë e trashëgimisë UNESCO. Edhe sot myslimanët, katolikët dhe ortodoksët jetojnë në paqe së bashku.",
+"Në Itali ka rreth 50 komunitete arbëreshe, si Hora e Arbëreshëve në Sicili dhe Ungra në Kalabri, ku liturgjia mbahet ende në ritin bizantin. Gjuha e tyre, arbërishtja, mbrohet nga ligji italian i vitit 1999 për pakicat gjuhësore.",
+"Pavarësia erdhi gjatë Luftës së Parë Ballkanike: në Vlorë u ngrit flamuri i kuq me shqiponjën e zezë. Më 1913 Konferenca e Londrës e njohu shtetin e ri, por shumë shqiptarë, për shembull në Kosovë, mbetën jashtë kufijve. 28 Nëntori është festë kombëtare: Dita e Flamurit.",
+"Më 7 prill 1939 trupat italiane zbarkuan në Durrës dhe në porte të tjera; mbreti Zog iku dhe Viktor Emanueli III u bë edhe mbret i Shqipërisë. Pas 8 shtatorit 1943 erdhën gjermanët. Më 29 nëntor 1944 vendi u çlirua, dhe edhe kjo ditë është festë kombëtare.",
+"Hoxha u nda me Jugosllavinë, pastaj me Bashkimin Sovjetik dhe në fund me Kinën, duke e lënë vendin pothuajse pa aleatë. Më 1967 ndaloi çdo fe dhe e shpalli Shqipërinë shtetin e parë ateist në botë. Makinat private ishin të ndaluara. Në Tiranë dy bunkerë janë bërë muzetë Bunk'Art.",
+"Vlora ishte një anije tregtare sapo kthyer nga Kuba me një ngarkesë sheqeri. Në portin e Durrësit u sulmua nga mijëra njerëz që donin të shkonin në Itali. Në Bari pasagjerët u mblodhën në stadiumin della Vittoria dhe pothuajse të gjithë u riatdhesuan. Në mars të po atij viti mbi 25.000 shqiptarë kishin zbarkuar tashmë në Brindisi.",
+"Shqipëria hyri në NATO më 1 prill 2009, bashkë me Kroacinë. Që nga dhjetori 2010 shtetasit shqiptarë mund të udhëtojnë në zonën Schengen pa vizë.",
+"Shqipëria aplikoi për në Bashkimin Evropian më 2009. Pas hapjes së negociatave më 2022, më 2026 u mbyllën kapitujt e parë. Qeveria synon t'i përfundojë negociatat deri në fund të vitit 2027."]},
+en:{more:"Find out more",less:"Show less",t:[
+"Apollonia, near Fier, was founded around 600 BC by Greek colonists: the young Octavian, the future emperor Augustus, was studying here when he learned of Caesar's death. Durrës has one of the largest Roman amphitheatres in the Balkans, and Butrint, in the south, is a UNESCO World Heritage Site.",
+"As a boy he lived at the Ottoman court, where he was given the name Iskander Bey. In 1443 he left the sultan's army, returned to Krujë and held out for 25 years, allied with Venice and the Kingdom of Naples: in 1461 he even landed in Apulia to help King Ferdinand. He died in Lezhë in 1468. Today Krujë has a museum dedicated to him.",
+"Krujë fell in 1478 and Shkodër in 1479. Many Albanians converted to Islam and some rose high in the empire, even becoming grand vizier. Berat, \"the city of a thousand windows\", and Gjirokastër, \"the stone city\", are UNESCO World Heritage Sites. Muslims, Catholics and Orthodox Christians still live together peacefully today.",
+"Italy has about 50 Arbëreshë communities, such as Piana degli Albanesi in Sicily and Lungro in Calabria, where the liturgy is still celebrated in the Byzantine rite. Their language, Arbërisht, is protected by Italy's 1999 law on linguistic minorities.",
+"Independence came during the First Balkan War: the red flag with the black eagle was raised in Vlorë. In 1913 the London Conference recognised the new state, but many Albanians, for example in Kosovo, were left outside its borders. 28 November is a national holiday: Flag Day.",
+"On 7 April 1939 Italian troops landed at Durrës and other ports; King Zog fled and Victor Emmanuel III also became King of Albania. After 8 September 1943 the Germans arrived. The country was liberated on 29 November 1944, which is also a national holiday.",
+"Hoxha broke with Yugoslavia, then the Soviet Union and finally China, leaving the country with almost no allies. In 1967 he banned all religion and declared Albania the world's first atheist state. Private cars were forbidden. In Tirana two bunkers have become the Bunk'Art museums.",
+"The Vlora was a cargo ship just back from Cuba with a load of sugar. In the port of Durrës it was stormed by thousands of people hoping to reach Italy. In Bari the passengers were gathered in the Stadio della Vittoria and almost all were sent back. In March of that year more than 25,000 Albanians had already landed in Brindisi.",
+"Albania joined NATO on 1 April 2009, together with Croatia. Since December 2010 Albanian citizens can travel in the Schengen area without a visa.",
+"Albania applied to join the European Union in 2009. After negotiations opened in 2022, the first chapters were closed in 2026. The government aims to conclude negotiations by the end of 2027."]},
+de:{more:"Mehr erfahren",less:"Weniger",t:[
+"Apollonia bei Fier wurde um 600 v. Chr. von griechischen Siedlern gegründet: Hier studierte der junge Octavian, der spätere Kaiser Augustus, als er von Caesars Tod erfuhr. In Durrës steht eines der größten römischen Amphitheater des Balkans, und Butrint im Süden ist UNESCO-Welterbe.",
+"Als Junge lebte er am osmanischen Hof, wo er den Namen Iskander Bey erhielt. 1443 verließ er das Heer des Sultans, kehrte nach Krujë zurück und hielt 25 Jahre lang stand, verbündet mit Venedig und dem Königreich Neapel: 1461 landete er sogar in Apulien, um König Ferdinand zu helfen. Er starb 1468 in Lezhë. Heute gibt es in Krujë ein Museum über ihn.",
+"Krujë fiel 1478, Shkodër 1479. Viele Albaner traten zum Islam über, manche machten im Reich Karriere, bis hin zum Großwesir. Berat, „die Stadt der tausend Fenster“, und Gjirokastër, „die steinerne Stadt“, sind UNESCO-Welterbe. Bis heute leben Muslime, Katholiken und Orthodoxe friedlich zusammen.",
+"In Italien gibt es rund 50 Arbëresh-Gemeinden, etwa Piana degli Albanesi auf Sizilien und Lungro in Kalabrien, wo die Liturgie noch im byzantinischen Ritus gefeiert wird. Ihre Sprache, Arbërisht, ist durch das italienische Gesetz über Sprachminderheiten von 1999 geschützt.",
+"Die Unabhängigkeit kam während des Ersten Balkankriegs: In Vlorë wurde die rote Flagge mit dem schwarzen Adler gehisst. 1913 erkannte die Londoner Konferenz den neuen Staat an, doch viele Albaner, etwa im Kosovo, blieben außerhalb der Grenzen. Der 28. November ist Nationalfeiertag: der Tag der Flagge.",
+"Am 7. April 1939 landeten italienische Truppen in Durrës und anderen Häfen; König Zog floh, und Viktor Emanuel III. wurde auch König von Albanien. Nach dem 8. September 1943 kamen die Deutschen. Am 29. November 1944 wurde das Land befreit, auch dieser Tag ist Nationalfeiertag.",
+"Hoxha brach mit Jugoslawien, dann mit der Sowjetunion und schließlich mit China und ließ das Land fast ohne Verbündete. 1967 verbot er jede Religion und erklärte Albanien zum ersten atheistischen Staat der Welt. Private Autos waren verboten. In Tirana sind zwei Bunker heute die Bunk'Art-Museen.",
+"Die Vlora war ein Frachter, der gerade mit einer Ladung Zucker aus Kuba zurückgekehrt war. Im Hafen von Durrës wurde sie von Tausenden Menschen gestürmt, die nach Italien wollten. In Bari wurden die Passagiere im Stadio della Vittoria festgehalten und fast alle zurückgeschickt. Schon im März desselben Jahres waren über 25.000 Albaner in Brindisi angekommen.",
+"Albanien trat am 1. April 2009 zusammen mit Kroatien der NATO bei. Seit Dezember 2010 können albanische Bürger ohne Visum in den Schengen-Raum reisen.",
+"Albanien beantragte 2009 den EU-Beitritt. Nach der Eröffnung der Verhandlungen 2022 wurden 2026 die ersten Kapitel abgeschlossen. Die Regierung will die Verhandlungen bis Ende 2027 abschließen."]},
+fr:{more:"En savoir plus",less:"Moins",t:[
+"Apollonia, près de Fier, fut fondée vers 600 av. J.-C. par des colons grecs : le jeune Octave, futur empereur Auguste, y étudiait quand il apprit la mort de César. À Durrës se trouve l'un des plus grands amphithéâtres romains des Balkans, et Butrint, au sud, est inscrit au patrimoine mondial de l'UNESCO.",
+"Enfant, il vécut à la cour ottomane, où il reçut le nom d'Iskander Bey. En 1443, il quitta l'armée du sultan, revint à Krujë et résista pendant 25 ans, allié de Venise et du royaume de Naples : en 1461, il débarqua même dans les Pouilles pour aider le roi Ferdinand. Il mourut à Lezhë en 1468. Krujë abrite aujourd'hui un musée qui lui est consacré.",
+"Krujë tomba en 1478 et Shkodër en 1479. Beaucoup d'Albanais se convertirent à l'islam et certains firent carrière dans l'empire, jusqu'à devenir grand vizir. Berat, « la ville aux mille fenêtres », et Gjirokastër, « la ville de pierre », sont inscrites au patrimoine de l'UNESCO. Aujourd'hui encore, musulmans, catholiques et orthodoxes vivent ensemble en paix.",
+"L'Italie compte environ 50 communautés arbërèches, comme Piana degli Albanesi en Sicile et Lungro en Calabre, où la liturgie est encore célébrée selon le rite byzantin. Leur langue, l'arbërisht, est protégée par la loi italienne de 1999 sur les minorités linguistiques.",
+"L'indépendance arriva pendant la première guerre balkanique : le drapeau rouge à l'aigle noir fut hissé à Vlorë. En 1913, la conférence de Londres reconnut le nouvel État, mais de nombreux Albanais, par exemple au Kosovo, restèrent hors de ses frontières. Le 28 novembre est fête nationale : la fête du Drapeau.",
+"Le 7 avril 1939, les troupes italiennes débarquèrent à Durrës et dans d'autres ports ; le roi Zog s'enfuit et Victor-Emmanuel III devint aussi roi d'Albanie. Après le 8 septembre 1943, les Allemands arrivèrent. Le pays fut libéré le 29 novembre 1944, jour qui est aussi fête nationale.",
+"Hoxha rompit avec la Yougoslavie, puis avec l'Union soviétique et enfin avec la Chine, laissant le pays presque sans alliés. En 1967, il interdit toute religion et proclama l'Albanie premier État athée du monde. Les voitures privées étaient interdites. À Tirana, deux bunkers sont devenus les musées Bunk'Art.",
+"Le Vlora était un cargo tout juste revenu de Cuba avec une cargaison de sucre. Dans le port de Durrës, il fut pris d'assaut par des milliers de personnes qui voulaient rejoindre l'Italie. À Bari, les passagers furent rassemblés au stade della Vittoria et presque tous rapatriés. En mars de la même année, plus de 25 000 Albanais avaient déjà débarqué à Brindisi.",
+"L'Albanie est entrée dans l'OTAN le 1er avril 2009, en même temps que la Croatie. Depuis décembre 2010, les citoyens albanais peuvent voyager dans l'espace Schengen sans visa.",
+"L'Albanie a demandé son adhésion à l'Union européenne en 2009. Après l'ouverture des négociations en 2022, les premiers chapitres ont été clôturés en 2026. Le gouvernement vise à conclure les négociations d'ici fin 2027."]},
+es:{more:"Saber más",less:"Mostrar menos",t:[
+"Apolonia, cerca de Fier, fue fundada hacia el 600 a. C. por colonos griegos: aquí estudiaba el joven Octavio, el futuro emperador Augusto, cuando supo de la muerte de César. En Durrës se puede visitar uno de los mayores anfiteatros romanos de los Balcanes, y Butrint, en el sur, es Patrimonio de la Humanidad de la UNESCO.",
+"De niño vivió en la corte otomana, donde recibió el nombre de Iskander Bey. En 1443 dejó el ejército del sultán, volvió a Krujë y resistió durante 25 años, aliado de Venecia y del Reino de Nápoles: en 1461 desembarcó incluso en Apulia para ayudar al rey Fernando. Murió en Lezhë en 1468. Hoy Krujë tiene un museo dedicado a él.",
+"Krujë cayó en 1478 y Shkodër en 1479. Muchos albaneses se convirtieron al islam y algunos hicieron carrera en el imperio, llegando incluso a gran visir. Berat, «la ciudad de las mil ventanas», y Gjirokastër, «la ciudad de piedra», son Patrimonio de la UNESCO. Aún hoy musulmanes, católicos y ortodoxos conviven en paz.",
+"En Italia hay unas 50 comunidades arbëreshë, como Piana degli Albanesi en Sicilia y Lungro en Calabria, donde la liturgia aún se celebra en rito bizantino. Su lengua, el arbërisht, está protegida por la ley italiana de minorías lingüísticas de 1999.",
+"La independencia llegó durante la Primera Guerra de los Balcanes: en Vlorë se izó la bandera roja con el águila negra. En 1913 la Conferencia de Londres reconoció el nuevo Estado, pero muchos albaneses, por ejemplo en Kosovo, quedaron fuera de sus fronteras. El 28 de noviembre es fiesta nacional: el Día de la Bandera.",
+"El 7 de abril de 1939 las tropas italianas desembarcaron en Durrës y otros puertos; el rey Zog huyó y Víctor Manuel III se convirtió también en rey de Albania. Después del 8 de septiembre de 1943 llegaron los alemanes. El país fue liberado el 29 de noviembre de 1944, día que también es fiesta nacional.",
+"Hoxha rompió con Yugoslavia, luego con la Unión Soviética y finalmente con China, dejando al país casi sin aliados. En 1967 prohibió toda religión y proclamó Albania el primer Estado ateo del mundo. Los coches privados estaban prohibidos. En Tirana, dos búnkeres se han convertido en los museos Bunk'Art.",
+"El Vlora era un carguero recién llegado de Cuba con un cargamento de azúcar. En el puerto de Durrës fue asaltado por miles de personas que querían llegar a Italia. En Bari los pasajeros fueron reunidos en el estadio della Vittoria y casi todos repatriados. En marzo de ese mismo año más de 25.000 albaneses ya habían desembarcado en Brindisi.",
+"Albania entró en la OTAN el 1 de abril de 2009, junto con Croacia. Desde diciembre de 2010 los ciudadanos albaneses pueden viajar al espacio Schengen sin visado.",
+"Albania solicitó su ingreso en la Unión Europea en 2009. Tras la apertura de las negociaciones en 2022, en 2026 se cerraron los primeros capítulos. El Gobierno aspira a concluir las negociaciones antes de finales de 2027."]}};
+const lis=[...document.querySelectorAll("#storia .timeline > li")];
+const L=()=>M[document.documentElement.lang]||M.it;
+const dlg=document.createElement("dialog");dlg.id="tlPop";dlg.setAttribute("aria-labelledby","tlPopT");
+dlg.innerHTML='<div class="tlp-in"><button type="button" class="pv-x tlp-x" aria-label="Chiudi">✕</button><div class="tlp-yr"></div><h2 id="tlPopT"></h2><p class="tlp-sum"></p><p class="tlp-more"></p><div class="tlp-nav"><button type="button" class="tlp-prev" aria-label="Precedente">←</button><span class="tlp-n"></span><button type="button" class="tlp-next" aria-label="Successiva">→</button></div></div>';
+document.body.appendChild(dlg);let cur=0;
+const fill=i=>{cur=(i+lis.length)%lis.length;const li=lis[cur],t=L();
+dlg.querySelector(".tlp-yr").textContent=li.querySelector(".yr").textContent;
+dlg.querySelector("h2").textContent=li.querySelector("h3").textContent;
+dlg.querySelector(".tlp-sum").textContent=li.querySelector("p").textContent;
+dlg.querySelector(".tlp-more").textContent=t.t[cur]||"";
+dlg.querySelector(".tlp-n").textContent=(cur+1)+" / "+lis.length;};
+const open=i=>{fill(i);if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+lis.forEach((li,i)=>{const b=document.createElement("button");b.type="button";b.className="tl-more";li.append(b);li.classList.add("tl-click");
+li.addEventListener("click",()=>open(i));});
+dlg.querySelector(".tlp-x").addEventListener("click",()=>dlg.close());
+dlg.querySelector(".tlp-prev").addEventListener("click",()=>fill(cur-1));
+dlg.querySelector(".tlp-next").addEventListener("click",()=>fill(cur+1));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")fill(cur+1);if(e.key==="ArrowLeft")fill(cur-1)});
+const render=()=>{const t=L();lis.forEach(li=>{li.querySelector(".tl-more").textContent=t.more+" →"});if(dlg.open)fill(cur)};
+render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
