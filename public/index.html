@@ -123,11 +123,6 @@ section h2 em{font-style:normal;color:var(--red)}
 .dish .ph{margin:-14px -16px 8px;border-radius:12px 12px 0 0}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:var(--on-red);text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;margin-top:12px}
 .btn.ghost{background:transparent;color:var(--red-ink);border:1px solid var(--red)}
-.kujan{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px;margin-top:16px}
-.kujan h3{font-size:18px;color:var(--bg)}
-.kujan p{margin:4px 0 0;font-size:15px;opacity:.85}
-.kujan .btn{margin:0}
-@media (max-width:520px){.kujan{grid-template-columns:1fr}}
 /* Itinerari */
 .plans{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
 .plans button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;text-align:left;cursor:pointer;line-height:1.25}
@@ -394,7 +389,6 @@ section > h2::before,.phr-head h2::before{content:"";display:block;width:36px;he
 .list{gap:0}
 .list button{border-radius:10px;padding:9px 8px;transition:background .15s}
 .list button:hover{background:var(--surface)}
-.kujan{border-radius:20px;padding:22px 24px;margin-top:24px}
 
 /* Case */
 .casas{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -732,10 +726,6 @@ nav.tabs a.nav-logo{display:none}
 <div class="list" id="list"></div>
 </div>
 </div>
-<div class="kujan">
-<div><h3 data-i="s54">Sul posto, apri KuJan</h3><p data-i="s55">Guida web gratuita anche in italiano, senza installare nulla: attrazioni in tutte le città e, a Tirana, autobus in tempo reale e percorsi da A a B.</p></div>
-<a class="btn" data-i="s56" href="https://kujan.al/" rel="noopener" target="_blank">Apri KuJan ↗</a>
-</div>
 </div>
 </section>
 <section id="case">
@@ -864,18 +854,18 @@ nav.tabs a.nav-logo{display:none}
 <div><h3 data-i="s231">Alcol</h3><p data-i="s232">Tolleranza quasi zero: se guidi, non bere.</p></div>
 <div><h3 data-i="s233">Noleggio</h3><p data-i="s234">Utilitaria da circa 20–50 € al giorno. Età minima 21–25 anni secondo l'agenzia; serve una carta di credito intestata. Le multe degli autovelox vengono addebitate sulla carta.</p></div>
 <div><h3 data-i="s235">Strade</h3><p data-i="s236">Le statali principali sono buone. Scutari–Theth e il passo del Llogara sono strade di montagna: guida di giorno e attento agli animali sulla carreggiata.</p></div>
-<div><h3 data-i="s237">Senza auto</h3><p data-i="s238">I furgon (minibus) collegano tutte le città, partono quando sono pieni e si pagano in contanti. A Tirana usa l'app Patoko per i taxi e <a href="https://kujan.al/" rel="noopener" target="_blank">KuJan</a> per i bus.</p></div>
+<div><h3 data-i="s237">Senza auto</h3><p data-i="s238">I furgon (minibus) collegano tutte le città, partono quando sono pieni e si pagano in contanti. A Tirana ci sono autobus urbani economici e molti taxi.</p></div>
 <div><h3 data-i="s239">Emergenze</h3><p data-i="s240">112 numero unico, 129 polizia, 127 ambulanza.</p></div>
 </div>
 </div>
 <div aria-labelledby="t-alt" class="ppanel" hidden="" id="p-alt" role="tabpanel">
 <div class="info">
-<div><h3 data-i="s241">Documenti</h3><p data-i="s242">Carta d'identità valida per l'espatrio o passaporto, con almeno 3 mesi di validità oltre il rientro. Nessun visto fino a 90 giorni. Controlla <a href="https://www.viaggiaresicuri.it" rel="noopener" target="_blank">Viaggiare Sicuri</a> prima di partire.</p></div>
+<div><h3 data-i="s241">Documenti</h3><p data-i="s242">Carta d'identità valida per l'espatrio o passaporto, con almeno 3 mesi di validità oltre il rientro. Nessun visto fino a 90 giorni. Controlla le avvertenze del Ministero degli Esteri prima di partire.</p></div>
 <div><h3 data-i="s243">In aereo</h3><p data-i="s244">Voli diretti per Tirana da molte città italiane, circa 1h–1h30.</p></div>
 <div><h3 data-i="s245">Fuso orario</h3><p data-i="s246">Lo stesso dell'Italia, ora legale compresa.</p></div>
 <div><h3 data-i="s247">Lingua</h3><p data-i="s248">Moltissimi albanesi capiscono l'italiano, grazie alla TV italiana vista per decenni.</p></div>
 <div><h3 data-i="s249">Quando andare</h3><p data-i="s250">Giugno e settembre per il mare senza folla; luglio–agosto per le Alpi; primavera per le città.</p></div>
-<div><h3 data-i="s251">Muoversi a Tirana</h3><p data-i="s252">Autobus urbani in tempo reale su <a href="https://kujan.al/" rel="noopener" target="_blank">KuJan</a>, disponibile in italiano.</p></div>
+<div><h3 data-i="s251">Muoversi a Tirana</h3><p data-i="s252">Il centro si gira bene a piedi; per tragitti più lunghi ci sono autobus urbani economici e taxi.</p></div>
 </div>
 </div>
 </section>
@@ -899,7 +889,7 @@ nav.tabs a.nav-logo{display:none}
 </main>
 <button type="button" class="ask-fab" id="askFab"><svg aria-hidden="true" class="fab-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><span>Chiedi a Besa</span></button>
 <button aria-label="Torna in cima" class="totop" data-i="s254" data-ia-aria-label="a253" id="totop">↑</button>
-<footer><div class="wrap"><span data-i="s255">Besa · guida all'Albania. KuJan è un servizio indipendente.</span>
+<footer><div class="wrap"><span data-i="s255">Besa · guida all'Albania.</span>
 <p class="pv-foot">© 2026 Iris Emiri · <a href="#privacy" id="privLink">Privacy</a></p>
 <details class="photo-credits"><summary data-i="s281">Crediti foto</summary><ul id="photo-credits" data-noi=""></ul></details></div></footer>
 <script src="besa-cf.js"></script>
@@ -909,7 +899,7 @@ nav.tabs a.nav-logo{display:none}
   const LANGS=[["it","IT","Italiano","it-IT"],["sq","AL","Shqip","sq-AL"],["en","EN","English","en-GB"],["de","DE","Deutsch","de-DE"],["fr","FR","Français","fr-FR"],["es","ES","Español","es-ES"]];
   let LANG="it", TR=null;
   const CACHE={};
-  const U_IT={lang:"Lingua",photo:"Foto",saved:"★ Nei preferiti",save:"☆ Salva",todo:"Cosa fare in città",cats:"Categorie",vnote:"Locali e orari cambiano spesso: controlla prima di andare. Aggiornato a novembre 2026.",kujan:"Cerca {0} su KuJan ↗",nofav:"Nessun preferito ancora. Apri un luogo e tocca «Salva»: resta salvato su questo dispositivo.",sea1:"MAR ADRIATICO",sea2:"IONIO",
+  const U_IT={lang:"Lingua",photo:"Foto",saved:"★ Nei preferiti",save:"☆ Salva",todo:"Cosa fare in città",cats:"Categorie",vnote:"Locali e orari cambiano spesso: controlla prima di andare. Aggiornato a novembre 2026.",nofav:"Nessun preferito ancora. Apri un luogo e tocca «Salva»: resta salvato su questo dispositivo.",sea1:"MAR ADRIATICO",sea2:"IONIO",
     copyPlan:"Copia itinerario",copied:"Copiato: incollalo su WhatsApp o nelle note.",nocopy:"Copia non disponibile qui.",day:"Giorno",dayS:"giorno",moves:"Spostamenti",night:"Notte",onmap:"{0} sulla mappa",
     perNight:" / notte",upTo:"fino a {0} ospiti",speaksIt:"Parla italiano",host:"Host",contact:"Contatto",copy:"Copia",copiedS:"Copiato",selCopy:"Selezionalo e copia",edit:"Modifica",del:"Elimina",delOk:"Conferma eliminazione",delErr:"Errore, riprova",
     editTitle:"Modifica casa",saveEdit:"Salva modifiche",addTitle:"Aggiungi una casa",publish:"Pubblica",saving:"Salvataggio…",published:"Pubblicata.",quota:"Spazio esaurito: elimina qualche annuncio vecchio.",notSaved:"Non salvato. Riprova tra poco.",
@@ -1180,7 +1170,7 @@ nav.tabs a.nav-logo{display:none}
   function show(id){
     current=id;
     const p=P.find(q=>q.id===id);
-    const cr=PH[p.id];card.innerHTML=`<div class="ph">${pic(p.id,p.n)}</div><span class="tag">${labels[p.c]} · ${p.t}</span><h3>${p.n}<button class="fav" id="favBtn" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?u("saved"):u("save")}</button></h3>${p.a?`<p class="alb">${p.a}</p>`:""}<p>${p.d}</p><ul>${p.tips.map(t=>`<li>${t}</li>`).join("")}</ul>${todoHTML(p.id)}<a class="btn ghost" href="https://kujan.al/" target="_blank" rel="noopener">${u("kujan",p.l||p.n.split(" ")[0])}</a>`;
+    const cr=PH[p.id];card.innerHTML=`<div class="ph">${pic(p.id,p.n)}</div><span class="tag">${labels[p.c]} · ${p.t}</span><h3>${p.n}<button class="fav" id="favBtn" aria-pressed="${favs.has(p.id)}">${favs.has(p.id)?u("saved"):u("save")}</button></h3>${p.a?`<p class="alb">${p.a}</p>`:""}<p>${p.d}</p><ul>${p.tips.map(t=>`<li>${t}</li>`).join("")}</ul>${todoHTML(p.id)}`;
     wireTodo(p.id);
     document.getElementById("favBtn").addEventListener("click",()=>{favs.has(id)?favs.delete(id):favs.add(id);store.set("alb-fav",[...favs]);markFavs();show(id);if(filter==="fav")applyFilter("fav")});
     P.forEach(q=>{pins[q.id].classList.toggle("on",q.id===id);rows[q.id].setAttribute("aria-current",q.id===id?"true":"false")});
