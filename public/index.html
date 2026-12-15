@@ -19,9 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <style>
 /* Layout: una colonna stretta da telefono, blocco rosso-bandiera in apertura, mappa interattiva come cuore della pagina */
 :root{
@@ -603,6 +601,19 @@ nav.tabs a.nav-logo{display:none}
 .tlp-nav button:hover{border-color:var(--red);color:var(--red)}
 .tlp-n{font-size:13px;color:var(--muted)}
 .tlp-x{top:14px;right:14px}
+/* Schede da scorrere: piatti e luoghi */
+.food,.list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.food .dish{flex:0 0 min(78%,270px);scroll-snap-align:start}
+.list{margin-top:14px}
+.list button{flex:0 0 140px;scroll-snap-align:start;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;position:relative}
+.list button:hover{background:var(--surface);border-color:var(--red)}
+.list button[aria-current="true"]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.list .thumb{width:100%;height:88px;border-radius:0}
+.list .nm{flex:0 0 auto;padding:0 10px;font-size:14px;line-height:1.25}
+.list .lb{padding:0 10px;font-size:11.5px!important}
+.list .star{position:absolute;top:6px;right:8px;width:auto;text-shadow:0 1px 3px rgba(0,0,0,.4);color:#fff}
+#card{scroll-margin-top:16px}
+.scroll-hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -1839,8 +1850,7 @@ what:"Quali dati usa il sito",
 items:[["Chat con Besa","Le domande che scrivi vengono inviate ad Anthropic (Stati Uniti), il servizio di intelligenza artificiale che genera la risposta. Il sito non salva le conversazioni: restano solo nel tuo browser. Non scrivere dati personali nella chat."],
 ["Commenti","Se lasci un commento salviamo il testo e, solo se li scrivi, nome e contatto. Sono conservati su Cloudflare e li legge solo Iris. Puoi chiedere di cancellarli quando vuoi."],
 ["Sul tuo dispositivo","Lingua, preferiti, itinerario e checklist sono salvati solo nel tuo browser e non arrivano a noi. Puoi cancellarli svuotando i dati del sito. Non usiamo cookie pubblicitari né di profilazione."],
-["Sicurezza","Per bloccare gli abusi il sito conta le richieste per indirizzo IP. Il conteggio si cancella da solo dopo circa un'ora. Il sito è ospitato da Cloudflare."],
-["Caratteri","I caratteri del testo vengono caricati da Google Fonts, che riceve il tuo indirizzo IP."]],
+["Sicurezza","Per bloccare gli abusi il sito conta le richieste per indirizzo IP. Il conteggio si cancella da solo dopo circa un'ora. Il sito è ospitato da Cloudflare."]],
 rights:"I tuoi diritti",rightsTxt:"Puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo con il pulsante qui sopra. Puoi anche fare reclamo all'autorità per la privacy del tuo paese (in Italia il Garante per la protezione dei dati personali)."},
 sq:{link:"Privatësia",close:"Mbyll",t:"Privatësia",up:"Përditësuar në dhjetor 2026",
 who:"Kush është përgjegjës",whoTxt:"Faqja menaxhohet nga <b>Iris Emiri</b>, e cila është përgjegjëse për të dhënat (kontrolluesi i të dhënave).",btn:"Më shkruaj për privatësinë",
@@ -1848,8 +1858,7 @@ what:"Cilat të dhëna përdor faqja",
 items:[["Biseda me Besën","Pyetjet që shkruan dërgohen te Anthropic (Shtetet e Bashkuara), shërbimi i inteligjencës artificiale që gjeneron përgjigjen. Faqja nuk i ruan bisedat: ato mbeten vetëm në shfletuesin tënd. Mos shkruaj të dhëna personale në bisedë."],
 ["Komentet","Nëse lë një koment, ruajmë tekstin dhe, vetëm nëse i shkruan, emrin dhe kontaktin. Ruhen në Cloudflare dhe i lexon vetëm Irisi. Mund të kërkosh fshirjen e tyre kur të duash."],
 ["Në pajisjen tënde","Gjuha, të preferuarat, itinerari dhe lista ruhen vetëm në shfletuesin tënd dhe nuk vijnë tek ne. Mund t'i fshish duke pastruar të dhënat e faqes. Nuk përdorim cookie reklamash apo profilizimi."],
-["Siguria","Për të ndaluar abuzimet, faqja numëron kërkesat sipas adresës IP. Numërimi fshihet vetë pas rreth një ore. Faqja strehohet nga Cloudflare."],
-["Shkronjat","Shkronjat e tekstit ngarkohen nga Google Fonts, që merr adresën tënde IP."]],
+["Siguria","Për të ndaluar abuzimet, faqja numëron kërkesat sipas adresës IP. Numërimi fshihet vetë pas rreth një ore. Faqja strehohet nga Cloudflare."]],
 rights:"Të drejtat e tua",rightsTxt:"Mund të kërkosh të shohësh, korrigjosh ose fshish të dhënat e tua duke shkruar me butonin më sipër. Mund të bësh edhe ankesë te autoriteti i privatësisë në vendin tënd."},
 en:{link:"Privacy",close:"Close",t:"Privacy",up:"Updated December 2026",
 who:"Who is responsible",whoTxt:"This site is run by <b>Iris Emiri</b>, who is responsible for the data (data controller).",btn:"Write to me about privacy",
@@ -1857,8 +1866,7 @@ what:"What data the site uses",
 items:[["Chat with Besa","The questions you type are sent to Anthropic (United States), the AI service that generates the answer. The site does not save conversations: they stay only in your browser. Please don't type personal data in the chat."],
 ["Comments","If you leave a comment we store the text and, only if you enter them, your name and contact. They are stored on Cloudflare and only Iris reads them. You can ask for them to be deleted at any time."],
 ["On your device","Language, favourites, itinerary and checklist are saved only in your browser and never reach us. You can delete them by clearing the site's data. We use no advertising or profiling cookies."],
-["Security","To block abuse, the site counts requests per IP address. The count deletes itself after about an hour. The site is hosted by Cloudflare."],
-["Fonts","The text fonts are loaded from Google Fonts, which receives your IP address."]],
+["Security","To block abuse, the site counts requests per IP address. The count deletes itself after about an hour. The site is hosted by Cloudflare."]],
 rights:"Your rights",rightsTxt:"You can ask to see, correct or delete your data by writing with the button above. You can also complain to the data protection authority in your country."},
 de:{link:"Datenschutz",close:"Schließen",t:"Datenschutz",up:"Stand: Dezember 2026",
 who:"Verantwortlich",whoTxt:"Diese Website wird von <b>Iris Emiri</b> betrieben, die für die Daten verantwortlich ist (Verantwortliche).",btn:"Schreib mir zum Datenschutz",
@@ -1866,8 +1874,7 @@ what:"Welche Daten die Website nutzt",
 items:[["Chat mit Besa","Deine Fragen werden an Anthropic (USA) gesendet, den KI-Dienst, der die Antwort erzeugt. Die Website speichert keine Gespräche: Sie bleiben nur in deinem Browser. Bitte gib im Chat keine persönlichen Daten ein."],
 ["Kommentare","Wenn du einen Kommentar hinterlässt, speichern wir den Text und, nur wenn du sie angibst, Name und Kontakt. Sie liegen bei Cloudflare und nur Iris liest sie. Du kannst jederzeit ihre Löschung verlangen."],
 ["Auf deinem Gerät","Sprache, Favoriten, Reiseplan und Checkliste werden nur in deinem Browser gespeichert und erreichen uns nicht. Du kannst sie löschen, indem du die Website-Daten leerst. Wir verwenden keine Werbe- oder Tracking-Cookies."],
-["Sicherheit","Um Missbrauch zu verhindern, zählt die Website Anfragen pro IP-Adresse. Der Zähler löscht sich nach etwa einer Stunde. Die Website wird von Cloudflare gehostet."],
-["Schriften","Die Schriften werden von Google Fonts geladen, das deine IP-Adresse erhält."]],
+["Sicherheit","Um Missbrauch zu verhindern, zählt die Website Anfragen pro IP-Adresse. Der Zähler löscht sich nach etwa einer Stunde. Die Website wird von Cloudflare gehostet."]],
 rights:"Deine Rechte",rightsTxt:"Du kannst über den Button oben Auskunft, Berichtigung oder Löschung deiner Daten verlangen. Du kannst dich auch bei der Datenschutzbehörde deines Landes beschweren."},
 fr:{link:"Confidentialité",close:"Fermer",t:"Confidentialité",up:"Mise à jour : décembre 2026",
 who:"Responsable",whoTxt:"Ce site est géré par <b>Iris Emiri</b>, responsable des données (responsable du traitement).",btn:"M'écrire sur la confidentialité",
@@ -1875,8 +1882,7 @@ what:"Quelles données le site utilise",
 items:[["Chat avec Besa","Les questions que vous écrivez sont envoyées à Anthropic (États-Unis), le service d'intelligence artificielle qui génère la réponse. Le site n'enregistre pas les conversations : elles restent uniquement dans votre navigateur. N'écrivez pas de données personnelles dans le chat."],
 ["Commentaires","Si vous laissez un commentaire, nous enregistrons le texte et, seulement si vous les indiquez, votre nom et votre contact. Ils sont conservés chez Cloudflare et seule Iris les lit. Vous pouvez demander leur suppression à tout moment."],
 ["Sur votre appareil","Langue, favoris, itinéraire et checklist sont enregistrés uniquement dans votre navigateur et ne nous parviennent pas. Vous pouvez les effacer en supprimant les données du site. Nous n'utilisons pas de cookies publicitaires ni de profilage."],
-["Sécurité","Pour bloquer les abus, le site compte les requêtes par adresse IP. Le compteur s'efface tout seul après environ une heure. Le site est hébergé par Cloudflare."],
-["Polices","Les polices du texte sont chargées depuis Google Fonts, qui reçoit votre adresse IP."]],
+["Sécurité","Pour bloquer les abus, le site compte les requêtes par adresse IP. Le compteur s'efface tout seul après environ une heure. Le site est hébergé par Cloudflare."]],
 rights:"Vos droits",rightsTxt:"Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant avec le bouton ci-dessus. Vous pouvez aussi déposer une plainte auprès de l'autorité de protection des données de votre pays (en France, la CNIL)."},
 es:{link:"Privacidad",close:"Cerrar",t:"Privacidad",up:"Actualizada en diciembre de 2026",
 who:"Responsable",whoTxt:"Este sitio lo gestiona <b>Iris Emiri</b>, responsable de los datos (responsable del tratamiento).",btn:"Escríbeme sobre privacidad",
@@ -1884,8 +1890,7 @@ what:"Qué datos usa el sitio",
 items:[["Chat con Besa","Las preguntas que escribes se envían a Anthropic (Estados Unidos), el servicio de inteligencia artificial que genera la respuesta. El sitio no guarda las conversaciones: se quedan solo en tu navegador. No escribas datos personales en el chat."],
 ["Comentarios","Si dejas un comentario guardamos el texto y, solo si los escribes, tu nombre y contacto. Se conservan en Cloudflare y solo Iris los lee. Puedes pedir que se borren cuando quieras."],
 ["En tu dispositivo","Idioma, favoritos, itinerario y checklist se guardan solo en tu navegador y no nos llegan. Puedes borrarlos eliminando los datos del sitio. No usamos cookies publicitarias ni de perfilado."],
-["Seguridad","Para bloquear abusos, el sitio cuenta las solicitudes por dirección IP. El contador se borra solo después de aproximadamente una hora. El sitio está alojado en Cloudflare."],
-["Fuentes","Las fuentes del texto se cargan desde Google Fonts, que recibe tu dirección IP."]],
+["Seguridad","Para bloquear abusos, el sitio cuenta las solicitudes por dirección IP. El contador se borra solo después de aproximadamente una hora. El sitio está alojado en Cloudflare."]],
 rights:"Tus derechos",rightsTxt:"Puedes pedir ver, corregir o borrar tus datos escribiendo con el botón de arriba. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD)."}};
 const M=String.fromCharCode(105,114,105,115,101,109,105,114,105,57,51,64,103,109,97,105,108,46,99,111,109);
 const d=document.getElementById("privacy"),body=document.getElementById("privBody"),lk=document.getElementById("privLink");
@@ -2000,6 +2005,10 @@ dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")fill(cur+1);if(e.key=
 const render=()=>{const t=L();lis.forEach(li=>{li.querySelector(".tl-more").textContent=t.more+" →"});if(dlg.open)fill(cur)};
 render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
+</script>
+<script>
+(()=>{const l=document.getElementById("list"),c=document.getElementById("card");if(!l||!c)return;
+l.addEventListener("click",e=>{if(e.target.closest("button")&&innerWidth<=620)c.scrollIntoView({behavior:"smooth",block:"start"})});})();
 </script>
 </body>
 </html>
