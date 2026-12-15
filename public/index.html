@@ -568,6 +568,22 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .pv-in dl{margin:0}.pv-in dt{font-weight:600;margin-top:10px}.pv-in dd{margin:2px 0 0}
 .pv-btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
 .pv-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;font-size:15px;color:inherit}
+/* Menu a tendina in alto a destra */
+@media (max-width:1200px){.hero .top{padding-right:54px}}
+.menu-btn{position:fixed;top:12px;right:12px;z-index:30;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.22);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#d01c1f;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+nav.tabs{position:fixed;top:64px;right:12px;left:auto;z-index:29;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow-y:auto;background:var(--surface);border:0;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none;display:none}
+nav.tabs.open{display:block;animation:pvIn .18s ease-out}
+@keyframes pvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+nav.tabs .wrap{display:flex;flex-direction:column;gap:2px;padding:10px;overflow:visible;max-width:none}
+nav.tabs a{border:0;border-radius:12px;background:transparent;padding:11px 14px;font-size:15.5px}
+nav.tabs a:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
+nav.tabs a.on{background:var(--red);color:#fff}
+nav.tabs a.nav-logo{display:none}
 </style>
 </head>
 <body>
@@ -580,7 +596,8 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <p class="lead" data-i="s4" style="font-size:16px;opacity:.9">In Albania l'ospite è sacro. Chiedi a Besa come scoprire il Paese delle Aquile, dalle Alpi al mare ionico, insieme a chi ci vive.</p>
 </div>
 </header>
-<nav aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
+<button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="sezioni" aria-label="Menu"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+<nav id="sezioni" aria-label="Sezioni" class="tabs" data-ia-aria-label="a20">
 <div class="wrap">
 <a class="nav-logo" href="#top" aria-label="Besa"><svg aria-hidden="true" class="nav-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg></a>
 <a data-i="s270" href="#storia-besa">Chi sono</a>
@@ -1863,6 +1880,15 @@ document.getElementById("privX").addEventListener("click",()=>d.close());
 d.addEventListener("click",e=>{if(e.target===d)d.close()});
 render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 if(location.hash==="#privacy")open();
+})();
+</script>
+<script>
+(()=>{const b=document.getElementById("menuBtn"),n=document.getElementById("sezioni");if(!b||!n)return;
+const set=o=>{n.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+b.addEventListener("click",e=>{e.stopPropagation();set(!n.classList.contains("open"))});
+n.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+document.addEventListener("click",e=>{if(n.classList.contains("open")&&!n.contains(e.target))set(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&n.classList.contains("open")){set(false);b.focus()}});
 })();
 </script>
 </body>
