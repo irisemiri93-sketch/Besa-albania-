@@ -590,7 +590,19 @@ nav.tabs a.nav-logo{display:none}
 .timeline li.tl-click{cursor:pointer}
 .tl-more{margin-top:6px;padding:4px 0;border:0;background:none;color:var(--red-ink);font:600 13.5px var(--body);cursor:pointer}
 .tl-more:hover{text-decoration:underline}
-.timeline p.tl-extra{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--surface);color:var(--ink);font-size:14.5px;line-height:1.55;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+#tlPop{max-width:560px;width:calc(100% - 28px);max-height:86vh;border:0;border-radius:20px;padding:0;color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tlPop::backdrop{background:rgba(23,18,15,.6)}
+#tlPop[open]{animation:pvIn .2s ease-out}
+.tlp-in{position:relative;padding:28px 24px 18px;border-top:6px solid var(--red);border-radius:20px}
+.tlp-yr{font-family:var(--display);font-weight:700;color:var(--red-ink);font-size:15px}
+#tlPop h2{font-family:var(--display);font-size:24px;margin:4px 40px 12px 0;line-height:1.15}
+.tlp-sum{margin:0 0 12px;color:var(--muted);line-height:1.55}
+.tlp-more{margin:0;line-height:1.6;font-size:15.5px}
+.tlp-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.tlp-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:17px;cursor:pointer}
+.tlp-nav button:hover{border-color:var(--red);color:var(--red)}
+.tlp-n{font-size:13px;color:var(--muted)}
+.tlp-x{top:14px;right:14px}
 </style>
 </head>
 <body>
@@ -1968,13 +1980,24 @@ es:{more:"Saber más",less:"Mostrar menos",t:[
 "Albania solicitó su ingreso en la Unión Europea en 2009. Tras la apertura de las negociaciones en 2022, en 2026 se cerraron los primeros capítulos. El Gobierno aspira a concluir las negociaciones antes de finales de 2027."]}};
 const lis=[...document.querySelectorAll("#storia .timeline > li")];
 const L=()=>M[document.documentElement.lang]||M.it;
-lis.forEach((li,i)=>{const b=document.createElement("button");b.type="button";b.className="tl-more";b.setAttribute("aria-expanded","false");
-const d=document.createElement("p");d.className="tl-extra";d.id="tlx"+i;d.hidden=true;b.setAttribute("aria-controls",d.id);
-li.append(b,d);li.classList.add("tl-click");
-const tog=()=>{const o=d.hidden;d.hidden=!o;b.setAttribute("aria-expanded",o);li.classList.toggle("tl-open",o);b.textContent=(o?L().less:L().more)+(o?" ▴":" ▾")};
-b.addEventListener("click",e=>{e.stopPropagation();tog()});
-li.addEventListener("click",e=>{if(!e.target.closest("a,button"))tog()});});
-const render=()=>{const t=L();lis.forEach((li,i)=>{const b=li.querySelector(".tl-more"),d=li.querySelector(".tl-extra");d.textContent=t.t[i]||"";b.textContent=(d.hidden?t.more:t.less)+(d.hidden?" ▾":" ▴")})};
+const dlg=document.createElement("dialog");dlg.id="tlPop";dlg.setAttribute("aria-labelledby","tlPopT");
+dlg.innerHTML='<div class="tlp-in"><button type="button" class="pv-x tlp-x" aria-label="Chiudi">✕</button><div class="tlp-yr"></div><h2 id="tlPopT"></h2><p class="tlp-sum"></p><p class="tlp-more"></p><div class="tlp-nav"><button type="button" class="tlp-prev" aria-label="Precedente">←</button><span class="tlp-n"></span><button type="button" class="tlp-next" aria-label="Successiva">→</button></div></div>';
+document.body.appendChild(dlg);let cur=0;
+const fill=i=>{cur=(i+lis.length)%lis.length;const li=lis[cur],t=L();
+dlg.querySelector(".tlp-yr").textContent=li.querySelector(".yr").textContent;
+dlg.querySelector("h2").textContent=li.querySelector("h3").textContent;
+dlg.querySelector(".tlp-sum").textContent=li.querySelector("p").textContent;
+dlg.querySelector(".tlp-more").textContent=t.t[cur]||"";
+dlg.querySelector(".tlp-n").textContent=(cur+1)+" / "+lis.length;};
+const open=i=>{fill(i);if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")};
+lis.forEach((li,i)=>{const b=document.createElement("button");b.type="button";b.className="tl-more";li.append(b);li.classList.add("tl-click");
+li.addEventListener("click",()=>open(i));});
+dlg.querySelector(".tlp-x").addEventListener("click",()=>dlg.close());
+dlg.querySelector(".tlp-prev").addEventListener("click",()=>fill(cur-1));
+dlg.querySelector(".tlp-next").addEventListener("click",()=>fill(cur+1));
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")fill(cur+1);if(e.key==="ArrowLeft")fill(cur-1)});
+const render=()=>{const t=L();lis.forEach(li=>{li.querySelector(".tl-more").textContent=t.more+" →"});if(dlg.open)fill(cur)};
 render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
