@@ -496,14 +496,14 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .photo-credits summary{cursor:pointer}
 .photo-credits ul{margin:8px 0 0;padding-left:18px;columns:2 260px}
 /* Quiz e bottone fisso */
-.quiz{background:linear-gradient(135deg,#d01c1f,#9d1015);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:8px 0 22px;box-shadow:var(--shadow)}
-.quiz h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;color:#fff}
-.quiz p{margin:0;opacity:.92}
+.tquiz{background:linear-gradient(135deg,#d01c1f,#9d1015);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:8px 0 22px;box-shadow:var(--shadow)}
+.tquiz h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,2.4vw,26px);margin:0 0 6px;color:#fff}
+.tquiz p{margin:0;opacity:.92}
 .quiz-start{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.quiz button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;transition:background .15s,transform .15s}
-.quiz button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
-.quiz .quiz-go,.quiz .quiz-see{background:#fff;color:#a3131a;border-color:#fff}
-.quiz .quiz-go:hover,.quiz .quiz-see:hover{background:#fff}
+.tquiz button{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;padding:10px 16px;transition:background .15s,transform .15s}
+.tquiz button:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.tquiz .quiz-go,.tquiz .quiz-see{background:#fff;color:#a3131a;border-color:#fff}
+.tquiz .quiz-go:hover,.tquiz .quiz-see:hover{background:#fff}
 .quiz-step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8!important;margin-bottom:6px!important}
 .quiz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .quiz-bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:16px;overflow:hidden}
@@ -515,13 +515,66 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .ask-fab .fab-plis path:first-child{fill:#fff}
 .ask-fab .fab-plis path:last-child{fill:#d01c1f}
 .totop{bottom:76px}
+/* Il mio viaggio, da dove parti, case, audio */
+.trip{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.trip-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+.trip-card h3{font-family:var(--display);font-size:18px;margin:0 0 10px}
+.trip-h{margin-top:20px!important}
+.trip-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.trip-list li{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px;font-weight:600}
+.trip-rm{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.trip-empty{color:var(--muted);margin:0 0 8px}
+.trip-link{color:var(--red);font-weight:700;text-decoration:none}
+.trip-plan{margin:0;font-weight:600}
+.trip-count{color:var(--muted);margin:-4px 0 10px;font-size:14px}
+.trip-check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.trip-check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.4}
+.trip-check input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:1px}
+.trip-check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.trip-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trip-wa,.trip-copy{font:inherit;font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none;cursor:pointer}
+.trip-wa{background:#25d366;color:#fff;border:0}
+.trip-copy{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+#tripMsg{color:var(--muted);font-size:14px}
+.from{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.from h3{margin:0 0 10px;font-family:var(--display);font-size:17px}
+.from-opts{display:flex;flex-wrap:wrap;gap:8px}
+.from-opts button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.from-opts button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.from-txt{margin:12px 0 0;line-height:1.55}
+.host{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,#17120f,#3a1416);color:#fff;border-radius:var(--radius);padding:22px 24px;margin:14px 0 18px;box-shadow:var(--shadow)}
+.host h3{font-family:var(--display);font-weight:900;font-size:clamp(19px,2.2vw,24px);margin:0 0 6px;color:#fff}
+.host h3 em{font-style:normal;color:#ff5a5c}
+.host p{margin:0;max-width:60ch;opacity:.88;line-height:1.5}
+.host-btn{background:#fff;color:#a3131a;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;white-space:nowrap}
+@media (max-width:760px){.trip{grid-template-columns:1fr}}
+.phrase{position:relative}
+.phrase .play{position:absolute;right:10px;bottom:8px;font-size:16px;cursor:pointer;opacity:.75}
+.phrase .play:hover{opacity:1}
+/* Lingue piccole a destra */
+.hero .top{justify-content:flex-end}
+.langs{gap:0}
+.langs button{min-width:22px;height:20px;padding:0 4px;font-size:9.5px;letter-spacing:.06em;border-color:transparent;opacity:.75}
+.langs button:hover{opacity:1;border-color:transparent}
+.langs button[aria-pressed="true"]{opacity:1}
+/* Privacy */
+.pv-foot{margin:10px 0 0;font-size:12.5px}
+#privacy{max-width:640px;width:calc(100% - 28px);max-height:86vh;border:0;border-radius:18px;padding:0;color:var(--ink);background:var(--surface,#fff);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#privacy::backdrop{background:rgba(23,18,15,.6)}
+.pv-in{position:relative;padding:28px 26px 24px;line-height:1.55;font-size:15px}
+.pv-in h2{margin:0 0 2px;font-family:var(--display,inherit);font-size:24px}
+.pv-in h3{margin:20px 0 6px;font-size:16px;color:var(--red)}
+.pv-in p{margin:0 0 8px}.pv-up{font-size:12.5px;opacity:.65}
+.pv-in dl{margin:0}.pv-in dt{font-weight:600;margin-top:10px}.pv-in dd{margin:2px 0 0}
+.pv-btn{display:inline-block;background:var(--red);color:#fff!important;text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.pv-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.06);cursor:pointer;font-size:15px;color:inherit}
 </style>
 </head>
 <body>
 <header class="hero">
 <svg aria-hidden="true" class="peaks" viewbox="0 0 400 200"><path d="M0 200 L60 110 L95 150 L150 40 L200 120 L235 80 L290 160 L330 95 L400 170 L400 200 Z" fill="#000"></path></svg>
 <div class="wrap">
-<div class="top"><div class="kicker" data-i="s1">Guida all'Albania</div><div aria-label="Lingua" class="langs" data-noi="" id="langs" role="group"></div></div>
+<div class="top"><div aria-label="Lingua" class="langs" data-noi="" id="langs" role="group"></div></div>
 <div class="logo"><svg aria-hidden="true" class="logo-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#fff"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#d01c1f"/></svg><h1 data-i="s2">Bes<span>a</span></h1></div>
 <p class="lead" data-i="s3"><b>Besa è una promessa albanese. La nostra: farti sentire a casa.</b></p>
 <p class="lead" data-i="s4" style="font-size:16px;opacity:.9">In Albania l'ospite è sacro. Chiedi a Besa come scoprire il Paese delle Aquile, dalle Alpi al mare ionico, insieme a chi ci vive.</p>
@@ -539,6 +592,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
 <a data-i="s28" href="#info">Prima di partire</a>
+<a data-i="s289" href="#viaggio">Il mio viaggio</a>
 <a data-i="s263" href="#commenti">Commenti</a>
 </div>
 </nav>
@@ -610,7 +664,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <section id="itinerari">
 <h2 data-i="s42">Piani di <em>viaggio</em></h2>
 <p class="sub" data-i="s43">Cinque itinerari pronti, dall'Italia. Scegli la durata; tocca un luogo per vederlo sulla mappa.</p>
-<div class="quiz" id="quiz" aria-live="polite"></div>
+<div class="tquiz" id="quiz" aria-live="polite"></div>
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
@@ -642,6 +696,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <h2 data-i="s57">Dormi da <em>albanesi</em></h2>
 <p class="sub" data-i="s58">Case, appartamenti e camere messi a disposizione da famiglie albanesi. Contatti diretti, senza commissioni.</p>
 <p class="casa-note" data-i="s59">La guida non gestisce prenotazioni né pagamenti: accordati direttamente con chi affitta e non versare anticipi senza una ricevuta o una garanzia.</p>
+<div class="host" id="hostBox"></div>
 <form class="casa-form" hidden="" id="casaForm">
 <h3 id="casaFormTitle">Aggiungi una casa</h3>
 <label class="full" for="cTitolo"><span data-i="s61">Titolo</span><input data-ia-placeholder="a62" id="cTitolo" maxlength="80" placeholder="Es. Casa in pietra con vista sul castello" required=""/></label>
@@ -701,6 +756,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <button aria-controls="p-alt" aria-selected="false" data-i="s154" id="t-alt" role="tab">Altro</button>
 </div>
 <div aria-labelledby="t-trag" class="ppanel" id="p-trag" role="tabpanel">
+<div class="from" id="fromBox"></div>
 <div class="tblwrap"><table class="tbl">
 <thead><tr><th data-i="s155">Rotta</th><th data-i="s156">Durata</th><th data-i="s157">Compagnie</th><th data-i="s158">Da (a persona)</th></tr></thead>
 <tbody>
@@ -777,6 +833,11 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 </div>
 </div>
 </section>
+<section id="viaggio">
+<h2 id="tripT">Il mio <em>viaggio</em></h2>
+<p class="sub" id="tripS"></p>
+<div class="trip" id="tripBox"></div>
+</section>
 <section id="commenti">
 <h2 data-i="s256">La tua <em>opinione</em></h2>
 <p class="sub" data-i="s257">Com'è la guida? Cosa manca? Scrivici un commento: lo legge solo chi cura Besa, non viene pubblicato.</p>
@@ -793,6 +854,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 <button type="button" class="ask-fab" id="askFab"><svg aria-hidden="true" class="fab-plis" viewBox="30 48 160 128"><path d="M40 156 C40 92 70 58 110 58 C150 58 180 92 180 156 C150 166 70 166 40 156 Z" fill="#d01c1f"/><path d="M110.0 101.2 L112.0 98.0 L113.2 92.8 L114.0 88.0 L116.0 84.0 L119.2 82.0 L123.2 82.4 L129.2 86.0 L124.8 86.8 L122.4 87.6 L121.2 90.0 L118.8 92.8 L117.6 97.6 L116.8 102.8 L122.4 100.8 L128.8 96.0 L136.0 89.6 L143.6 82.8 L149.2 77.6 L149.2 84.0 L146.0 88.8 L152.4 86.0 L150.8 92.0 L145.2 96.0 L152.0 94.8 L148.8 100.4 L142.4 103.2 L149.2 103.6 L145.2 108.0 L138.4 109.2 L144.0 111.2 L138.8 115.2 L131.2 115.6 L135.6 118.4 L129.2 121.2 L122.4 120.0 L119.6 124.0 L122.0 127.2 L126.8 129.2 L129.2 132.8 L124.4 132.0 L122.4 134.4 L119.2 131.6 L116.8 128.8 L115.6 134.4 L119.6 140.4 L115.6 140.8 L112.8 144.8 L110.0 150.8 L110.0 150.8 L107.2 144.8 L104.4 140.8 L100.4 140.4 L104.4 134.4 L103.2 128.8 L100.8 131.6 L97.6 134.4 L95.6 132.0 L90.8 132.8 L93.2 129.2 L98.0 127.2 L100.4 124.0 L97.6 120.0 L90.8 121.2 L84.4 118.4 L88.8 115.6 L81.2 115.2 L76.0 111.2 L81.6 109.2 L74.8 108.0 L70.8 103.6 L77.6 103.2 L71.2 100.4 L68.0 94.8 L74.8 96.0 L69.2 92.0 L67.6 86.0 L74.0 88.8 L70.8 84.0 L70.8 77.6 L76.4 82.8 L84.0 89.6 L91.2 96.0 L97.6 100.8 L103.2 102.8 L102.4 97.6 L101.2 92.8 L98.8 90.0 L97.6 87.6 L95.2 86.8 L90.8 86.0 L96.8 82.4 L100.8 82.0 L104.0 84.0 L106.0 88.0 L106.8 92.8 L108.0 98.0 L110.0 101.2 Z" fill="#17120f"/></svg><span>Chiedi a Besa</span></button>
 <button aria-label="Torna in cima" class="totop" data-i="s254" data-ia-aria-label="a253" id="totop">↑</button>
 <footer><div class="wrap"><span data-i="s255">Besa · guida all'Albania. KuJan è un servizio indipendente.</span>
+<p class="pv-foot">© 2026 Iris Emiri · <a href="#privacy" id="privLink">Privacy</a></p>
 <details class="photo-credits"><summary data-i="s281">Crediti foto</summary><ul id="photo-credits" data-noi=""></ul></details></div></footer>
 <script src="besa-cf.js"></script>
 <script>
@@ -1092,7 +1154,8 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
     if(!curOk&&first)show(first);
     if(f==="fav"&&!first)card.innerHTML=`<p class="alb" style="margin:0">${u("nofav")}</p>`;
   }
-  function markFavs(){P.forEach(p=>{rows[p.id].querySelector(".star").textContent=favs.has(p.id)?"★":""})}
+  function markFavs(){P.forEach(p=>{rows[p.id].querySelector(".star").textContent=favs.has(p.id)?"★":""});dispatchEvent(new Event("besa-fav"))}
+  window.__P=P;window.__unfav=id=>{favs.delete(id);store.set("alb-fav",[...favs]);markFavs();if(typeof show==="function"&&current===id)show(id)};
   markFavs();
   document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>applyFilter(c.dataset.f)));
   show(current);
@@ -1142,7 +1205,7 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
   const getPlan=id=>(id==="custom"&&CUSTOM)?CUSTOM:(IT.find(x=>x.id===id)||IT[0]);
   const dur=it=>it.custom?u("customDays",it.days.length):it.d;
   function plan(id){
-    const it=getPlan(id);curPlan=it.id;
+    const it=getPlan(id);curPlan=it.id;setTimeout(()=>dispatchEvent(new Event("besa-plan")));
     const h=v=>it.custom?escP(v):v;
     plans.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===it.id?"true":"false"));
     intro.innerHTML=`${it.custom?`<p class="plan-custom">${u("customNote")}</p>${it.v?`<p class="plan-check"><b>${escP(u("vOk",it.v.ore))}</b>${it.v.note&&it.v.note.length?` ${escP(u("vNotes"))} ${it.v.note.map(escP).join(" ")}`:""}</p>`:""}`:""}${it.i?`<p>${h(it.i)}</p>`:""}${it.m&&it.m.length?`<div class="plan-meta">${it.m.map(x=>`<span>${h(x)}</span>`).join("")}</div>`:""}<div class="plan-actions"><button class="mini" id="copyPlan">${u("copyPlan")}</button>${it.custom?`<button class="mini del" id="delPlan">${u("del")}</button>`:""}<span class="msg" id="copyMsg" aria-live="polite" style="font-size:13px;color:var(--muted)"></span></div>`;
@@ -1645,6 +1708,161 @@ if(fab&&sec){const F={it:"Chiedi a Besa",sq:"Pyet Besën",en:"Ask Besa",de:"Frag
  let inView=false;new IntersectionObserver(e=>{inView=e[0].isIntersecting;upd()},{threshold:.15}).observe(sec);
  const upd=()=>fab.classList.toggle("show",scrollY>500&&!inView);addEventListener("scroll",upd,{passive:true});
  fab.onclick=()=>{sec.scrollIntoView({behavior:"smooth"});setTimeout(()=>{const i=document.getElementById("besaIn");if(i)i.focus({preventScroll:true})},600)};}
+})();
+</script>
+<script>
+(()=>{
+const T={
+it:{vt:"Il mio <em>viaggio</em>",vs:"Tutto quello che scegli su Besa, in un posto solo. Resta salvato su questo telefono.",places:"Luoghi salvati",none:"Non hai ancora salvato luoghi. Apri un luogo e tocca «Salva».",go:"Vai ai luoghi",plan:"Itinerario scelto",check:"Checklist prima di partire",done:"{0} di {1} fatte",wa:"Manda su WhatsApp",copy:"Copia",copied:"Copiato!",rm:"Togli",title:"Il mio viaggio in Albania",
+c:["Carta d'identità valida per l'espatrio o passaporto","Traghetto o volo prenotato","Alloggio prenotato (a luglio e agosto con mesi di anticipo)","Piano dati per l'Albania: il roaming UE non vale","Mappe offline scaricate (Theth, Valbona, Riviera)","Contanti in lek","Patente italiana valida","Con l'auto tua: carta verde valida per l'Albania"],
+from:"Da dove parti?",fromOpts:["Nord Italia","Centro Italia","Puglia","Sud e isole"],
+fromTxt:["Il modo più veloce è un volo diretto per Tirana (circa 1h–1h30). Con l'auto, il traghetto Ancona → Durazzo (circa 16 h) ti evita la strada fino in Puglia.","Volo per Tirana, oppure traghetto: Ancona → Durazzo (circa 16 h) o Bari → Durazzo (8 h 30–10 h, anche di notte).","Sei nel posto giusto: Brindisi → Valona (5–7 h) è la via più breve per la Riviera, Bari → Durazzo (8 h 30–10 h) la più comoda per Tirana e il nord.","Volo per Tirana da molte città. Se viaggi in auto, scendi in Puglia: Brindisi → Valona per il sud, Bari → Durazzo per Tirana."],
+host:"Hai una casa in <em>Albania</em>?",hostTxt:"Se la tua famiglia affitta una casa, un appartamento o una camera, Besa può farla conoscere ai viaggiatori italiani. Contatto diretto con gli ospiti, senza commissioni.",hostBtn:"Proponi la tua casa",hostMsg:"Ciao Iris, vorrei proporre la mia casa su Besa.",listen:"Ascolta"},
+sq:{vt:"Udhëtimi <em>im</em>",vs:"Gjithçka që zgjedh në Besa, në një vend të vetëm. Ruhet në këtë telefon.",places:"Vendet e ruajtura",none:"Ende s'ke ruajtur vende. Hap një vend dhe shtyp «Ruaj».",go:"Shko te vendet",plan:"Itinerari i zgjedhur",check:"Lista para nisjes",done:"{0} nga {1} të bëra",wa:"Dërgo në WhatsApp",copy:"Kopjo",copied:"U kopjua!",rm:"Hiq",title:"Udhëtimi im në Shqipëri",
+c:["Kartë identiteti e vlefshme për jashtë ose pasaportë","Traget ose avion i rezervuar","Akomodim i rezervuar (për korrik e gusht muaj më parë)","Paketë interneti për Shqipërinë: roaming-u i BE-së nuk vlen","Harta offline të shkarkuara (Theth, Valbonë, Riviera)","Para në lekë","Patentë italiane e vlefshme","Me makinën tënde: karton jeshil i vlefshëm për Shqipërinë"],
+from:"Nga niset?",fromOpts:["Italia e Veriut","Italia e Mesme","Puglia","Jugu dhe ishujt"],
+fromTxt:["Mënyra më e shpejtë është një fluturim direkt për në Tiranë (rreth 1–1,5 orë). Me makinë, trageti Ankona → Durrës (rreth 16 orë) të kursen rrugën deri në Puglia.","Fluturim për në Tiranë, ose traget: Ankona → Durrës (rreth 16 orë) ose Bari → Durrës (8,5–10 orë, edhe natën).","Je në vendin e duhur: Brindisi → Vlorë (5–7 orë) është rruga më e shkurtër për Rivierën, Bari → Durrës (8,5–10 orë) më e rehatshmja për Tiranën dhe veriun.","Fluturim për në Tiranë nga shumë qytete. Me makinë, zbrit në Puglia: Brindisi → Vlorë për jugun, Bari → Durrës për Tiranën."],
+host:"Ke një shtëpi në <em>Shqipëri</em>?",hostTxt:"Nëse familja jote jep me qira një shtëpi, apartament ose dhomë, Besa mund ta bëjë të njohur te udhëtarët italianë. Kontakt i drejtpërdrejtë me mysafirët, pa komisione.",hostBtn:"Propozo shtëpinë tënde",hostMsg:"Përshëndetje Iris, do të doja të propozoja shtëpinë time në Besa.",listen:"Dëgjo"},
+en:{vt:"My <em>trip</em>",vs:"Everything you pick on Besa, in one place. It stays saved on this phone.",places:"Saved places",none:"You haven't saved any places yet. Open a place and tap «Save».",go:"Go to places",plan:"Chosen itinerary",check:"Before-you-go checklist",done:"{0} of {1} done",wa:"Send on WhatsApp",copy:"Copy",copied:"Copied!",rm:"Remove",title:"My trip to Albania",
+c:["ID card valid for travel or passport","Ferry or flight booked","Accommodation booked (months ahead for July and August)","Data plan for Albania: EU roaming doesn't apply","Offline maps downloaded (Theth, Valbona, Riviera)","Cash in lek","Valid driving licence","With your own car: green card valid for Albania"],
+from:"Where are you leaving from?",fromOpts:["Northern Italy","Central Italy","Puglia","South and islands"],
+fromTxt:["The fastest way is a direct flight to Tirana (about 1h–1h30). With a car, the Ancona → Durrës ferry (about 16 h) saves you the drive to Puglia.","Fly to Tirana, or take a ferry: Ancona → Durrës (about 16 h) or Bari → Durrës (8 h 30–10 h, also overnight).","You're in the right place: Brindisi → Vlorë (5–7 h) is the shortest route to the Riviera, Bari → Durrës (8 h 30–10 h) the easiest for Tirana and the north.","Fly to Tirana from many cities. By car, head to Puglia: Brindisi → Vlorë for the south, Bari → Durrës for Tirana."],
+host:"Do you have a home in <em>Albania</em>?",hostTxt:"If your family rents out a house, flat or room, Besa can introduce it to Italian travellers. Direct contact with guests, no commission.",hostBtn:"Propose your home",hostMsg:"Hi Iris, I'd like to propose my home on Besa.",listen:"Listen"},
+de:{vt:"Meine <em>Reise</em>",vs:"Alles, was du auf Besa auswählst, an einem Ort. Es bleibt auf diesem Handy gespeichert.",places:"Gespeicherte Orte",none:"Du hast noch keine Orte gespeichert. Öffne einen Ort und tippe auf «Speichern».",go:"Zu den Orten",plan:"Gewählte Route",check:"Checkliste vor der Abreise",done:"{0} von {1} erledigt",wa:"Per WhatsApp senden",copy:"Kopieren",copied:"Kopiert!",rm:"Entfernen",title:"Meine Reise nach Albanien",
+c:["Gültiger Personalausweis oder Reisepass","Fähre oder Flug gebucht","Unterkunft gebucht (für Juli und August Monate im Voraus)","Datentarif für Albanien: EU-Roaming gilt nicht","Offline-Karten geladen (Theth, Valbona, Riviera)","Bargeld in Lek","Gültiger Führerschein","Mit eigenem Auto: Grüne Karte gültig für Albanien"],
+from:"Von wo reist du an?",fromOpts:["Norditalien","Mittelitalien","Apulien","Süden und Inseln"],
+fromTxt:["Am schnellsten geht es mit einem Direktflug nach Tirana (ca. 1–1,5 h). Mit dem Auto spart dir die Fähre Ancona → Durrës (ca. 16 h) die Fahrt bis Apulien.","Flug nach Tirana oder Fähre: Ancona → Durrës (ca. 16 h) oder Bari → Durrës (8,5–10 h, auch nachts).","Du bist richtig: Brindisi → Vlorë (5–7 h) ist der kürzeste Weg zur Riviera, Bari → Durrës (8,5–10 h) der bequemste nach Tirana und in den Norden.","Flug nach Tirana aus vielen Städten. Mit dem Auto nach Apulien: Brindisi → Vlorë für den Süden, Bari → Durrës für Tirana."],
+host:"Hast du ein Haus in <em>Albanien</em>?",hostTxt:"Wenn deine Familie ein Haus, eine Wohnung oder ein Zimmer vermietet, kann Besa es italienischen Reisenden vorstellen. Direkter Kontakt zu den Gästen, ohne Provision.",hostBtn:"Dein Haus vorschlagen",hostMsg:"Hallo Iris, ich möchte mein Haus auf Besa vorschlagen.",listen:"Anhören"},
+fr:{vt:"Mon <em>voyage</em>",vs:"Tout ce que tu choisis sur Besa, au même endroit. C'est enregistré sur ce téléphone.",places:"Lieux enregistrés",none:"Tu n'as encore enregistré aucun lieu. Ouvre un lieu et touche «Enregistrer».",go:"Voir les lieux",plan:"Itinéraire choisi",check:"Check-list avant le départ",done:"{0} sur {1} faits",wa:"Envoyer sur WhatsApp",copy:"Copier",copied:"Copié !",rm:"Retirer",title:"Mon voyage en Albanie",
+c:["Carte d'identité valide pour l'étranger ou passeport","Ferry ou vol réservé","Logement réservé (des mois à l'avance pour juillet et août)","Forfait data pour l'Albanie : le roaming UE ne s'applique pas","Cartes hors ligne téléchargées (Theth, Valbona, Riviera)","Espèces en lek","Permis de conduire valide","Avec ta voiture : carte verte valable pour l'Albanie"],
+from:"D'où pars-tu ?",fromOpts:["Nord de l'Italie","Centre de l'Italie","Pouilles","Sud et îles"],
+fromTxt:["Le plus rapide est un vol direct pour Tirana (environ 1h–1h30). En voiture, le ferry Ancône → Durrës (environ 16 h) t'évite la route jusqu'aux Pouilles.","Vol pour Tirana, ou ferry : Ancône → Durrës (environ 16 h) ou Bari → Durrës (8 h 30–10 h, aussi de nuit).","Tu es au bon endroit : Brindisi → Vlorë (5–7 h) est la route la plus courte pour la Riviera, Bari → Durrës (8 h 30–10 h) la plus pratique pour Tirana et le nord.","Vol pour Tirana depuis de nombreuses villes. En voiture, descends dans les Pouilles : Brindisi → Vlorë pour le sud, Bari → Durrës pour Tirana."],
+host:"Tu as une maison en <em>Albanie</em> ?",hostTxt:"Si ta famille loue une maison, un appartement ou une chambre, Besa peut la faire connaître aux voyageurs italiens. Contact direct avec les hôtes, sans commission.",hostBtn:"Propose ta maison",hostMsg:"Bonjour Iris, je voudrais proposer ma maison sur Besa.",listen:"Écouter"},
+es:{vt:"Mi <em>viaje</em>",vs:"Todo lo que eliges en Besa, en un solo lugar. Se queda guardado en este teléfono.",places:"Lugares guardados",none:"Aún no has guardado lugares. Abre un lugar y toca «Guardar».",go:"Ir a los lugares",plan:"Itinerario elegido",check:"Checklist antes de salir",done:"{0} de {1} hechas",wa:"Enviar por WhatsApp",copy:"Copiar",copied:"¡Copiado!",rm:"Quitar",title:"Mi viaje a Albania",
+c:["DNI válido para viajar o pasaporte","Ferry o vuelo reservado","Alojamiento reservado (para julio y agosto con meses de antelación)","Plan de datos para Albania: el roaming UE no vale","Mapas offline descargados (Theth, Valbona, Riviera)","Efectivo en lek","Carné de conducir válido","Con tu coche: carta verde válida para Albania"],
+from:"¿Desde dónde sales?",fromOpts:["Norte de Italia","Centro de Italia","Apulia","Sur e islas"],
+fromTxt:["Lo más rápido es un vuelo directo a Tirana (aprox. 1h–1h30). Con coche, el ferry Ancona → Durrës (aprox. 16 h) te ahorra el viaje hasta Apulia.","Vuelo a Tirana, o ferry: Ancona → Durrës (aprox. 16 h) o Bari → Durrës (8 h 30–10 h, también de noche).","Estás en el sitio ideal: Brindisi → Vlorë (5–7 h) es la ruta más corta a la Riviera, Bari → Durrës (8 h 30–10 h) la más cómoda para Tirana y el norte.","Vuelo a Tirana desde muchas ciudades. En coche, baja a Apulia: Brindisi → Vlorë para el sur, Bari → Durrës para Tirana."],
+host:"¿Tienes una casa en <em>Albania</em>?",hostTxt:"Si tu familia alquila una casa, un piso o una habitación, Besa puede darla a conocer a los viajeros italianos. Contacto directo con los huéspedes, sin comisiones.",hostBtn:"Propón tu casa",hostMsg:"Hola Iris, me gustaría proponer mi casa en Besa.",listen:"Escuchar"}};
+// Contatto di Iris per le case (da compilare): numero WhatsApp senza + o spazi, oppure email
+const HOST_WA="", HOST_MAIL=String.fromCharCode(105,114,105,115,101,109,105,114,105,57,51,64,103,109,97,105,108,46,99,111,109);
+const L=()=>T[document.documentElement.lang]||T.it;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(_){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
+const $=id=>document.getElementById(id);
+// 1 + 2: Il mio viaggio
+function trip(){const t=L(),box=$("tripBox");if(!box)return;
+ const P=window.__P||[],favs=get("alb-fav",[]),saved=P.filter(p=>favs.includes(p.id));
+ const pb=document.querySelector("#plans [aria-pressed='true']"),plan=pb?pb.innerText.replace(/\s*\n+\s*/g," · "):"";
+ const chk=get("besa-check",[]),n=chk.filter(Boolean).length;
+ $("tripT").innerHTML=t.vt;$("tripS").textContent=t.vs;
+ box.innerHTML=`<div class="trip-card"><h3>${t.places}</h3>${saved.length?`<ul class="trip-list">${saved.map(p=>`<li><span>★ ${esc(p.n)}</span><button type="button" class="trip-rm" data-id="${esc(p.id)}" aria-label="${t.rm}">×</button></li>`).join("")}</ul>`:`<p class="trip-empty">${t.none}</p><a class="trip-link" href="#luoghi">${t.go} →</a>`}
+ ${plan?`<h3 class="trip-h">${t.plan}</h3><p class="trip-plan">${esc(plan)}</p>`:""}</div>
+ <div class="trip-card"><h3>${t.check}</h3><p class="trip-count">${t.done.replace("{0}",n).replace("{1}",t.c.length)}</p><ul class="trip-check">${t.c.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${chk[i]?"checked":""}> <span>${c}</span></label></li>`).join("")}</ul></div>
+ <div class="trip-actions"><a class="trip-wa" id="tripWa" target="_blank" rel="noopener">${t.wa}</a><button type="button" class="trip-copy" id="tripCopy">${t.copy}</button><span id="tripMsg" aria-live="polite"></span></div>`;
+ const txt=()=>{const c=get("besa-check",[]);return `${t.title}\n\n${t.places}:\n${saved.length?saved.map(p=>"★ "+p.n).join("\n"):"—"}${plan?`\n\n${t.plan}: ${plan}`:""}\n\n${t.check}:\n${t.c.map((x,i)=>(c[i]?"✅ ":"⬜ ")+x).join("\n")}\n\n${location.origin}/`};
+ $("tripWa").href="https://wa.me/?text="+encodeURIComponent(txt());
+ $("tripCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt());$("tripMsg").textContent=t.copied}catch(_){}};
+ box.querySelectorAll(".trip-check input").forEach(i=>i.onchange=()=>{const c=get("besa-check",[]);c[+i.dataset.i]=i.checked;set("besa-check",c);trip()});
+ box.querySelectorAll(".trip-rm").forEach(b=>b.onclick=()=>{window.__unfav?window.__unfav(b.dataset.id):set("alb-fav",get("alb-fav",[]).filter(x=>x!==b.dataset.id));trip()});}
+// 5: Da dove parti
+let fromSel=-1;
+function from(){const t=L(),box=$("fromBox");if(!box)return;
+ box.innerHTML=`<h3>${t.from}</h3><div class="from-opts">${t.fromOpts.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===fromSel}">${o}</button>`).join("")}</div>${fromSel>=0?`<p class="from-txt">${t.fromTxt[fromSel]}</p>`:""}`;
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{fromSel=+b.dataset.i;from()});}
+// 6: Hai una casa
+function host(){const t=L(),box=$("hostBox");if(!box)return;
+ const href=HOST_WA?`https://wa.me/${HOST_WA}?text=${encodeURIComponent(t.hostMsg)}`:HOST_MAIL?`mailto:${HOST_MAIL}?subject=${encodeURIComponent("Besa")}&body=${encodeURIComponent(t.hostMsg)}`:"";
+ box.innerHTML=`<div><h3>${t.host}</h3><p>${t.hostTxt}</p></div>${href?`<a class="host-btn" href="${href}" target="_blank" rel="noopener">${t.hostBtn} →</a>`:""}`;}
+// 4: audio frasi (registrazioni in audio/frasi/N.mp3, altrimenti voce albanese del dispositivo se c'è)
+const AUD=[];let sqVoice=null;
+function voices(){try{sqVoice=(speechSynthesis.getVoices()||[]).find(v=>/^sq/i.test(v.lang))||null}catch(_){}}
+if("speechSynthesis" in window){voices();speechSynthesis.onvoiceschanged=()=>{voices();audioBtns()}}
+function audioBtns(){const t=L();document.querySelectorAll("#phrases .phrase").forEach((b,i)=>{
+ const has=AUD[i]===true||sqVoice;let s=b.querySelector(".play");
+ if(!has){if(s)s.remove();return}
+ if(!s){s=document.createElement("span");s.className="play";s.setAttribute("role","button");s.tabIndex=0;b.appendChild(s);
+  const play=e=>{e.stopPropagation();const sq=b.querySelector(".sq").textContent;
+   if(AUD[i]===true){new Audio(`audio/frasi/${i+1}.mp3`).play().catch(()=>{})}
+   else if(sqVoice){const u=new SpeechSynthesisUtterance(sq);u.voice=sqVoice;u.lang=sqVoice.lang;speechSynthesis.cancel();speechSynthesis.speak(u)}};
+  s.onclick=play;s.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")play(e)}}
+ s.textContent="🔊";s.title=t.listen;s.setAttribute("aria-label",t.listen)})}
+document.querySelectorAll("#phrases .phrase").forEach((_,i)=>fetch(`audio/frasi/${i+1}.mp3`,{method:"HEAD"}).then(r=>{AUD[i]=r.ok&&/audio/.test(r.headers.get("content-type")||"");audioBtns()}).catch(()=>{}));
+function all(){trip();from();host();audioBtns()}
+all();
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+new MutationObserver(()=>audioBtns()).observe($("phrases"),{childList:true});
+addEventListener("besa-fav",trip);addEventListener("besa-plan",trip);
+})();
+</script>
+<dialog id="privacy" aria-labelledby="privT"><div class="pv-in"><button type="button" class="pv-x" id="privX" aria-label="Chiudi">✕</button><div id="privBody"></div></div></dialog>
+<script>
+(()=>{
+const P={
+it:{link:"Privacy",close:"Chiudi",t:"Privacy",up:"Aggiornata a dicembre 2026",
+who:"Chi è responsabile",whoTxt:"Il sito è gestito da <b>Iris Emiri</b>, che è la responsabile dei dati (titolare del trattamento).",btn:"Scrivimi per la privacy",
+what:"Quali dati usa il sito",
+items:[["Chat con Besa","Le domande che scrivi vengono inviate ad Anthropic (Stati Uniti), il servizio di intelligenza artificiale che genera la risposta. Il sito non salva le conversazioni: restano solo nel tuo browser. Non scrivere dati personali nella chat."],
+["Commenti","Se lasci un commento salviamo il testo e, solo se li scrivi, nome e contatto. Sono conservati su Cloudflare e li legge solo Iris. Puoi chiedere di cancellarli quando vuoi."],
+["Sul tuo dispositivo","Lingua, preferiti, itinerario e checklist sono salvati solo nel tuo browser e non arrivano a noi. Puoi cancellarli svuotando i dati del sito. Non usiamo cookie pubblicitari né di profilazione."],
+["Sicurezza","Per bloccare gli abusi il sito conta le richieste per indirizzo IP. Il conteggio si cancella da solo dopo circa un'ora. Il sito è ospitato da Cloudflare."],
+["Caratteri","I caratteri del testo vengono caricati da Google Fonts, che riceve il tuo indirizzo IP."]],
+rights:"I tuoi diritti",rightsTxt:"Puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo con il pulsante qui sopra. Puoi anche fare reclamo all'autorità per la privacy del tuo paese (in Italia il Garante per la protezione dei dati personali)."},
+sq:{link:"Privatësia",close:"Mbyll",t:"Privatësia",up:"Përditësuar në dhjetor 2026",
+who:"Kush është përgjegjës",whoTxt:"Faqja menaxhohet nga <b>Iris Emiri</b>, e cila është përgjegjëse për të dhënat (kontrolluesi i të dhënave).",btn:"Më shkruaj për privatësinë",
+what:"Cilat të dhëna përdor faqja",
+items:[["Biseda me Besën","Pyetjet që shkruan dërgohen te Anthropic (Shtetet e Bashkuara), shërbimi i inteligjencës artificiale që gjeneron përgjigjen. Faqja nuk i ruan bisedat: ato mbeten vetëm në shfletuesin tënd. Mos shkruaj të dhëna personale në bisedë."],
+["Komentet","Nëse lë një koment, ruajmë tekstin dhe, vetëm nëse i shkruan, emrin dhe kontaktin. Ruhen në Cloudflare dhe i lexon vetëm Irisi. Mund të kërkosh fshirjen e tyre kur të duash."],
+["Në pajisjen tënde","Gjuha, të preferuarat, itinerari dhe lista ruhen vetëm në shfletuesin tënd dhe nuk vijnë tek ne. Mund t'i fshish duke pastruar të dhënat e faqes. Nuk përdorim cookie reklamash apo profilizimi."],
+["Siguria","Për të ndaluar abuzimet, faqja numëron kërkesat sipas adresës IP. Numërimi fshihet vetë pas rreth një ore. Faqja strehohet nga Cloudflare."],
+["Shkronjat","Shkronjat e tekstit ngarkohen nga Google Fonts, që merr adresën tënde IP."]],
+rights:"Të drejtat e tua",rightsTxt:"Mund të kërkosh të shohësh, korrigjosh ose fshish të dhënat e tua duke shkruar me butonin më sipër. Mund të bësh edhe ankesë te autoriteti i privatësisë në vendin tënd."},
+en:{link:"Privacy",close:"Close",t:"Privacy",up:"Updated December 2026",
+who:"Who is responsible",whoTxt:"This site is run by <b>Iris Emiri</b>, who is responsible for the data (data controller).",btn:"Write to me about privacy",
+what:"What data the site uses",
+items:[["Chat with Besa","The questions you type are sent to Anthropic (United States), the AI service that generates the answer. The site does not save conversations: they stay only in your browser. Please don't type personal data in the chat."],
+["Comments","If you leave a comment we store the text and, only if you enter them, your name and contact. They are stored on Cloudflare and only Iris reads them. You can ask for them to be deleted at any time."],
+["On your device","Language, favourites, itinerary and checklist are saved only in your browser and never reach us. You can delete them by clearing the site's data. We use no advertising or profiling cookies."],
+["Security","To block abuse, the site counts requests per IP address. The count deletes itself after about an hour. The site is hosted by Cloudflare."],
+["Fonts","The text fonts are loaded from Google Fonts, which receives your IP address."]],
+rights:"Your rights",rightsTxt:"You can ask to see, correct or delete your data by writing with the button above. You can also complain to the data protection authority in your country."},
+de:{link:"Datenschutz",close:"Schließen",t:"Datenschutz",up:"Stand: Dezember 2026",
+who:"Verantwortlich",whoTxt:"Diese Website wird von <b>Iris Emiri</b> betrieben, die für die Daten verantwortlich ist (Verantwortliche).",btn:"Schreib mir zum Datenschutz",
+what:"Welche Daten die Website nutzt",
+items:[["Chat mit Besa","Deine Fragen werden an Anthropic (USA) gesendet, den KI-Dienst, der die Antwort erzeugt. Die Website speichert keine Gespräche: Sie bleiben nur in deinem Browser. Bitte gib im Chat keine persönlichen Daten ein."],
+["Kommentare","Wenn du einen Kommentar hinterlässt, speichern wir den Text und, nur wenn du sie angibst, Name und Kontakt. Sie liegen bei Cloudflare und nur Iris liest sie. Du kannst jederzeit ihre Löschung verlangen."],
+["Auf deinem Gerät","Sprache, Favoriten, Reiseplan und Checkliste werden nur in deinem Browser gespeichert und erreichen uns nicht. Du kannst sie löschen, indem du die Website-Daten leerst. Wir verwenden keine Werbe- oder Tracking-Cookies."],
+["Sicherheit","Um Missbrauch zu verhindern, zählt die Website Anfragen pro IP-Adresse. Der Zähler löscht sich nach etwa einer Stunde. Die Website wird von Cloudflare gehostet."],
+["Schriften","Die Schriften werden von Google Fonts geladen, das deine IP-Adresse erhält."]],
+rights:"Deine Rechte",rightsTxt:"Du kannst über den Button oben Auskunft, Berichtigung oder Löschung deiner Daten verlangen. Du kannst dich auch bei der Datenschutzbehörde deines Landes beschweren."},
+fr:{link:"Confidentialité",close:"Fermer",t:"Confidentialité",up:"Mise à jour : décembre 2026",
+who:"Responsable",whoTxt:"Ce site est géré par <b>Iris Emiri</b>, responsable des données (responsable du traitement).",btn:"M'écrire sur la confidentialité",
+what:"Quelles données le site utilise",
+items:[["Chat avec Besa","Les questions que vous écrivez sont envoyées à Anthropic (États-Unis), le service d'intelligence artificielle qui génère la réponse. Le site n'enregistre pas les conversations : elles restent uniquement dans votre navigateur. N'écrivez pas de données personnelles dans le chat."],
+["Commentaires","Si vous laissez un commentaire, nous enregistrons le texte et, seulement si vous les indiquez, votre nom et votre contact. Ils sont conservés chez Cloudflare et seule Iris les lit. Vous pouvez demander leur suppression à tout moment."],
+["Sur votre appareil","Langue, favoris, itinéraire et checklist sont enregistrés uniquement dans votre navigateur et ne nous parviennent pas. Vous pouvez les effacer en supprimant les données du site. Nous n'utilisons pas de cookies publicitaires ni de profilage."],
+["Sécurité","Pour bloquer les abus, le site compte les requêtes par adresse IP. Le compteur s'efface tout seul après environ une heure. Le site est hébergé par Cloudflare."],
+["Polices","Les polices du texte sont chargées depuis Google Fonts, qui reçoit votre adresse IP."]],
+rights:"Vos droits",rightsTxt:"Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant avec le bouton ci-dessus. Vous pouvez aussi déposer une plainte auprès de l'autorité de protection des données de votre pays (en France, la CNIL)."},
+es:{link:"Privacidad",close:"Cerrar",t:"Privacidad",up:"Actualizada en diciembre de 2026",
+who:"Responsable",whoTxt:"Este sitio lo gestiona <b>Iris Emiri</b>, responsable de los datos (responsable del tratamiento).",btn:"Escríbeme sobre privacidad",
+what:"Qué datos usa el sitio",
+items:[["Chat con Besa","Las preguntas que escribes se envían a Anthropic (Estados Unidos), el servicio de inteligencia artificial que genera la respuesta. El sitio no guarda las conversaciones: se quedan solo en tu navegador. No escribas datos personales en el chat."],
+["Comentarios","Si dejas un comentario guardamos el texto y, solo si los escribes, tu nombre y contacto. Se conservan en Cloudflare y solo Iris los lee. Puedes pedir que se borren cuando quieras."],
+["En tu dispositivo","Idioma, favoritos, itinerario y checklist se guardan solo en tu navegador y no nos llegan. Puedes borrarlos eliminando los datos del sitio. No usamos cookies publicitarias ni de perfilado."],
+["Seguridad","Para bloquear abusos, el sitio cuenta las solicitudes por dirección IP. El contador se borra solo después de aproximadamente una hora. El sitio está alojado en Cloudflare."],
+["Fuentes","Las fuentes del texto se cargan desde Google Fonts, que recibe tu dirección IP."]],
+rights:"Tus derechos",rightsTxt:"Puedes pedir ver, corregir o borrar tus datos escribiendo con el botón de arriba. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD)."}};
+const M=String.fromCharCode(105,114,105,115,101,109,105,114,105,57,51,64,103,109,97,105,108,46,99,111,109);
+const d=document.getElementById("privacy"),body=document.getElementById("privBody"),lk=document.getElementById("privLink");
+const L=()=>P[document.documentElement.lang]||P.it;
+function render(){const t=L();lk.textContent=t.link;document.getElementById("privX").setAttribute("aria-label",t.close);
+body.innerHTML=`<h2 id="privT">${t.t}</h2><p class="pv-up">${t.up}</p><h3>${t.who}</h3><p>${t.whoTxt}</p><p><a class="pv-btn" href="mailto:${M}?subject=${encodeURIComponent("Besa - Privacy")}">✉ ${t.btn}</a></p><h3>${t.what}</h3><dl>${t.items.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><h3>${t.rights}</h3><p>${t.rightsTxt}</p>`}
+const open=e=>{if(e)e.preventDefault();render();if(d.showModal)d.showModal();else d.setAttribute("open","")};
+lk.addEventListener("click",open);
+document.getElementById("privX").addEventListener("click",()=>d.close());
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+if(location.hash==="#privacy")open();
 })();
 </script>
 </body>
