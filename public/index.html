@@ -584,6 +584,8 @@ nav.tabs a{border:0;border-radius:12px;background:transparent;padding:11px 14px;
 nav.tabs a:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
 nav.tabs a.on{background:var(--red);color:#fff}
 nav.tabs a.nav-logo{display:none}
+/* Itinerari e luoghi uniti */
+#luoghi.sub-sec{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:20px}
 </style>
 </head>
 <body>
@@ -603,8 +605,7 @@ nav.tabs a.nav-logo{display:none}
 <a data-i="s270" href="#storia-besa">Chi sono</a>
 <a data-i="s25" href="#storia">About Albania</a>
 <a data-i="s5" href="#besa">Chiedi a Besa</a>
-<a data-i="s22" href="#itinerari">Itinerari</a>
-<a data-i="s23" href="#luoghi">Luoghi</a>
+<a data-i="s290" href="#itinerari">Itinerari e luoghi</a>
 <a data-i="s24" href="#case">Case</a>
 <a data-i="s26" href="#cucina">Cucina</a>
 <a data-i="s27" href="#frasi">Frasi utili</a>
@@ -685,8 +686,7 @@ nav.tabs a.nav-logo{display:none}
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
-</section>
-<section id="luoghi">
+<div id="luoghi" class="sub-sec">
 <h2 data-i="s45">Dove <em>andare</em></h2>
 <p class="sub" data-i="s46">Tocca un punto sulla mappa o un nome nell'elenco. Filtra per tipo di viaggio.</p>
 <div aria-label="Filtra luoghi" class="chips" data-ia-aria-label="a47" role="group">
@@ -707,6 +707,7 @@ nav.tabs a.nav-logo{display:none}
 <div class="kujan">
 <div><h3 data-i="s54">Sul posto, apri KuJan</h3><p data-i="s55">Guida web gratuita anche in italiano, senza installare nulla: attrazioni in tutte le città e, a Tirana, autobus in tempo reale e percorsi da A a B.</p></div>
 <a class="btn" data-i="s56" href="https://kujan.al/" rel="noopener" target="_blank">Apri KuJan ↗</a>
+</div>
 </div>
 </section>
 <section id="case">
