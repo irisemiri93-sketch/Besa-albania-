@@ -319,8 +319,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 :root{--shadow:0 1px 2px rgba(23,18,15,.05),0 4px 16px rgba(23,18,15,.06);--shadow-hi:0 2px 4px rgba(23,18,15,.06),0 12px 32px rgba(23,18,15,.12);--radius:16px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}}
 :root[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);--shadow-hi:0 2px 4px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45)}
-.wrap{max-width:1080px;padding:0 20px}
+.wrap{max-width:1440px;padding:0 20px}
 @media (min-width:900px){.wrap{padding:0 32px}}
+@media (min-width:1300px){.wrap{padding:0 48px}}
 
 /* Hero: rosso più profondo, montagne su due piani, spazio per respirare */
 .hero{background:radial-gradient(120% 90% at 85% 0%,#e8352f 0%,#d01c1f 45%,#b3141a 100%);padding:28px 0 34px}
@@ -608,6 +609,36 @@ nav.tabs a.nav-logo{display:none}
 .list .star{position:absolute;top:6px;right:8px;width:auto;text-shadow:0 1px 3px rgba(0,0,0,.4);color:#fff}
 #card{scroll-margin-top:16px}
 .scroll-hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+/* ===== Stile "Rivista chiara" 2026-12: carta avorio, linee sottili, titoli numerati ===== */
+:root{--bg:#fbf8f3;--line:#e6ded3;--muted:#5f5650;--radius:6px;--shadow:none;--shadow-hi:0 10px 28px rgba(23,18,15,.08)}
+:root[data-theme="dark"]{--bg:#12100e;--line:#2e2824;--radius:6px;--shadow:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12100e;--line:#2e2824;--radius:6px;--shadow:none}}
+/* Hero: niente fondo rosso, carta chiara con foto a lato */
+.hero{background:var(--bg);color:var(--ink);padding:24px 0 40px;border-bottom:2px solid var(--ink)}
+.hero h1{color:var(--ink)}
+.hero h1 span{color:var(--red)}
+.hero p.lead{color:var(--ink)}
+.hero p.lead[data-i="s4"]{color:var(--muted);opacity:1!important}
+.hero::before,.hero svg.peaks{display:none!important}
+.hero .logo-plis path:first-child{fill:var(--red)}
+.hero .logo-plis path+path{fill:#fff}
+.hero::after{content:"";display:block;height:240px;margin:22px 18px 0;border-radius:4px;background:url(foto/berat.jpg) center/cover}
+.langs button,.langs a{color:var(--ink)}
+@media (min-width:900px){
+  .hero{padding:32px 0 56px;min-height:520px}
+  .hero .wrap>*:not(.top){max-width:52%}
+  .hero::after{position:absolute;margin:0;height:auto;top:96px;bottom:56px;right:max(48px,calc((100vw - 1440px)/2 + 48px));width:min(40%,560px)}
+}
+/* Titoli di sezione: numero rosso al posto della lineetta, riga nera sopra */
+main{counter-reset:sez}
+main>section{counter-increment:sez}
+main>section#besa{counter-increment:none}
+main>section+section{border-top:2px solid var(--ink);margin-top:56px;padding-top:40px}
+.besa{border-radius:6px}
+.besa,.besa-head h2,.besa-new,.besa-sugg button{color:#f6f1ec}
+section>h2::before,.phr-head h2::before{content:counter(sez,decimal-leading-zero);width:auto;height:auto;border-radius:0;background:none;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--red);margin-bottom:14px}
+
 </style>
 </head>
 <body>
