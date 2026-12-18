@@ -498,6 +498,9 @@ nav.tabs a.nav-logo:hover{border-color:transparent}
 .tquiz .quiz-go:hover,.tquiz .quiz-see:hover{background:#fff}
 .quiz-step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8!important;margin-bottom:6px!important}
 .quiz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quiz-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.quiz-tags span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px}
+.tquiz .quiz-tip{margin-top:12px;max-width:68ch;font-size:15px;line-height:1.5}
 .quiz-bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:16px;overflow:hidden}
 .quiz-bar span{display:block;height:100%;background:#fff;transition:width .3s}
 .ask-fab{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 16px 8px 10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px rgba(208,28,31,.4);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -664,11 +667,13 @@ nav.tabs a.nav-logo{display:none}
 </section>
 <section id="itinerari">
 <h2 data-i="s42">Da nord <em>a sud</em></h2>
-<p class="sub" data-i="s43">Cinque itinerari pronti, con partenza dall'aeroporto di Tirana o dai porti. Scegli la durata; tocca un luogo per vederlo sulla mappa.</p>
+<p class="sub" data-i="s43">Rispondi a tre domande: quanti giorni hai, in che stagione parti e che vacanza cerchi. Besa ti suggerisce l'itinerario; tocca un luogo per vederlo sulla mappa.</p>
 <div class="tquiz" id="quiz" aria-live="polite"></div>
+<div id="planWrap" hidden>
 <div aria-label="Scegli itinerario" class="plans" data-ia-aria-label="a44" id="plans" role="group"></div>
 <div class="plan-intro" id="planIntro"></div>
 <ol class="days" id="days"></ol>
+</div>
 <div id="luoghi" class="sub-sec">
 <h2 data-i="s45">Dove <em>andare</em></h2>
 <p class="sub" data-i="s46">Tocca un punto sulla mappa o un nome nell'elenco. Filtra per tipo di viaggio.</p>
@@ -1230,10 +1235,75 @@ nav.tabs a.nav-logo{display:none}
      {t:"Argirocastro",p:"Castello, bazar e case-torre di pietra. Assaggia il qifqi.",g:["gjiro"],k:"Përmet–Argirocastro circa 1 h 30",n:"Argirocastro"},
      {t:"Occhio Blu e Ksamil",p:"Sosta al Syri i Kaltër lungo la strada, pomeriggio al mare.",g:["syri","ksamil"],k:"Circa 1 h 30",n:"Saranda o Ksamil"},
      {t:"Butrinto e spiaggia",p:"Il sito archeologico al mattino, isolotti di Ksamil nel pomeriggio.",g:["butrint","ksamil"],k:"Spostamenti brevi",n:"Saranda o Ksamil"},
-     {t:"La Riviera fino a Tirana",p:"Si risale la costa: Porto Palermo, Himarë, Dhërmi e il passo del Llogara, poi Valona e Tirana. Giornata lunga, con molte soste.",g:["dhermi","vlore"],k:"Circa 6 h di guida",n:"Tirana, poi volo"}]}
+     {t:"La Riviera fino a Tirana",p:"Si risale la costa: Porto Palermo, Himarë, Dhërmi e il passo del Llogara, poi Valona e Tirana. Giornata lunga, con molte soste.",g:["dhermi","vlore"],k:"Circa 6 h di guida",n:"Tirana, poi volo"}]},
+   {id:"esplora7",t:"Settimana esplorazione",d:"7 giorni",i:"Da nord a sud in una settimana: Krujë, Scutari, Berat, Argirocastro e Butrinto. Tante città e siti, ritmo sostenuto.",m:["Budget 450–750 € a persona + auto","Auto necessaria","Tutto l'anno","Volo su Tirana"],days:[
+     {t:"Tirana",p:"Piazza Skanderbeg, Bunk'Art e Pazari i Ri. Sera nel quartiere Blloku.",g:["tirana"],k:"Aeroporto–centro 30 min",n:"Tirana"},
+     {t:"Krujë e Scutari",p:"Mattina nella fortezza di Skanderbeg e nel vecchio bazar di Krujë, poi Scutari: giro in bici e castello di Rozafa al tramonto.",g:["kruje","shkoder"],k:"Circa 2 h e mezza in tutto",n:"Scutari"},
+     {t:"Da Scutari a Berat, via Durazzo",p:"Al mattino il Museo Marubi, poi sosta all'anfiteatro romano di Durazzo. Arrivo a Berat nel tardo pomeriggio.",g:["shkoder","durres","berat"],k:"Circa 4 h di guida",n:"Berat"},
+     {t:"Berat",p:"Il quartiere di Mangalem, il ponte di Gorica e la cittadella abitata con il Museo Onufri.",g:["berat"],k:"A piedi",n:"Berat"},
+     {t:"Apollonia e Argirocastro",p:"Mattina al parco archeologico di Apollonia, poi la strada lungo la Vjosa fino ad Argirocastro, la città di pietra.",g:["apollonia","gjiro"],k:"Circa 3 h e mezza di guida",n:"Argirocastro"},
+     {t:"Occhio Blu e Butrinto",p:"Castello di Argirocastro al mattino, sosta al Syri i Kaltër e pomeriggio tra le rovine di Butrinto.",g:["gjiro","syri","butrint"],k:"Circa 2 h di guida",n:"Saranda"},
+     {t:"Rientro",p:"Rientro a Tirana (circa 4 h e mezza) oppure traghetto da Saranda per Corfù e volo da lì.",g:["ksamil"],k:"Giornata di viaggio",n:"Ripartenza"}]},
+   {id:"mare3",t:"Mare vicino",d:"3 giorni",i:"Tre giorni di mare senza lunghi viaggi: Valona, le baie di Radhimë e Orikum e la penisola di Karaburun in barca.",m:["Budget 200–350 € a persona","Auto o bus da Tirana","Da giugno a settembre","Volo su Tirana o traghetto per Valona"],days:[
+     {t:"Arrivo e spiaggia",p:"Da Tirana a Valona, poi pomeriggio in spiaggia tra Radhimë e Orikum. Cena di pesce sul lungomare.",g:["vlore"],k:"Tirana–Valona circa 2 h",n:"Valona"},
+     {t:"Karaburun in barca",p:"Giornata in barca tra calette, la grotta di Haxhi Ali e l'isola di Sazan. Solo bagni e sole.",g:["vlore"],k:"Giornata in barca",n:"Valona"},
+     {t:"Zvërnec e rientro",p:"Mattina nella pineta di Zvërnec, con il ponte di legno verso il monastero sull'isola. Poi aeroporto.",g:["vlore"],k:"Valona–aeroporto circa 2 h",n:"Ripartenza"}]},
+   {id:"mare5",t:"Riviera lenta",d:"5 giorni",i:"Una base sola sulla Riviera, tra Dhërmi e Himarë: spiagge diverse ogni giorno, pochi chilometri, molto relax.",m:["Budget 350–600 € a persona","Auto consigliata","Da giugno a settembre","Prenota l'alloggio in anticipo"],days:[
+     {t:"Passo del Llogara e Dhërmi",p:"Si sale a più di 1.000 m tra i pini e si scende sul mare. Pomeriggio in spiaggia a Dhërmi.",g:["vlore","dhermi"],k:"Tirana–Dhërmi circa 3 h e mezza",n:"Dhërmi"},
+     {t:"Gjipe",p:"La spiaggia in fondo al canyon: circa 30 minuti a piedi o in barca. Porta acqua e ombrellone.",g:["dhermi"],k:"Spostamenti brevi",n:"Dhërmi"},
+     {t:"Himarë e Livadhi",p:"Mattina nel paese vecchio di Himarë, poi spiaggia di Livadhi. Aperitivo al tramonto.",g:["dhermi"],k:"20 min in auto",n:"Himarë"},
+     {t:"Porto Palermo e Borsh",p:"Il castello di Ali Pascià sulla baia di Porto Palermo, poi la lunga spiaggia di Borsh tra gli ulivi.",g:["dhermi"],k:"Circa 40 min in auto",n:"Himarë"},
+     {t:"Rientro",p:"Ultimo bagno al mattino e rientro verso Tirana passando dal Llogara.",g:["vlore"],k:"Himarë–aeroporto circa 4 h",n:"Ripartenza"}]},
+   {id:"theth3",t:"Theth lenta",d:"3 giorni",i:"Le Alpi Albanesi senza fatica: una guesthouse di famiglia a Theth, passeggiate brevi, cascate e pozze turchesi.",m:["Budget 200–350 € a persona","Auto o furgon da Scutari","Da giugno a settembre","Scarpe comode"],days:[
+     {t:"Verso Theth",p:"Da Tirana a Scutari, poi la strada di montagna fino a Theth. Cena in guesthouse con prodotti dell'orto.",g:["shkoder","theth"],k:"Circa 4 h e mezza in tutto",n:"Theth"},
+     {t:"Theth a passo lento",p:"La cascata di Grunas (circa 1 h a piedi, facile), la torre del Kanun e la chiesa del villaggio. Pomeriggio libero.",g:["theth"],k:"Passeggiate facili",n:"Theth"},
+     {t:"Occhio Blu di Theth e rientro",p:"Mattina alla pozza turchese di Kaprre (circa 1 h a piedi da Ndërlysaj), poi rientro a Tirana.",g:["theth","tirana"],k:"Theth–Tirana circa 4 h e mezza",n:"Ripartenza"}]},
+   {id:"valbona5",t:"Koman e Valbona",d:"5 giorni",i:"Il traghetto tra i canyon del lago di Koman e tre notti nella valle di Valbona, con giornate lente in guesthouse.",m:["Budget 300–500 € a persona","Senza auto (furgon e traghetto)","Da giugno a settembre","Prenota il traghetto a Scutari"],days:[
+     {t:"Scutari",p:"Giro in bici, il lago e il castello di Rozafa al tramonto.",g:["shkoder"],k:"Tirana–Scutari circa 2 h",n:"Scutari"},
+     {t:"Traghetto del lago di Koman",p:"Furgon all'alba fino a Koman, circa 2 h e mezza di traghetto tra i canyon fino a Fierza, poi Valbona.",g:["koman","theth"],k:"Giornata di trasferimento",n:"Valbona"},
+     {t:"Valbona lenta",p:"Passeggiata in piano lungo il fiume fino a Rragam, pranzo in guesthouse, pomeriggio di riposo.",g:["theth"],k:"Escursione facile",n:"Valbona"},
+     {t:"Una giornata nella valle",p:"Bagno nelle acque fredde del fiume, giro a cavallo o passeggiata fino al villaggio di Kukaj. Oppure niente.",g:["theth"],k:"A piedi",n:"Valbona"},
+     {t:"Rientro",p:"Traghetto da Fierza a Koman e rientro a Tirana in furgon.",g:["koman","tirana"],k:"Giornata di viaggio",n:"Ripartenza"}]},
+   {id:"monti7",t:"Settimana montagna relax",d:"7 giorni",i:"Le Alpi Albanesi senza grandi trekking: traghetto di Koman, Valbona e Theth, ogni giorno una passeggiata facile.",m:["Budget 400–650 € a persona","Auto o furgon","Da giugno a settembre","Guesthouse di famiglia"],days:[
+     {t:"Scutari",p:"Giro in bici, il lago e il castello di Rozafa al tramonto.",g:["shkoder"],k:"Tirana–Scutari circa 2 h",n:"Scutari"},
+     {t:"Traghetto del lago di Koman",p:"Circa 2 h e mezza di traghetto tra i canyon fino a Fierza, poi Valbona.",g:["koman","theth"],k:"Giornata di trasferimento",n:"Valbona"},
+     {t:"Valbona lenta",p:"Passeggiata lungo il fiume fino a Rragam e pomeriggio in guesthouse.",g:["theth"],k:"Escursione facile",n:"Valbona"},
+     {t:"Di nuovo sul lago",p:"Traghetto di ritorno a Koman, poi sera sul lago di Scutari a Shiroka.",g:["koman","shkoder"],k:"Giornata di trasferimento",n:"Scutari"},
+     {t:"Verso Theth",p:"La strada di montagna fino a Theth. Pomeriggio libero nel villaggio.",g:["theth"],k:"Scutari–Theth circa 2 h e mezza",n:"Theth"},
+     {t:"Cascata di Grunas e Occhio Blu",p:"Due passeggiate facili: la cascata di Grunas e la pozza turchese di Kaprre.",g:["theth"],k:"Passeggiate facili",n:"Theth"},
+     {t:"Rientro",p:"Colazione in guesthouse e rientro a Tirana.",g:["tirana"],k:"Theth–Tirana circa 4 h e mezza",n:"Ripartenza"}]},
+   {id:"korce3",t:"Korçë e Voskopojë",d:"3 giorni",i:"Le montagne del sud-est, belle anche in inverno: il lago di Ocrida, Korçë e il villaggio di Voskopojë tra i boschi.",m:["Budget 200–350 € a persona","Auto o bus da Tirana","Tutto l'anno, anche con la neve","Volo su Tirana"],days:[
+     {t:"Lago di Ocrida e Korçë",p:"Da Tirana a Pogradec, pranzo con il pesce koran sul lago, poi Korçë. Sera nel vecchio bazar.",g:["ohrid","korce"],k:"Circa 3 h di guida",n:"Korçë"},
+     {t:"Voskopojë",p:"Il villaggio tra i boschi, a mezz'ora da Korçë, con le chiese affrescate del Settecento. In inverno spesso c'è la neve.",g:["korce"],k:"30 min da Korçë",n:"Korçë"},
+     {t:"Korçë e rientro",p:"La cattedrale e il Museo d'arte medievale, poi rientro a Tirana.",g:["korce","tirana"],k:"Korçë–Tirana circa 3 h",n:"Ripartenza"}]},
+   {id:"sud5",t:"Laghi e monti del sud",d:"5 giorni",i:"Lago di Ocrida, Korçë e Voskopojë con calma: buona cucina, boschi e paesi di pietra. Va bene in ogni stagione.",m:["Budget 300–500 € a persona","Auto consigliata","Tutto l'anno","Volo su Tirana"],days:[
+     {t:"Pogradec",p:"Da Tirana al lago di Ocrida. Passeggiata sul lungolago e cena con il pesce koran.",g:["ohrid"],k:"Tirana–Pogradec circa 2 h e mezza",n:"Pogradec"},
+     {t:"Lin e le sorgenti di Drilon",p:"Il villaggio di Lin con i suoi mosaici e il parco delle sorgenti di Drilon. Nel pomeriggio Korçë.",g:["ohrid","korce"],k:"45 min fino a Korçë",n:"Korçë"},
+     {t:"Korçë",p:"Il bazar restaurato, la cattedrale, il Museo d'arte medievale. Sera con la birra di Korçë.",g:["korce"],k:"A piedi",n:"Korçë"},
+     {t:"Voskopojë",p:"Chiese affrescate, boschi e una lunga cena in una locanda di montagna.",g:["korce"],k:"30 min da Korçë",n:"Voskopojë o Korçë"},
+     {t:"Rientro",p:"Rientro a Tirana, con sosta al castello di Elbasan.",g:["tirana"],k:"Korçë–Tirana circa 3 h",n:"Ripartenza"}]},
+   {id:"sud7",t:"Settimana monti del sud",d:"7 giorni",i:"Lago di Ocrida, Korçë, Voskopojë e le terme naturali di Benjë a Përmet: montagne tranquille, aperte tutto l'anno.",m:["Budget 400–650 € a persona + auto","Auto necessaria","Tutto l'anno","Volo su Tirana"],days:[
+     {t:"Pogradec",p:"Da Tirana al lago di Ocrida. Passeggiata sul lungolago e cena con il pesce koran.",g:["ohrid"],k:"Tirana–Pogradec circa 2 h e mezza",n:"Pogradec"},
+     {t:"Lin e le sorgenti di Drilon",p:"Il villaggio di Lin con i suoi mosaici e il parco delle sorgenti di Drilon. Nel pomeriggio Korçë.",g:["ohrid","korce"],k:"45 min fino a Korçë",n:"Korçë"},
+     {t:"Korçë",p:"Il bazar restaurato, la cattedrale, il Museo d'arte medievale. Sera con la birra di Korçë.",g:["korce"],k:"A piedi",n:"Korçë"},
+     {t:"Voskopojë",p:"Chiese affrescate, boschi e una lunga cena in una locanda di montagna.",g:["korce"],k:"30 min da Korçë",n:"Korçë"},
+     {t:"La strada per Përmet",p:"Una delle strade più belle del Paese, tra Ersekë e Leskovik, fino alla valle della Vjosa.",g:["korce","vjosa"],k:"Circa 3 h di guida",n:"Përmet"},
+     {t:"Terme di Benjë",p:"Bagno nelle pozze calde sotto il ponte ottomano e passeggiata nel canyon di Lengarica. Sera con raki e gliko di Përmet.",g:["vjosa"],k:"20 min da Përmet",n:"Përmet"},
+     {t:"Rientro",p:"Rientro a Tirana lungo la valle della Vjosa.",g:["vjosa","tirana"],k:"Përmet–Tirana circa 4 h",n:"Ripartenza"}]},
+   {id:"mix3",t:"Città e mare",d:"3 giorni",i:"Un po' di tutto in tre giorni: Tirana, la fortezza di Krujë e il mare di Durazzo, vicino all'aeroporto.",m:["Budget 150–300 € a persona","Senza auto","Da maggio a settembre","Volo su Tirana"],days:[
+     {t:"Tirana",p:"Piazza Skanderbeg, Bunk'Art, Pazari i Ri e la funivia del Dajti al tramonto.",g:["tirana"],k:"Aeroporto–centro 30 min",n:"Tirana"},
+     {t:"Krujë e spiaggia",p:"Mattina nella fortezza e nel bazar di Krujë, pomeriggio sdraiati in spiaggia a Durazzo.",g:["kruje","durres"],k:"Circa 1 h e mezza in tutto",n:"Durazzo"},
+     {t:"Durazzo e volo",p:"Anfiteatro romano, lungomare e ultimo bagno. L'aeroporto è a circa 35 minuti.",g:["durres"],k:"35 min all'aeroporto",n:"Ripartenza"}]},
+   {id:"mix5",t:"Berat e Valona",d:"5 giorni",i:"Metà scoperta, metà relax: la capitale, la città UNESCO di Berat e poi due giorni di mare a Valona.",m:["Budget 300–500 € a persona","Auto consigliata","Da maggio a settembre","Volo su Tirana"],days:[
+     {t:"Tirana",p:"Centro, Bunk'Art e cena tipica con tavë kosi.",g:["tirana"],k:"Aeroporto–centro 30 min",n:"Tirana"},
+     {t:"Berat",p:"Mangalem, il ponte di Gorica e la sera nella cittadella.",g:["berat"],k:"Tirana–Berat circa 2 h",n:"Berat"},
+     {t:"Apollonia e Valona",p:"Mattina al parco archeologico di Apollonia, pomeriggio in spiaggia a Valona.",g:["apollonia","vlore"],k:"Circa 2 h di guida",n:"Valona"},
+     {t:"Mare a Valona",p:"Relax tra Radhimë e Orikum, o la gita in barca a Karaburun.",g:["vlore"],k:"Spostamenti brevi",n:"Valona"},
+     {t:"Rientro",p:"Ultimo bagno al mattino e rientro verso l'aeroporto.",g:["vlore"],k:"Valona–aeroporto circa 2 h",n:"Ripartenza"}]}
   ];
   const plans=document.getElementById("plans"), days=document.getElementById("days"), intro=document.getElementById("planIntro");
   let curPlan="weekend";
+  const wrap=document.getElementById("planWrap"), VIS=new Set();
   // Itinerario su misura preparato da Besa (resta su questo dispositivo)
   const escP=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let CUSTOM=store.get("besa-plan",null);
@@ -1251,7 +1321,7 @@ nav.tabs a.nav-logo{display:none}
       try{await navigator.clipboard.writeText(txt);m.textContent=u("copied")}catch(_){m.textContent=u("nocopy")}
     });
     const del=document.getElementById("delPlan");
-    if(del)del.addEventListener("click",()=>{CUSTOM=null;store.set("besa-plan",null);planBtns();plan("weekend")});
+    if(del)del.addEventListener("click",()=>{CUSTOM=null;store.set("besa-plan",null);VIS.delete("custom");planBtns();const nx=[...VIS][0];if(nx)plan(nx);else wrap.hidden=true});
     days.innerHTML=it.days.map((d,i)=>`<li class="day"><div class="n">${i+1}<small>${u("dayS")}</small></div><div><h3>${h(d.t)}</h3><p>${h(d.p)}</p>${(d.k||d.n)?`<div class="meta">${d.k?`<span>${u("moves")}: <b>${h(d.k)}</b></span>`:""}${d.n?`<span>${u("night")}: <b>${h(d.n)}</b></span>`:""}</div>`:""}<div class="go">${[...new Set(d.g||[])].filter(g=>P.some(q=>q.id===g)).map(g=>`<button data-g="${g}">${u("onmap",P.find(q=>q.id===g).n)}</button>`).join("")}</div></div></li>`).join("");
     days.querySelectorAll(".go button").forEach(b=>b.addEventListener("click",()=>{applyFilter("tutti");show(b.dataset.g);document.getElementById("luoghi").scrollIntoView()}));
   }
@@ -1260,10 +1330,17 @@ nav.tabs a.nav-logo{display:none}
     let cb=plans.querySelector('[data-id="custom"]');
     if(CUSTOM&&!cb){cb=document.createElement("button");cb.dataset.id="custom";cb.addEventListener("click",()=>plan("custom"));plans.prepend(cb)}
     if(!CUSTOM&&cb)cb.remove();
+    plans.querySelectorAll("button").forEach(b=>{b.hidden=!VIS.has(b.dataset.id)});plans.hidden=plans.querySelectorAll("button:not([hidden])").length<2;
     plans.querySelectorAll("button").forEach(b=>{const it=getPlan(b.dataset.id);b.innerHTML=it.custom?`<b>★ ${escP(it.t)}</b><small>${u("customTab")} · ${dur(it)}</small>`:`<b>${it.t}</b><small>${it.d}</small>`});
   }
+  // Gli itinerari compaiono dopo le tre domande (o quando Besa ne apre uno in chat)
+  function reveal(id,select=true){if(id==="custom"&&!CUSTOM)return;VIS.add(id);wrap.hidden=false;planBtns();if(select||!VIS.has(curPlan))plan(id)}
+  function forget(id){if(id==="custom")return;VIS.delete(id);planBtns();const nx=[...VIS][0];if(!nx)wrap.hidden=true;else if(curPlan===id)plan(nx)}
+  window.besaPlans={reveal,forget,info:id=>{const it=getPlan(id);return {t:it.t,d:dur(it)}}};
+  if(CUSTOM)VIS.add("custom");
   planBtns();
   plan(CUSTOM?"custom":"weekend");
+  if(CUSTOM)wrap.hidden=false;
   // Schede "Prima di partire"
   const tabs=[...document.querySelectorAll('.ptabs [role="tab"]')];
   function tab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}
@@ -1502,7 +1579,7 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
       {name:"mostra_luogo",description:"Seleziona un luogo della guida sulla mappa e aggiunge alla risposta un pulsante per vederlo. Restituisce il nome. Usalo quando consigli un luogo.",inputSchema:{type:"object",properties:{id:{type:"string",enum:ids}},required:["id"]},
         execute(i){const id=String(i.id);const p=P.find(q=>q.id===id);if(!p)throw new Error("id sconosciuto");work(u("wPlace",p.n));if(info&&!info.place)info.place=id;applyFilter("tutti");show(id);addAct(u("aPlace",p.n),()=>{applyFilter("tutti");show(id);document.getElementById("luoghi").scrollIntoView()});return p.n}},
       {name:"apri_itinerario",description:"Apre uno degli itinerari pronti della guida e aggiunge alla risposta un pulsante per leggerlo giorno per giorno.",inputSchema:{type:"object",properties:{id:{type:"string",enum:itIds}},required:["id"]},
-        execute(i){const it=IT.find(x=>x.id===String(i.id));if(!it)throw new Error("id sconosciuto");work(u("wPlan",it.t));if(info)info.plan=true;plan(it.id);addAct(u("aPlan",it.t),()=>{plan(it.id);toPlans()});return it.t}},
+        execute(i){const it=IT.find(x=>x.id===String(i.id));if(!it)throw new Error("id sconosciuto");work(u("wPlan",it.t));if(info)info.plan=true;reveal(it.id);addAct(u("aPlan",it.t),()=>{reveal(it.id);toPlans()});return it.t}},
       {name:"crea_itinerario",description:"Mostra nella sezione Itinerari un itinerario su misura preparato da te, giorno per giorno, con i pulsanti per vedere i luoghi sulla mappa e per copiarlo. Sostituisce quello su misura precedente. Scrivi i testi nella lingua del visitatore.",inputSchema:{type:"object",properties:{
           titolo:{type:"string",description:"Breve, es. «5 giorni tra Berat e il mare»"},
           intro:{type:"string",description:"1–2 frasi: per chi è, periodo, come ci si sposta"},
@@ -1525,7 +1602,7 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
             return {stato:"da_correggere",problemi:chk.gravi,note:chk.note,ore_trasferimenti_totali:chk.ore,istruzioni:"Il piano NON è stato mostrato. Correggi i problemi e richiama crea_itinerario; usa confermato:true solo se sono scelte volute."}}
           CUSTOM.v={ore:chk.ore,note:[...chk.gravi,...chk.note].slice(0,4)};
           store.set("besa-plan",CUSTOM);work(u("wCustom"));if(info)info.plan=true;
-          planBtns();plan("custom");addAct(u("aCustom"),()=>{plan("custom");toPlans()});
+          reveal("custom");addAct(u("aCustom"),()=>{reveal("custom");toPlans()});
           return {stato:"mostrato",giorni:CUSTOM.days.length,ore_trasferimenti_totali:chk.ore,note:CUSTOM.v.note}}},
       {name:"calcola_tragitto",description:"Tempo indicativo di viaggio tra due luoghi della guida, in ore. In auto di default; con auto:false stima bus e furgon. fonte «guida» = tempo noto, «stima» = calcolato dalla distanza.",inputSchema:{type:"object",properties:{da:{type:"string",enum:ids},a:{type:"string",enum:ids},auto:{type:"boolean"}},required:["da","a"]},
         execute(i){work(u("wRoute"));const r=route(String(i.da),String(i.a),i.auto===false?false:null);if(!r)throw new Error("luogo sconosciuto");return {da:P.find(p=>p.id===String(i.da)).n,a:P.find(p=>p.id===String(i.a)).n,ore:r.ore,mezzo:i.auto===false?"bus/furgon":"auto",fonte:r.fonte}}},
@@ -1703,39 +1780,72 @@ ul.innerHTML=all.map(([k,c])=>`<li>${k}: <a href="${c[2]}" target="_blank" rel="
 <script>
 (()=>{
 const Q={
-it:{t:"Che viaggio fa per te?",s:"Quattro domande e Besa ti consiglia l'itinerario giusto.",go:"Fai il quiz",
-q:[["Quanti giorni hai?",["2–3 giorni","4–5 giorni","Una settimana"]],["Cosa ti chiama di più?",["Il mare","Montagne e natura","Città e storia","Un po' di tutto"]],["Avrai l'auto?",["Sì","No"]],["Quando parti?",["Giugno–settembre","Primavera o autunno","Inverno"]]],
-r:"Il viaggio per te è:",see:"Vedi l'itinerario",again:"Rifai il quiz",step:"Domanda {0} di 4"},
-sq:{t:"Cili udhëtim të përshtatet?",s:"Katër pyetje dhe Besa të sugjeron itinerarin e duhur.",go:"Bëj kuizin",
-q:[["Sa ditë ke?",["2–3 ditë","4–5 ditë","Një javë"]],["Çfarë të tërheq më shumë?",["Deti","Malet dhe natyra","Qytetet dhe historia","Pak nga të gjitha"]],["A do të kesh makinë?",["Po","Jo"]],["Kur niset?",["Qershor–shtator","Pranverë ose vjeshtë","Dimër"]]],
-r:"Udhëtimi për ty është:",see:"Shiko itinerarin",again:"Bëje sërish",step:"Pyetja {0} nga 4"},
-en:{t:"Which trip suits you?",s:"Four questions and Besa suggests the right itinerary.",go:"Take the quiz",
-q:[["How many days do you have?",["2–3 days","4–5 days","A week"]],["What calls you most?",["The sea","Mountains and nature","Towns and history","A bit of everything"]],["Will you have a car?",["Yes","No"]],["When are you going?",["June–September","Spring or autumn","Winter"]]],
-r:"Your trip is:",see:"See the itinerary",again:"Take it again",step:"Question {0} of 4"},
-de:{t:"Welche Reise passt zu dir?",s:"Vier Fragen, und Besa empfiehlt dir die passende Route.",go:"Zum Quiz",
-q:[["Wie viele Tage hast du?",["2–3 Tage","4–5 Tage","Eine Woche"]],["Was reizt dich am meisten?",["Das Meer","Berge und Natur","Städte und Geschichte","Von allem etwas"]],["Hast du ein Auto?",["Ja","Nein"]],["Wann reist du?",["Juni–September","Frühling oder Herbst","Winter"]]],
-r:"Deine Reise ist:",see:"Route ansehen",again:"Quiz wiederholen",step:"Frage {0} von 4"},
-fr:{t:"Quel voyage est fait pour toi ?",s:"Quatre questions et Besa te conseille le bon itinéraire.",go:"Faire le quiz",
-q:[["Combien de jours as-tu ?",["2–3 jours","4–5 jours","Une semaine"]],["Qu'est-ce qui t'attire le plus ?",["La mer","Montagnes et nature","Villes et histoire","Un peu de tout"]],["Auras-tu une voiture ?",["Oui","Non"]],["Quand pars-tu ?",["Juin–septembre","Printemps ou automne","Hiver"]]],
-r:"Ton voyage, c'est :",see:"Voir l'itinéraire",again:"Refaire le quiz",step:"Question {0} sur 4"},
-es:{t:"¿Qué viaje es para ti?",s:"Cuatro preguntas y Besa te recomienda el itinerario ideal.",go:"Haz el quiz",
-q:[["¿Cuántos días tienes?",["2–3 días","4–5 días","Una semana"]],["¿Qué te atrae más?",["El mar","Montañas y naturaleza","Ciudades e historia","Un poco de todo"]],["¿Tendrás coche?",["Sí","No"]],["¿Cuándo viajas?",["Junio–septiembre","Primavera u otoño","Invierno"]]],
-r:"Tu viaje es:",see:"Ver el itinerario",again:"Repetir el quiz",step:"Pregunta {0} de 4"}};
+it:{t:"Che viaggio fa per te?",s:"Tre domande e Besa ti suggerisce l'itinerario giusto.",go:"Crea il tuo itinerario",
+q:[["Quanti giorni hai?",["2–3 giorni","4–5 giorni","Una settimana o più"]],["In che stagione parti?",["Primavera","Estate","Autunno","Inverno"]],["Che vacanza cerchi?",["Esplorare","Mare e relax","Montagna e relax","Un mix di relax ed esplorazione"]]],
+r:"Il tuo itinerario:",see:"Vedi i giorni",again:"Cambia le risposte",ask:"Chiedi a Besa di adattarlo",askTxt:"Vorrei adattare l'itinerario «{0}» al mio viaggio: ",step:"Domanda {0} di 3",
+tips:[["La primavera è perfetta per le città: clima mite e pochi turisti. Controlla gli orari dei musei, che cambiano con la stagione.","A luglio e agosto nelle città fa molto caldo: visita al mattino presto e la sera, e riposati nelle ore centrali.","Settembre e ottobre sono ideali: caldo gentile, vendemmia e raki nuova. A novembre le giornate si accorciano.","Città tranquille e prezzi bassi, ma giornate corte e qualche pioggia: parti presto e verifica gli orari invernali."],
+["Il mare si scalda da fine maggio: ad aprile è ancora freddo e molti locali della costa sono chiusi. Giugno è perfetto.","Luglio e agosto sono i mesi più affollati: prenota presto. Giugno e settembre sono più tranquilli e costano meno.","Settembre è il mese migliore per il mare e ottobre è ancora mite. Da novembre la costa si svuota.","In inverno il mare è freddo e molti hotel della costa chiudono: è un viaggio di passeggiate e tramonti, non di bagni. Scegli un alloggio aperto tutto l'anno."],
+["In primavera sulle Alpi c'è ancora neve e le guesthouse aprono verso fine maggio: per questo ti proponiamo le montagne del sud, aperte tutto l'anno.","È il periodo migliore per le Alpi Albanesi: traghetto di Koman e guesthouse sono aperti. Porta una giacca per la sera.","Fino a metà ottobre le Alpi sono aperte e i boschi si colorano. Da fine ottobre traghetto e guesthouse chiudono: in quel caso chiedi a Besa la versione al sud.","In inverno le Alpi sono chiuse: ti proponiamo le montagne del sud, con la neve a Voskopojë e, se hai una settimana, le terme calde di Benjë."],
+["Maggio e inizio giugno sono ideali: città piacevoli e mare che si scalda. Ad aprile il bagno è per i coraggiosi.","Alterna: città al mattino, mare nel pomeriggio. Ad agosto prenota presto gli alloggi sulla costa.","Settembre è perfetto per città e mare insieme. Da ottobre il mare si rinfresca: tieni più tempo per le città.","In inverno i giorni di mare diventano passeggiate sul lungomare; il resto del viaggio funziona bene, con meno gente e prezzi bassi."]]},
+sq:{t:"Cili udhëtim të përshtatet?",s:"Tri pyetje dhe Besa të sugjeron itinerarin e duhur.",go:"Krijo itinerarin tënd",
+q:[["Sa ditë ke?",["2–3 ditë","4–5 ditë","Një javë ose më shumë"]],["Në cilin stinë niset?",["Pranverë","Verë","Vjeshtë","Dimër"]],["Çfarë pushimi kërkon?",["Eksplorim","Det dhe çlodhje","Mal dhe çlodhje","Pak çlodhje, pak eksplorim"]]],
+r:"Itinerari yt:",see:"Shiko ditët",again:"Ndrysho përgjigjet",ask:"Kërkoji Besës ta përshtatë",askTxt:"Dua ta përshtas itinerarin «{0}» për udhëtimin tim: ",step:"Pyetja {0} nga 3",
+tips:[["Pranvera është e përsosur për qytetet: mot i butë dhe pak turistë. Kontrollo oraret e muzeve, që ndryshojnë sipas stinës.","Në korrik dhe gusht në qytete bën shumë vapë: vizito herët në mëngjes dhe në mbrëmje, pusho në mesditë.","Shtatori dhe tetori janë idealë: ngrohtësi e butë, vjelja e rrushit dhe raki e re. Në nëntor ditët shkurtohen.","Qytete të qeta dhe çmime të ulëta, por ditë të shkurtra dhe pak shi: nisu herët dhe kontrollo oraret e dimrit."],
+["Deti ngrohet nga fundi i majit: në prill është ende i ftohtë dhe shumë lokale në bregdet janë mbyllur. Qershori është i përsosur.","Korriku dhe gushti janë muajt më të mbushur: rezervo herët. Qershori dhe shtatori janë më të qetë dhe më të lirë.","Shtatori është muaji më i mirë për detin dhe tetori është ende i butë. Nga nëntori bregdeti zbrazet.","Në dimër deti është i ftohtë dhe shumë hotele në bregdet mbyllen: është udhëtim shëtitjesh dhe perëndimesh, jo banjash. Zgjidh një akomodim të hapur gjithë vitin."],
+["Në pranverë në Alpe ka ende borë dhe bujtinat hapen nga fundi i majit: prandaj të propozojmë malet e jugut, të hapura gjithë vitin.","Periudha më e mirë për Alpet Shqiptare: trageti i Komanit dhe bujtinat janë hapur. Merr një xhaketë për mbrëmjen.","Deri në mes të tetorit Alpet janë hapur dhe pyjet marrin ngjyra. Nga fundi i tetorit trageti dhe bujtinat mbyllen: atëherë kërkoji Besës versionin e jugut.","Në dimër Alpet janë mbyllur: të propozojmë malet e jugut, me borë në Voskopojë dhe, nëse ke një javë, llixhat e ngrohta të Bënjës."],
+["Maji dhe fillimi i qershorit janë idealë: qytete të këndshme dhe deti që ngrohet. Në prill banja është për trimat.","Alterno: qytet në mëngjes, det pasdite. Në gusht rezervo herët akomodimin në bregdet.","Shtatori është i përsosur për qytet dhe det bashkë. Nga tetori deti freskohet: lër më shumë kohë për qytetet.","Në dimër ditët e detit bëhen shëtitje në shëtitore; pjesa tjetër e udhëtimit shkon mirë, me më pak njerëz dhe çmime të ulëta."]]},
+en:{t:"Which trip suits you?",s:"Three questions and Besa suggests the right itinerary.",go:"Build your itinerary",
+q:[["How many days do you have?",["2–3 days","4–5 days","A week or more"]],["Which season are you going?",["Spring","Summer","Autumn","Winter"]],["What kind of holiday?",["Exploring","Beach and relax","Mountains and relax","A mix of relax and exploring"]]],
+r:"Your itinerary:",see:"See the days",again:"Change your answers",ask:"Ask Besa to adapt it",askTxt:"I'd like to adapt the \u201c{0}\u201d itinerary to my trip: ",step:"Question {0} of 3",
+tips:[["Spring is perfect for towns: mild weather and few tourists. Check museum opening hours, which change with the season.","In July and August the towns are very hot: go early in the morning and in the evening, and rest at midday.","September and October are ideal: gentle warmth, grape harvest and new raki. In November the days get shorter.","Quiet towns and low prices, but short days and some rain: start early and check winter opening hours."],
+["The sea warms up from late May: in April it's still cold and many places on the coast are closed. June is perfect.","July and August are the busiest months: book early. June and September are quieter and cheaper.","September is the best month for the sea and October is still mild. From November the coast empties.","In winter the sea is cold and many coastal hotels close: it's a trip of walks and sunsets, not swims. Pick a place that's open all year."],
+["In spring there's still snow in the Alps and guesthouses open around late May, so we suggest the southern mountains, open all year.","The best time for the Albanian Alps: the Koman ferry and guesthouses are open. Bring a jacket for the evenings.","Until mid-October the Alps are open and the woods turn golden. From late October the ferry and guesthouses close: then ask Besa for the southern version.","In winter the Alps are closed, so we suggest the southern mountains, with snow in Voskopojë and, if you have a week, the hot springs of Benjë."],
+["May and early June are ideal: pleasant towns and a warming sea. In April swimming is for the brave.","Alternate: towns in the morning, sea in the afternoon. In August book coastal stays early.","September is perfect for towns and sea together. From October the sea cools: allow more time for the towns.","In winter the beach days become seafront walks; the rest of the trip works well, with fewer people and low prices."]]},
+de:{t:"Welche Reise passt zu dir?",s:"Drei Fragen, und Besa schlägt dir die passende Route vor.",go:"Deine Route erstellen",
+q:[["Wie viele Tage hast du?",["2–3 Tage","4–5 Tage","Eine Woche oder mehr"]],["In welcher Jahreszeit reist du?",["Frühling","Sommer","Herbst","Winter"]],["Welchen Urlaub suchst du?",["Entdecken","Meer und Erholung","Berge und Erholung","Eine Mischung aus Erholung und Entdecken"]]],
+r:"Deine Route:",see:"Die Tage ansehen",again:"Antworten ändern",ask:"Besa bitten, sie anzupassen",askTxt:"Ich möchte die Route \u201e{0}\u201c an meine Reise anpassen: ",step:"Frage {0} von 3",
+tips:[["Der Frühling ist ideal für Städte: mildes Wetter und wenige Touristen. Prüfe die Öffnungszeiten der Museen, sie ändern sich je nach Saison.","Im Juli und August ist es in den Städten sehr heiß: früh morgens und abends besichtigen, mittags ausruhen.","September und Oktober sind ideal: sanfte Wärme, Weinlese und frischer Raki. Im November werden die Tage kürzer.","Ruhige Städte und niedrige Preise, aber kurze Tage und etwas Regen: früh starten und die Winteröffnungszeiten prüfen."],
+["Das Meer wird ab Ende Mai warm: im April ist es noch kalt und viele Lokale an der Küste haben zu. Der Juni ist perfekt.","Juli und August sind am vollsten: früh buchen. Juni und September sind ruhiger und günstiger.","Der September ist der beste Monat fürs Meer, der Oktober ist noch mild. Ab November leert sich die Küste.","Im Winter ist das Meer kalt und viele Hotels an der Küste schließen: eine Reise für Spaziergänge und Sonnenuntergänge, nicht zum Baden. Wähle eine Unterkunft, die ganzjährig offen ist."],
+["Im Frühling liegt in den Alpen noch Schnee und die Gästehäuser öffnen gegen Ende Mai, deshalb schlagen wir die Berge im Süden vor, die ganzjährig offen sind.","Die beste Zeit für die Albanischen Alpen: Koman-Fähre und Gästehäuser sind geöffnet. Nimm für abends eine Jacke mit.","Bis Mitte Oktober sind die Alpen offen und die Wälder färben sich. Ab Ende Oktober schließen Fähre und Gästehäuser: dann frag Besa nach der Südvariante.","Im Winter sind die Alpen geschlossen, deshalb schlagen wir die Berge im Süden vor, mit Schnee in Voskopojë und, wenn du eine Woche hast, den heißen Quellen von Benjë."],
+["Mai und Anfang Juni sind ideal: angenehme Städte und ein Meer, das warm wird. Im April ist Baden etwas für Mutige.","Abwechseln: morgens Städte, nachmittags Meer. Im August Unterkünfte an der Küste früh buchen.","Der September ist perfekt für Städte und Meer zusammen. Ab Oktober kühlt das Meer ab: plane mehr Zeit für die Städte ein.","Im Winter werden die Strandtage zu Spaziergängen an der Promenade; der Rest der Reise funktioniert gut, mit weniger Leuten und niedrigen Preisen."]]},
+fr:{t:"Quel voyage est fait pour toi ?",s:"Trois questions et Besa te propose le bon itinéraire.",go:"Crée ton itinéraire",
+q:[["Combien de jours as-tu ?",["2–3 jours","4–5 jours","Une semaine ou plus"]],["En quelle saison pars-tu ?",["Printemps","Été","Automne","Hiver"]],["Quelles vacances cherches-tu ?",["Explorer","Mer et détente","Montagne et détente","Un mélange de détente et d'exploration"]]],
+r:"Ton itinéraire :",see:"Voir les jours",again:"Changer mes réponses",ask:"Demander à Besa de l'adapter",askTxt:"J'aimerais adapter l'itinéraire « {0} » à mon voyage : ",step:"Question {0} sur 3",
+tips:[["Le printemps est parfait pour les villes : climat doux et peu de touristes. Vérifie les horaires des musées, qui changent selon la saison.","En juillet et août il fait très chaud en ville : visite tôt le matin et le soir, repose-toi en milieu de journée.","Septembre et octobre sont idéaux : chaleur douce, vendanges et raki nouveau. En novembre les journées raccourcissent.","Villes calmes et prix bas, mais journées courtes et un peu de pluie : pars tôt et vérifie les horaires d'hiver."],
+["La mer se réchauffe à partir de fin mai : en avril elle est encore froide et beaucoup d'adresses de la côte sont fermées. Juin est parfait.","Juillet et août sont les mois les plus fréquentés : réserve tôt. Juin et septembre sont plus calmes et moins chers.","Septembre est le meilleur mois pour la mer et octobre reste doux. À partir de novembre la côte se vide.","En hiver la mer est froide et beaucoup d'hôtels de la côte ferment : c'est un voyage de balades et de couchers de soleil, pas de baignades. Choisis un logement ouvert toute l'année."],
+["Au printemps il y a encore de la neige dans les Alpes et les maisons d'hôtes ouvrent vers fin mai : on te propose donc les montagnes du sud, ouvertes toute l'année.","La meilleure période pour les Alpes albanaises : le ferry de Koman et les maisons d'hôtes sont ouverts. Prends une veste pour le soir.","Jusqu'à mi-octobre les Alpes sont ouvertes et les forêts se colorent. Dès fin octobre ferry et maisons d'hôtes ferment : demande alors à Besa la version du sud.","En hiver les Alpes sont fermées : on te propose les montagnes du sud, avec la neige à Voskopojë et, si tu as une semaine, les sources chaudes de Benjë."],
+["Mai et début juin sont idéaux : villes agréables et mer qui se réchauffe. En avril, la baignade est pour les courageux.","Alterne : villes le matin, mer l'après-midi. En août réserve tôt sur la côte.","Septembre est parfait pour les villes et la mer ensemble. Dès octobre la mer se rafraîchit : garde plus de temps pour les villes.","En hiver les journées de plage deviennent des balades sur le front de mer ; le reste du voyage fonctionne bien, avec moins de monde et des prix bas."]]},
+es:{t:"¿Qué viaje es para ti?",s:"Tres preguntas y Besa te sugiere el itinerario ideal.",go:"Crea tu itinerario",
+q:[["¿Cuántos días tienes?",["2–3 días","4–5 días","Una semana o más"]],["¿En qué estación viajas?",["Primavera","Verano","Otoño","Invierno"]],["¿Qué vacaciones buscas?",["Explorar","Mar y relax","Montaña y relax","Una mezcla de relax y exploración"]]],
+r:"Tu itinerario:",see:"Ver los días",again:"Cambiar respuestas",ask:"Pedir a Besa que lo adapte",askTxt:"Me gustaría adaptar el itinerario «{0}» a mi viaje: ",step:"Pregunta {0} de 3",
+tips:[["La primavera es perfecta para las ciudades: clima suave y pocos turistas. Consulta los horarios de los museos, que cambian según la estación.","En julio y agosto hace mucho calor en las ciudades: visita temprano por la mañana y por la tarde-noche, y descansa a mediodía.","Septiembre y octubre son ideales: calor suave, vendimia y raki nuevo. En noviembre los días se acortan.","Ciudades tranquilas y precios bajos, pero días cortos y algo de lluvia: sal temprano y consulta los horarios de invierno."],
+["El mar se calienta desde finales de mayo: en abril aún está frío y muchos locales de la costa están cerrados. Junio es perfecto.","Julio y agosto son los meses más llenos: reserva pronto. Junio y septiembre son más tranquilos y baratos.","Septiembre es el mejor mes para el mar y octubre sigue templado. Desde noviembre la costa se vacía.","En invierno el mar está frío y muchos hoteles de la costa cierran: es un viaje de paseos y atardeceres, no de baños. Elige un alojamiento abierto todo el año."],
+["En primavera aún hay nieve en los Alpes y las casas de huéspedes abren hacia finales de mayo: por eso te proponemos las montañas del sur, abiertas todo el año.","La mejor época para los Alpes albaneses: el ferry de Koman y las casas de huéspedes están abiertos. Lleva una chaqueta para la noche.","Hasta mediados de octubre los Alpes están abiertos y los bosques se tiñen de color. Desde finales de octubre cierran ferry y casas de huéspedes: entonces pide a Besa la versión del sur.","En invierno los Alpes están cerrados: te proponemos las montañas del sur, con nieve en Voskopojë y, si tienes una semana, las termas calientes de Benjë."],
+["Mayo y principios de junio son ideales: ciudades agradables y un mar que se calienta. En abril el baño es para valientes.","Alterna: ciudad por la mañana, mar por la tarde. En agosto reserva pronto en la costa.","Septiembre es perfecto para ciudad y mar a la vez. Desde octubre el mar se enfría: deja más tiempo para las ciudades.","En invierno los días de playa se convierten en paseos por el paseo marítimo; el resto del viaje funciona bien, con menos gente y precios bajos."]]}};
 const box=document.getElementById("quiz");if(!box)return;
-let ans=[],step=-1;
+const KEY="besa-quiz",get=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)&&v.length===3?v:null}catch(_){return null}},put=v=>{try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(_){}};
+const BP=window.besaPlans;
+let ans=get()||[],step=ans.length===3?3:-1,shown=null;
 const L=()=>Q[document.documentElement.lang]||Q.it;
-function pick(){const [d,w,car,when]=ans;
- if(d===0)return "weekend"; if(d===1)return "3-4";
- if(w===0)return "mare"; if(w===1)return when===0?"montagna":"mix";
- if(car===0)return "mix"; return when===0?"montagna":"3-4";}
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// giorni (0: 2–3, 1: 4–5, 2: settimana) · stagione (0 primavera, 1 estate, 2 autunno, 3 inverno) · tipo
+function pick([d,s,t]){
+ if(t===0)return ["weekend","3-4","esplora7"][d];
+ if(t===1)return ["mare3","mare5","mare"][d];
+ if(t===2)return (s===1||s===2)?["theth3","valbona5","monti7"][d]:["korce3","sud5","sud7"][d];
+ return ["mix3","mix5","mix"][d];}
+function forget(){if(shown&&BP)BP.forget(shown);shown=null}
 function render(){const t=L();
  if(step<0){box.innerHTML=`<div class="quiz-start"><div><h3>${t.t}</h3><p>${t.s}</p></div><button type="button" class="quiz-go">${t.go} →</button></div>`;box.querySelector(".quiz-go").onclick=()=>{ans=[];step=0;render()};return}
- if(step<4){const [q,o]=t.q[step];box.innerHTML=`<p class="quiz-step">${t.step.replace("{0}",step+1)}</p><h3>${q}</h3><div class="quiz-opts">${o.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join("")}</div><div class="quiz-bar"><span style="width:${step*25}%"></span></div>`;
-  box.querySelectorAll(".quiz-opts button").forEach(b=>b.onclick=()=>{ans[step]=+b.dataset.i;step++;render()});return}
- const id=pick(),pb=document.querySelector(`#plans [data-id="${id}"]`);const name=pb?pb.innerText.replace(/\n+/g," · "):id;
- box.innerHTML=`<p class="quiz-step">${t.r}</p><h3 class="quiz-res">${name}</h3><div class="quiz-opts"><button type="button" class="quiz-see">${t.see} ↓</button><button type="button" class="quiz-again">${t.again}</button></div>`;
- box.querySelector(".quiz-see").onclick=()=>{if(pb)pb.click();document.getElementById("planIntro").scrollIntoView({behavior:"smooth",block:"start"})};
- box.querySelector(".quiz-again").onclick=()=>{ans=[];step=0;render()};}
+ if(step<3){const [q,o]=t.q[step];box.innerHTML=`<p class="quiz-step">${t.step.replace("{0}",step+1)}</p><h3>${q}</h3><div class="quiz-opts">${o.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join("")}</div><div class="quiz-bar"><span style="width:${step*100/3}%"></span></div>`;
+  box.querySelectorAll(".quiz-opts button").forEach(b=>b.onclick=()=>{ans[step]=+b.dataset.i;step++;if(step===3){put(ans);show(true)}render()});return}
+ const id=pick(ans),inf=BP?BP.info(id):{t:id,d:""};
+ box.innerHTML=`<p class="quiz-step">${t.r}</p><h3 class="quiz-res">${esc(inf.t)}${inf.d?` · ${esc(inf.d)}`:""}</h3><div class="quiz-tags">${ans.map((a,i)=>`<span>${t.q[i][1][a]}</span>`).join("")}</div><p class="quiz-tip">${t.tips[ans[2]][ans[1]]}</p><div class="quiz-opts"><button type="button" class="quiz-see">${t.see} ↓</button><button type="button" class="quiz-ask">${t.ask}</button><button type="button" class="quiz-again">${t.again}</button></div>`;
+ box.querySelector(".quiz-see").onclick=()=>{show(true);document.getElementById("planIntro").scrollIntoView({behavior:"smooth",block:"start"})};
+ box.querySelector(".quiz-ask").onclick=()=>{const i=document.getElementById("besaIn");if(!i)return;i.value=t.askTxt.replace("{0}",inf.t);document.getElementById("besa").scrollIntoView({behavior:"smooth"});setTimeout(()=>{i.focus();i.setSelectionRange(i.value.length,i.value.length)},400)};
+ box.querySelector(".quiz-again").onclick=()=>{forget();put(null);ans=[];step=0;render()};}
+function show(select){const id=pick(ans);if(shown&&shown!==id)forget();shown=id;if(BP)BP.reveal(id,select)}
+if(step===3)show(false);
 render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 // Bottone fisso "Chiedi a Besa"
 const fab=document.getElementById("askFab"),sec=document.getElementById("besa");
