@@ -4,6 +4,7 @@ import * as login from "../functions/api/login.js";
 import * as caseList from "../functions/api/case.js";
 import * as caseItem from "../functions/api/case/[id].js";
 import * as commenti from "../functions/api/commenti.js";
+import * as visite from "../functions/api/visite.js";
 import * as commento from "../functions/api/commenti/[id].js";
 
 const ROUTES = [
@@ -11,6 +12,7 @@ const ROUTES = [
   [/^\/api\/login$/, login],
   [/^\/api\/case$/, caseList],
   [/^\/api\/case\/([^/]+)$/, caseItem],
+  [/^\/api\/visite$/, visite],
   [/^\/api\/commenti$/, commenti],
   [/^\/api\/commenti\/([^/]+)$/, commento],
 ];

@@ -2,13 +2,22 @@
 (function(){
   const TOKEN_KEY="besa-admin";
   const token=()=>{try{return localStorage.getItem(TOKEN_KEY)||""}catch(_){return ""}};
-  // Accesso proprietaria: apri il sito con #admin
-  if(location.hash==="#admin"){
+  // Accesso proprietaria: apri il sito con #admin (oppure #visite per andare dritta ai visitatori)
+  const vis=location.hash==="#visite";
+  if(location.hash==="#admin"||(vis&&!token())){
     const pw=window.prompt("Password di amministrazione Besa");
     if(pw){fetch("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:pw})})
-      .then(r=>{if(r.ok){localStorage.setItem(TOKEN_KEY,pw);history.replaceState(null,"",location.pathname);location.reload()}else alert("Password errata")})}
+      .then(r=>{if(r.ok){localStorage.setItem(TOKEN_KEY,pw);history.replaceState(null,"",location.pathname+(vis?"#visite":""));location.reload()}else alert("Password errata")})}
   }
   if(location.hash==="#logout"){try{localStorage.removeItem(TOKEN_KEY)}catch(_){}history.replaceState(null,"",location.pathname)}
+  // Conta la visita una volta al giorno per browser. Le visite della proprietaria non contano.
+  try{
+    const K="besa-visita",d=new Date().toLocaleDateString("en-CA"),prima=localStorage.getItem(K);
+    if(!token()&&!vis&&location.hash!=="#admin"&&prima!==d){
+      localStorage.setItem(K,d);
+      fetch("/api/visite",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nuovo:!prima})}).catch(()=>{});
+    }
+  }catch(_){}
   const err=(code,text)=>{const e=new Error(code);e.code=code;if(text)e.text=text;return e};
 
   async function sample(messages,opts){
