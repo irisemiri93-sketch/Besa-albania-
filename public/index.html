@@ -175,6 +175,15 @@ section h2 em{font-style:normal;color:var(--red)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .com-h{font-size:17px;margin:18px 0 10px}
 .com-list{display:grid;gap:10px}
+#visite{scroll-margin-top:90px}
+.vis-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.vis-n div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.vis-n b{display:block;font-size:28px;line-height:1.2}
+.vis-g{display:grid;gap:4px;margin:14px 0 8px;font-size:14px}
+.vis-g div{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center}
+.vis-g i{display:block;height:10px;border-radius:0 4px 4px 0;background:#d01c1f}
+.vis-g b{text-align:right}
+.vis-nota{font-size:13px;opacity:.75}
 .com{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .com p{margin:6px 0 0;white-space:pre-wrap}
 .com small{color:var(--muted)}
@@ -882,6 +891,7 @@ nav.tabs a.nav-logo{display:none}
 <label aria-hidden="true" class="hp">Sito<input autocomplete="off" id="kSito" tabindex="-1"/></label>
 <div class="actions"><button class="btn" data-i="s261" id="kSend" type="submit">Invia commento</button><span aria-live="polite" class="msg" id="kMsg"></span></div>
 </form>
+<div hidden="" id="visite"><h3 class="com-h">Visitatori (li vedi solo tu)</h3><div class="vis-n" id="visNum"></div><div class="vis-g" id="visGiorni"></div><p class="vis-nota" id="visNota"></p></div>
 <div hidden="" id="comAdmin"><h3 class="com-h">Commenti ricevuti (li vedi solo tu)</h3><div class="com-list" id="comList"></div></div>
 </section>
 <section id="storia-besa">
@@ -1760,6 +1770,19 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
       if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Conferma eliminazione";return}
       await fetch("/api/commenti/"+encodeURIComponent(b.dataset.kdel),{method:"DELETE",headers:{authorization:"Bearer "+tok()}}).catch(()=>{});loadCom()});
     loadCom();
+    async function loadVis(){
+      if(!tok())return;
+      try{const r=await fetch("/api/visite",{cache:"no-store",headers:{authorization:"Bearer "+tok()}});if(!r.ok)return;
+        const v=await r.json(),n=x=>Number(x).toLocaleString("it-IT"),gg=(k,o)=>new Date(k+"T12:00:00Z").toLocaleDateString("it-IT",{timeZone:"UTC",...o});
+        G("visNum").innerHTML=[["Persone in totale",v.persone],["Visite oggi",v.oggi],["Ultimi 7 giorni",v.settimana],["Ultimi 30 giorni",v.mese]].map(([t,x])=>`<div><b>${n(x)}</b>${t}</div>`).join("");
+        const max=Math.max(1,...v.ultimi.map(x=>x.visite));
+        G("visGiorni").innerHTML=v.ultimi.map(x=>`<div><span>${gg(x.giorno,{weekday:"short",day:"numeric",month:"short"})}</span><i style="width:${x.visite/max*100}%"></i><b>${n(x.visite)}</b></div>`).join("");
+        G("visNota").textContent=(v.dal?"Conteggio iniziato il "+gg(v.dal,{day:"numeric",month:"long",year:"numeric"})+". ":"Ancora nessuna visita contata. ")+"Ogni browser conta una volta al giorno; chi usa due dispositivi conta come due persone. Le tue visite da qui non contano.";
+        G("visite").hidden=false;
+        if(location.hash==="#visite")G("visite").scrollIntoView();
+      }catch(_){}
+    }
+    loadVis();
   }
   async function setLang(l,save){
     if(!LANGS.some(x=>x[0]===l))l="it";
@@ -1960,6 +1983,7 @@ who:"Chi è responsabile",whoTxt:"Il sito è gestito da <b>Iris Emiri</b>, che �
 what:"Quali dati usa il sito",
 items:[["Chat con Besa","Le domande che scrivi vengono inviate ad Anthropic (Stati Uniti), il servizio di intelligenza artificiale che genera la risposta. Il sito non salva le conversazioni: restano solo nel tuo browser. Non scrivere dati personali nella chat."],
 ["Commenti","Se lasci un commento salviamo il testo e, solo se li scrivi, nome e contatto. Sono conservati su Cloudflare e li legge solo Iris. Puoi chiedere di cancellarli quando vuoi."],
+["Conteggio delle visite","Contiamo quante persone visitano il sito, una volta al giorno per browser. Per farlo salviamo nel tuo browser la data dell'ultima visita e riceviamo solo se è la prima volta che vieni. Non registriamo nome, indirizzo IP o pagine viste."],
 ["Sul tuo dispositivo","Lingua, preferiti, itinerario e checklist sono salvati solo nel tuo browser e non arrivano a noi. Puoi cancellarli svuotando i dati del sito. Non usiamo cookie pubblicitari né di profilazione."],
 ["Sicurezza","Per bloccare gli abusi il sito conta le richieste per indirizzo IP. Il conteggio si cancella da solo dopo circa un'ora. Il sito è ospitato da Cloudflare."]],
 rights:"I tuoi diritti",rightsTxt:"Puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo con il pulsante qui sopra. Puoi anche fare reclamo all'autorità per la privacy del tuo paese (in Italia il Garante per la protezione dei dati personali)."},
@@ -1968,6 +1992,7 @@ who:"Kush është përgjegjës",whoTxt:"Faqja menaxhohet nga <b>Iris Emiri</b>, 
 what:"Cilat të dhëna përdor faqja",
 items:[["Biseda me Besën","Pyetjet që shkruan dërgohen te Anthropic (Shtetet e Bashkuara), shërbimi i inteligjencës artificiale që gjeneron përgjigjen. Faqja nuk i ruan bisedat: ato mbeten vetëm në shfletuesin tënd. Mos shkruaj të dhëna personale në bisedë."],
 ["Komentet","Nëse lë një koment, ruajmë tekstin dhe, vetëm nëse i shkruan, emrin dhe kontaktin. Ruhen në Cloudflare dhe i lexon vetëm Irisi. Mund të kërkosh fshirjen e tyre kur të duash."],
+["Numërimi i vizitave","Numërojmë sa njerëz e vizitojnë faqen, një herë në ditë për shfletues. Për këtë ruajmë në shfletuesin tënd datën e vizitës së fundit dhe marrim vetëm informacionin nëse vjen për herë të parë. Nuk regjistrojmë emrin, adresën IP apo faqet e shikuara."],
 ["Në pajisjen tënde","Gjuha, të preferuarat, itinerari dhe lista ruhen vetëm në shfletuesin tënd dhe nuk vijnë tek ne. Mund t'i fshish duke pastruar të dhënat e faqes. Nuk përdorim cookie reklamash apo profilizimi."],
 ["Siguria","Për të ndaluar abuzimet, faqja numëron kërkesat sipas adresës IP. Numërimi fshihet vetë pas rreth një ore. Faqja strehohet nga Cloudflare."]],
 rights:"Të drejtat e tua",rightsTxt:"Mund të kërkosh të shohësh, korrigjosh ose fshish të dhënat e tua duke shkruar me butonin më sipër. Mund të bësh edhe ankesë te autoriteti i privatësisë në vendin tënd."},
@@ -1976,6 +2001,7 @@ who:"Who is responsible",whoTxt:"This site is run by <b>Iris Emiri</b>, who is r
 what:"What data the site uses",
 items:[["Chat with Besa","The questions you type are sent to Anthropic (United States), the AI service that generates the answer. The site does not save conversations: they stay only in your browser. Please don't type personal data in the chat."],
 ["Comments","If you leave a comment we store the text and, only if you enter them, your name and contact. They are stored on Cloudflare and only Iris reads them. You can ask for them to be deleted at any time."],
+["Visit count","We count how many people visit the site, once a day per browser. To do this we save the date of your last visit in your browser and receive only whether it is your first time here. We do not record your name, IP address or the pages you view."],
 ["On your device","Language, favourites, itinerary and checklist are saved only in your browser and never reach us. You can delete them by clearing the site's data. We use no advertising or profiling cookies."],
 ["Security","To block abuse, the site counts requests per IP address. The count deletes itself after about an hour. The site is hosted by Cloudflare."]],
 rights:"Your rights",rightsTxt:"You can ask to see, correct or delete your data by writing with the button above. You can also complain to the data protection authority in your country."},
@@ -1984,6 +2010,7 @@ who:"Verantwortlich",whoTxt:"Diese Website wird von <b>Iris Emiri</b> betrieben,
 what:"Welche Daten die Website nutzt",
 items:[["Chat mit Besa","Deine Fragen werden an Anthropic (USA) gesendet, den KI-Dienst, der die Antwort erzeugt. Die Website speichert keine Gespräche: Sie bleiben nur in deinem Browser. Bitte gib im Chat keine persönlichen Daten ein."],
 ["Kommentare","Wenn du einen Kommentar hinterlässt, speichern wir den Text und, nur wenn du sie angibst, Name und Kontakt. Sie liegen bei Cloudflare und nur Iris liest sie. Du kannst jederzeit ihre Löschung verlangen."],
+["Besucherzählung","Wir zählen, wie viele Menschen die Website besuchen, einmal pro Tag und Browser. Dafür speichern wir das Datum deines letzten Besuchs in deinem Browser und erfahren nur, ob du zum ersten Mal hier bist. Name, IP-Adresse oder angesehene Seiten zeichnen wir nicht auf."],
 ["Auf deinem Gerät","Sprache, Favoriten, Reiseplan und Checkliste werden nur in deinem Browser gespeichert und erreichen uns nicht. Du kannst sie löschen, indem du die Website-Daten leerst. Wir verwenden keine Werbe- oder Tracking-Cookies."],
 ["Sicherheit","Um Missbrauch zu verhindern, zählt die Website Anfragen pro IP-Adresse. Der Zähler löscht sich nach etwa einer Stunde. Die Website wird von Cloudflare gehostet."]],
 rights:"Deine Rechte",rightsTxt:"Du kannst über den Button oben Auskunft, Berichtigung oder Löschung deiner Daten verlangen. Du kannst dich auch bei der Datenschutzbehörde deines Landes beschweren."},
@@ -1992,6 +2019,7 @@ who:"Responsable",whoTxt:"Ce site est géré par <b>Iris Emiri</b>, responsable 
 what:"Quelles données le site utilise",
 items:[["Chat avec Besa","Les questions que vous écrivez sont envoyées à Anthropic (États-Unis), le service d'intelligence artificielle qui génère la réponse. Le site n'enregistre pas les conversations : elles restent uniquement dans votre navigateur. N'écrivez pas de données personnelles dans le chat."],
 ["Commentaires","Si vous laissez un commentaire, nous enregistrons le texte et, seulement si vous les indiquez, votre nom et votre contact. Ils sont conservés chez Cloudflare et seule Iris les lit. Vous pouvez demander leur suppression à tout moment."],
+["Comptage des visites","Nous comptons combien de personnes visitent le site, une fois par jour et par navigateur. Pour cela, nous enregistrons dans votre navigateur la date de votre dernière visite et nous recevons seulement l'information s'il s'agit de votre première visite. Nous n'enregistrons ni nom, ni adresse IP, ni pages vues."],
 ["Sur votre appareil","Langue, favoris, itinéraire et checklist sont enregistrés uniquement dans votre navigateur et ne nous parviennent pas. Vous pouvez les effacer en supprimant les données du site. Nous n'utilisons pas de cookies publicitaires ni de profilage."],
 ["Sécurité","Pour bloquer les abus, le site compte les requêtes par adresse IP. Le compteur s'efface tout seul après environ une heure. Le site est hébergé par Cloudflare."]],
 rights:"Vos droits",rightsTxt:"Vous pouvez demander à voir, corriger ou supprimer vos données en écrivant avec le bouton ci-dessus. Vous pouvez aussi déposer une plainte auprès de l'autorité de protection des données de votre pays (en France, la CNIL)."},
@@ -2000,6 +2028,7 @@ who:"Responsable",whoTxt:"Este sitio lo gestiona <b>Iris Emiri</b>, responsable 
 what:"Qué datos usa el sitio",
 items:[["Chat con Besa","Las preguntas que escribes se envían a Anthropic (Estados Unidos), el servicio de inteligencia artificial que genera la respuesta. El sitio no guarda las conversaciones: se quedan solo en tu navegador. No escribas datos personales en el chat."],
 ["Comentarios","Si dejas un comentario guardamos el texto y, solo si los escribes, tu nombre y contacto. Se conservan en Cloudflare y solo Iris los lee. Puedes pedir que se borren cuando quieras."],
+["Recuento de visitas","Contamos cuántas personas visitan el sitio, una vez al día por navegador. Para ello guardamos en tu navegador la fecha de tu última visita y solo recibimos si es la primera vez que vienes. No registramos nombre, dirección IP ni páginas vistas."],
 ["En tu dispositivo","Idioma, favoritos, itinerario y checklist se guardan solo en tu navegador y no nos llegan. Puedes borrarlos eliminando los datos del sitio. No usamos cookies publicitarias ni de perfilado."],
 ["Seguridad","Para bloquear abusos, el sitio cuenta las solicitudes por dirección IP. El contador se borra solo después de aproximadamente una hora. El sitio está alojado en Cloudflare."]],
 rights:"Tus derechos",rightsTxt:"Puedes pedir ver, corregir o borrar tus datos escribiendo con el botón de arriba. También puedes reclamar ante la autoridad de protección de datos de tu país (en España, la AEPD)."}};

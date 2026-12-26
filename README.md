@@ -26,3 +26,11 @@ In fondo alla pagina c'è il modulo "La tua opinione" (sezione `#commenti`). I c
 
 - `functions/api/commenti.js` – invio (pubblico) e lettura (solo admin).
 - `functions/api/commenti/[id].js` – eliminazione (solo admin).
+
+## Quante persone visitano Besa
+
+Apri `https://<tuo-sito>/#visite` (la prima volta chiede la password admin): vedi le persone in totale, le visite di oggi, degli ultimi 7 e 30 giorni e i 14 giorni più recenti.
+
+- `functions/api/visite.js` – conteggio (pubblico, chiamato da `besa-cf.js` una volta al giorno per browser) e lettura (solo admin).
+- Ogni visita è una chiave `v:<giorno>:…` nel KV `BESA_KV`, senza IP né dati personali; i giorni conclusi vengono sommati nella chiave `visite` quando apri la pagina. Le chiavi singole scadono dopo 400 giorni: apri la pagina almeno una volta all'anno.
+- Ogni visita usa una scrittura del KV. Il piano gratuito di Cloudflare ne ha 1.000 al giorno, condivise con chat e commenti: se Besa si avvicina a quel numero di visitatori al giorno serve il piano a pagamento.
