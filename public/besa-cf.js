@@ -11,16 +11,22 @@
   }
   if(location.hash==="#logout"){try{localStorage.removeItem(TOKEN_KEY)}catch(_){}history.replaceState(null,"",location.pathname)}
   // Conta la visita una volta al giorno per browser. Le visite della proprietaria non contano.
-  try{
-    const K="besa-visita",d=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Rome"}),prima=localStorage.getItem(K);
-    if(!token()&&!vis&&location.hash!=="#admin"&&prima!==d){
-      localStorage.setItem(K,d);
-      // Se il conteggio non riesce si rimette il valore di prima: si riprova alla prossima apertura.
-      const annulla=()=>{try{prima?localStorage.setItem(K,prima):localStorage.removeItem(K)}catch(_){}};
-      fetch("/api/visite",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nuovo:!prima})})
-        .then(r=>r.json()).then(r=>{if(!r.ok)annulla()}).catch(annulla);
-    }
-  }catch(_){}
+  const K="besa-visita";let ultima=null; // "ultima" serve se il browser non permette di salvare dati
+  const leggi=()=>{try{return localStorage.getItem(K)||ultima}catch(_){return ultima}};
+  const scrivi=v=>{ultima=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(_){}};
+  function contaVisita(){
+    if(document.visibilityState==="hidden"||token()||vis||location.hash==="#admin")return;
+    const d=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Rome"}),prima=leggi();
+    if(prima===d)return;
+    scrivi(d);
+    // Se il conteggio non riesce si rimette il valore di prima: si riprova alla prossima apertura.
+    fetch("/api/visite",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nuovo:!prima})})
+      .then(r=>r.json()).then(r=>{if(!r.ok)scrivi(prima)}).catch(()=>scrivi(prima));
+  }
+  contaVisita();
+  // Sul telefono la pagina resta spesso aperta: conta anche chi ci torna sopra un altro giorno.
+  document.addEventListener("visibilitychange",contaVisita);
+  window.addEventListener("pageshow",e=>{if(e.persisted)contaVisita()});
   const err=(code,text)=>{const e=new Error(code);e.code=code;if(text)e.text=text;return e};
 
   async function sample(messages,opts){
