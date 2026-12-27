@@ -1777,7 +1777,7 @@ ${know()}${canTools?"":"\n\nCASE PUBBLICATE:\n"+caseBrief()}`};
         G("visNum").innerHTML=[["Persone in totale",v.persone],["Visite oggi",v.oggi],["Ultimi 7 giorni",v.settimana],["Ultimi 30 giorni",v.mese]].map(([t,x])=>`<div><b>${n(x)}</b>${t}</div>`).join("");
         const max=Math.max(1,...v.ultimi.map(x=>x.visite));
         G("visGiorni").innerHTML=v.ultimi.map(x=>`<div><span>${gg(x.giorno,{weekday:"short",day:"numeric",month:"short"})}</span><i style="width:${x.visite/max*100}%"></i><b>${n(x.visite)}</b></div>`).join("");
-        G("visNota").textContent=(v.dal?"Conteggio iniziato il "+gg(v.dal,{day:"numeric",month:"long",year:"numeric"})+". ":"Ancora nessuna visita contata. ")+"Ogni browser conta una volta al giorno; chi usa due dispositivi conta come due persone. Le tue visite da qui non contano.";
+        G("visNota").textContent=(v.dal?"Conteggio iniziato il "+gg(v.dal,{day:"numeric",month:"long",year:"numeric"})+". ":"Ancora nessuna visita contata. ")+"Ogni browser conta una volta al giorno; chi usa due dispositivi, naviga in privato o torna su Safari dopo più di una settimana può contare come persona nuova. Le tue visite da qui non contano.";
         G("visite").hidden=false;
         if(location.hash==="#visite")G("visite").scrollIntoView();
       }catch(_){}
