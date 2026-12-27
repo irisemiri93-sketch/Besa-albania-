@@ -3,7 +3,7 @@ import { json, isAdmin } from "./_shared.js";
 // Ogni visita è una chiave a sé ("v:<giorno>:<n|r>:<id casuale>", n = prima volta, r = ritorno):
 // così due visite nello stesso momento non si sovrascrivono. Nessun IP e nessun dato personale.
 // I giorni conclusi vengono sommati in "visite" quando la proprietaria apre l'area riservata.
-const KEY = "visite", TTL = 400 * 86400, MAX_PER_HOUR = 20;
+const KEY = "visite", TTL = 400 * 86400, MAX_PER_HOUR = 200; // alto: molti telefoni condividono lo stesso IP
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse/i;
 const giorno = (t = Date.now()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(t);
 const piu = (g, n) => new Date(Date.parse(g + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);

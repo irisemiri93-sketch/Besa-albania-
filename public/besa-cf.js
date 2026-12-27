@@ -12,10 +12,13 @@
   if(location.hash==="#logout"){try{localStorage.removeItem(TOKEN_KEY)}catch(_){}history.replaceState(null,"",location.pathname)}
   // Conta la visita una volta al giorno per browser. Le visite della proprietaria non contano.
   try{
-    const K="besa-visita",d=new Date().toLocaleDateString("en-CA"),prima=localStorage.getItem(K);
+    const K="besa-visita",d=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Rome"}),prima=localStorage.getItem(K);
     if(!token()&&!vis&&location.hash!=="#admin"&&prima!==d){
       localStorage.setItem(K,d);
-      fetch("/api/visite",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nuovo:!prima})}).catch(()=>{});
+      // Se il conteggio non riesce si rimette il valore di prima: si riprova alla prossima apertura.
+      const annulla=()=>{try{prima?localStorage.setItem(K,prima):localStorage.removeItem(K)}catch(_){}};
+      fetch("/api/visite",{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nuovo:!prima})})
+        .then(r=>r.json()).then(r=>{if(!r.ok)annulla()}).catch(annulla);
     }
   }catch(_){}
   const err=(code,text)=>{const e=new Error(code);e.code=code;if(text)e.text=text;return e};
